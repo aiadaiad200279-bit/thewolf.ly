@@ -211,6 +211,16 @@
     border-radius:999px; padding:.28rem .85rem; width:max-content; backdrop-filter:blur(4px);
     min-height:36px;
   }
+  .poster-main{position:absolute; inset:0; z-index:1; border-radius:inherit}
+  .poster .p-en,.poster .p-ar{position:relative; z-index:2; pointer-events:none}
+  .p-links{position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.45rem}
+  .p-link.small{font-size:.82rem; padding:.28rem .7rem; color:#dbe9ff}
+  .p-link:hover{background:rgba(255,179,64,.85); color:#1a1200; border-color:transparent}
+  .p-badge{
+    position:relative; z-index:2; display:inline-flex; align-items:center;
+    font-weight:900; font-size:.88rem; color:#1a1200; background:var(--amber);
+    border-radius:999px; padding:.32rem .9rem; width:max-content; min-height:36px;
+  }
   .works-note{color:var(--faint); font-weight:700; font-size:.92rem; margin-top:1.3rem}
   .works-note a{color:var(--cyan); text-decoration:underline; text-underline-offset:3px; padding:.3rem 0}
 
@@ -420,7 +430,7 @@
       </div>
 
       <div class="poster-grid">
-        <a class="poster reveal" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener" aria-label="بوستر BLUE CASTLE على فيسبوك">
+        <article class="poster reveal"><a class="poster-main" href="https://www.facebook.com/100063778411876/posts/pfbid02etL4nUWQeehNmpNYNZHuoGmzZKAaswJ3b2GcBcpevgboWeGxuu2fztpqHhgYcPCWl" target="_blank" rel="noopener" aria-label="منشور BLUE CASTLE (القلعة الزرقاء) على فيسبوك"></a>
           <span class="art" aria-hidden="true">
             <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
               <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
@@ -438,10 +448,10 @@
           </span>
           <p class="p-en">BLUE<br>CASTLE</p>
           <p class="p-ar">القلعة الزرقاء</p>
-          <span class="p-link">شاهد على فيسبوك ↗</span>
-        </a>
+          <div class="p-links"><a class="p-link" href="https://www.facebook.com/100063778411876/posts/pfbid02etL4nUWQeehNmpNYNZHuoGmzZKAaswJ3b2GcBcpevgboWeGxuu2fztpqHhgYcPCWl" target="_blank" rel="noopener" aria-label="منشور BLUE CASTLE على فيسبوك">فيسبوك ↗</a><a class="p-link small" href="https://www.instagram.com/p/DhkWGZYDuJX/" target="_blank" rel="noopener" aria-label="منشور BLUE CASTLE على إنستقرام">إنستقرام ↗</a><a class="p-link small" href="https://www.threads.com/@aiad_libyan_wolf/post/DhlMnCrjkNl" target="_blank" rel="noopener" aria-label="منشور BLUE CASTLE على ثريدز">ثريدز ↗</a></div>
+        </article>
 
-        <a class="poster reveal" href="https://www.behance.net/aiadaiad2" target="_blank" rel="noopener" aria-label="بوستر FIRST LIGHT على بيهانس">
+        <article class="poster reveal">
           <span class="art" aria-hidden="true">
             <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
               <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
@@ -457,10 +467,10 @@
           </span>
           <p class="p-en">FIRST<br>LIGHT</p>
           <p class="p-ar">الضوء الأول</p>
-          <span class="p-link">شاهد على بيهانس ↗</span>
-        </a>
+          <span class="p-badge">قادم الجمعة 10:00 بتوقيت ليبيا</span>
+        </article>
 
-        <a class="poster reveal" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener" aria-label="بوستر INTO THE GULF على فيسبوك">
+        <article class="poster reveal"><a class="poster-main" href="https://www.facebook.com/100063778411876/posts/pfbid02se1XxNy4LaAy17i7uEc8jRoXfHaWPWFonNQi5HBWHF8XwBXA5rEazufTXyWo8pFGl" target="_blank" rel="noopener" aria-label="منشور INTO THE GULF (إلى الخليج) على فيسبوك"></a>
           <span class="art" aria-hidden="true">
             <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
               <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
@@ -476,10 +486,10 @@
           </span>
           <p class="p-en">INTO THE<br>GULF</p>
           <p class="p-ar">إلى الخليج</p>
-          <span class="p-link">شاهد على فيسبوك ↗</span>
-        </a>
+          <div class="p-links"><a class="p-link" href="https://www.facebook.com/100063778411876/posts/pfbid02se1XxNy4LaAy17i7uEc8jRoXfHaWPWFonNQi5HBWHF8XwBXA5rEazufTXyWo8pFGl" target="_blank" rel="noopener" aria-label="منشور INTO THE GULF على فيسبوك">فيسبوك ↗</a><a class="p-link small" href="https://www.instagram.com/p/Dhkx_dmEz9-/" target="_blank" rel="noopener" aria-label="منشور INTO THE GULF على إنستقرام">إنستقرام ↗</a><a class="p-link small" href="https://www.threads.com/@aiad_libyan_wolf/post/DhlqnCIk1hf" target="_blank" rel="noopener" aria-label="منشور INTO THE GULF على ثريدز">ثريدز ↗</a></div>
+        </article>
 
-        <a class="poster reveal" href="https://www.behance.net/aiadaiad2" target="_blank" rel="noopener" aria-label="بوستر ANCIENT GROUND على بيهانس">
+        <article class="poster reveal"><a class="poster-main" href="https://www.facebook.com/100063778411876/posts/pfbid0LEPLosFLj3fbgDeWmiiM1yq2TAZXX9mSCjcyBZKRy8AAcZ41zZLf5cknEbk8vaNpl" target="_blank" rel="noopener" aria-label="منشور ANCIENT GROUND (الأرض القديمة) على فيسبوك"></a>
           <span class="art" aria-hidden="true">
             <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
               <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
@@ -499,10 +509,10 @@
           </span>
           <p class="p-en">ANCIENT<br>GROUND</p>
           <p class="p-ar">الأرض القديمة</p>
-          <span class="p-link">شاهد على بيهانس ↗</span>
-        </a>
+          <div class="p-links"><a class="p-link" href="https://www.facebook.com/100063778411876/posts/pfbid0LEPLosFLj3fbgDeWmiiM1yq2TAZXX9mSCjcyBZKRy8AAcZ41zZLf5cknEbk8vaNpl" target="_blank" rel="noopener" aria-label="منشور ANCIENT GROUND على فيسبوك">فيسبوك ↗</a><a class="p-link small" href="https://www.instagram.com/p/DhkjiyCjuh0/" target="_blank" rel="noopener" aria-label="منشور ANCIENT GROUND على إنستقرام">إنستقرام ↗</a><a class="p-link small" href="https://www.threads.com/@aiad_libyan_wolf/post/DhlT9QYDg0F" target="_blank" rel="noopener" aria-label="منشور ANCIENT GROUND على ثريدز">ثريدز ↗</a></div>
+        </article>
 
-        <a class="poster reveal" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener" aria-label="ريل ONE FLAME على فيسبوك">
+        <article class="poster reveal"><a class="poster-main" href="https://www.facebook.com/100063778411876/posts/pfbid0opCneH5ejUnz1e7ZXj1HXxHyweJLxNGj2sgp7taTjJjn6gqNGSUP7m5BGYM9Qrzql" target="_blank" rel="noopener" aria-label="منشور ONE FLAME (لهب واحد) على فيسبوك"></a>
           <span class="art" aria-hidden="true">
             <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
               <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1">
@@ -517,8 +527,8 @@
           </span>
           <p class="p-en">ONE<br>FLAME</p>
           <p class="p-ar">لهب واحد</p>
-          <span class="p-link">شاهد على فيسبوك ↗</span>
-        </a>
+          <div class="p-links"><a class="p-link" href="https://www.facebook.com/100063778411876/posts/pfbid0opCneH5ejUnz1e7ZXj1HXxHyweJLxNGj2sgp7taTjJjn6gqNGSUP7m5BGYM9Qrzql" target="_blank" rel="noopener" aria-label="منشور ONE FLAME على فيسبوك">فيسبوك ↗</a><a class="p-link small" href="https://www.instagram.com/p/DhfngO_joN6/" target="_blank" rel="noopener" aria-label="منشور ONE FLAME على إنستقرام">إنستقرام ↗</a><a class="p-link small" href="https://www.threads.com/@aiad_libyan_wolf/post/DhfnjCajruk" target="_blank" rel="noopener" aria-label="منشور ONE FLAME على ثريدز">ثريدز ↗</a></div>
+        </article>
       </div>
 
       <p class="works-note">
