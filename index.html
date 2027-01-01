@@ -875,6 +875,9 @@
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
 let lang='ar'; try{lang=localStorage.getItem('thewolf-lang')==='en'?'en':'ar'}catch(e){}
+/* إحصائيات GoatCounter: زيارات ونقرات فقط، بلا بيانات شخصية، واللوحة خاصة بالذيب */
+const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true});}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.track);});
 const NAME_EN={'الأخضر':'Al Akhdar','التعاون':'Al Taawoun','الهلال':'Al Hilal','الأهلي بنغازي':'Al Ahly Benghazi','خليج سرت':'Khaleej Sirte','التحدي':'Al Tahaddy','الصداقة':'Al Sadaqa','بنغازي الجديدة':'Benghazi Al Jadida','الاتحاد المصراتي':'Al Ittihad Misrata','الأهلي طرابلس':'Al Ahly Tripoli','الأفريقي':'Al Afriqi','الصباح':'Al Sabah','الاتحاد':'Al Ittihad','الشرارة':'Al Sharara','النصر':'Al Nasr','دارنس':'Darnes','المدينة':'Al Madina','ديربان سيتي':'Durban City','البشائر':'Al Bashair','الاتحاد العسكري':'Al Ittihad Al Askari','الخمس':'Al Khums','الوطن':'Al Watan','البطنان':'Al Butnan','الجيش الملكي':'AS FAR','السويحلي':'Al Swehly','الأولمبي':'Al Olompi','عزام':'Azam','الملعب الليبي':'Al Malaab Al Libi','منتخب ليبيا تحت 23':'Libya U23','منتخب غانا تحت 23':'Ghana U23','منتخب ليبيا':'Libya','منتخب تونس':'Tunisia','الشموع':'Al Shomoo','الكل':'All','تعادل':'Draw','الصاوي':'Al Sawi','بوا كاني':'Boua Kane','الهوني':'Al Houni','اللافي':'Al Lafi','آري بابل':'Ary Babil','توغاي':'Tougai','القجدار':'Al Qajdar','يوسف':'Youssef','جفالة':'Jafala','كوكي':'Kouki','مؤيد اللافي':'Moayad Al Lafi','الجازولي نوح':'Al Jazouli Nouh','الجازولي':'Al Jazouli','عبد الكريم حلمي':'Abdel Karim Helmi','بابل':'Babil','الشلوي':'Al Shalwi','الحبيشي':'Al Habishi','بوكو':'Boukou','العرفي':'Al Orfi','محمد خليل':'Mohamed Khalil','مايلي':'Mayli','نوح':'Nouh','المصراتي':'Al Misrati','الفحامة':'Al Fahama','الأنيق':'Al Aneeq'};
 const PHRASE_EN={'قادم الجمعة 10:00 بتوقيت ليبيا':'Coming Friday 10:00 Libya time','الضوء الأول أم حاكم الوسطى؟':'First Light or Ruler of the Middle?','الفحامة أم الأنيق؟':'Al Fahama or Al Aneeq?','بوستر النتيجة الأول':'first result poster','بوستر النتيجة الثاني':'second result poster','بوسترا يوم المباراة':'matchday posters','بوستر يوم المباراة':'matchday poster','بوستر النتيجة':'result poster','النتيجة بعد الصافرة':'the result after the whistle','يوم مباراة':'Matchday:','يوم المباراة':'Matchday','منشور ترويجي لأعمالي على بيهانس':'promotional post for my Behance work','غير نسخة بوا كاني الموجودة في الموقع':'not the Boua Kane version on the site','نسخة المصراتي 8 الداكنة':'dark Al Misrati 8 version','النسخة الفاتحة':'light version','نسخة العشية':'evening version','أعمالي على':'My work on','نهاية الشوط الأول':'Half-time:','كأس الكونفدرالية':'Confederation Cup','القيادة هي الصوت الوحيد':'Leadership is the only voice','الفهود في عرينهم':'The leopards in their den','منشور صورة بلا كابشن':'photo post without caption','الصيد اكتمل':'The hunt is complete','نام جيداً يا وطن':'Sleep well, Al Watan','الكابوس يعود إلى البيت':'The nightmare returns home','البوابة تفتح':'The gate opens','البوابة تنفتح':'The gate opens','تبدأ المواجهة':'The clash begins','الجدار الأخير':'The Last Wall','عد تنازلي':'countdown','ذكرى التأسيس':'founding anniversary','أربع صور':'four photos','قصة هدف':'Goal story:','الضوء الأول':'First Light','القلعة الزرقاء':'Blue Castle','إلى الخليج':'Into the Gulf','الأرض القديمة':'Ancient Ground','لهب واحد':'One Flame','الموجة الثامنة':'Eighth Wave','الموجة أم الجدار؟':'Wave or Wall?','خيط/حبل':'thread/rope','تطريز':'embroidery','بيتنا':'Our House','غداً':'Tomorrow','غدًا':'Tomorrow','يومان':'two days','أيام':'days','بقي':'Remaining:','بعد':'in','الكابوس':'the nightmare','إلى البيت':'home','نتيجة':'Result:','عاماً':'years','رقم':'No.','أم':'or','بوسترات':'posters','بوستر':'poster'};
 const TR_ENTRIES=Object.entries({...PHRASE_EN,...NAME_EN}).sort((a,b)=>b[0].length-a[0].length);
@@ -988,7 +991,7 @@ function render(animate){
     ${p.match?`<p class="p-sub">${esc(trText(p.match))}</p>`:''}
     ${p.badge?`<span class="p-badge" style="margin:.4rem 1.1rem 0">${esc(trText(p.badge))}</span>`:''}
     <div class="p-links">${linkBtns(p,true)}
-      <a class="p-link small" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
+      <a class="p-link small" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
     </div>
    </article>`).join('');
   $('#showing').textContent=lang==='en'?`Showing ${visible.length} of ${POSTERS.length}`:`عرض ${visible.length} من ${POSTERS.length}`;
@@ -1023,7 +1026,7 @@ $('#clear').onclick=()=>{club='الكل';query='';$('#search').value='';
   render(true); $('#search').focus();};
 
 /* العرض المكبر */
-function openLB(i){lbIndex=i;showLB();$('#lightbox').hidden=false;document.body.classList.add('lb-open');}
+function openLB(i){lbIndex=i;showLB();$('#lightbox').hidden=false;document.body.classList.add('lb-open');if(visible[i])track('poster-open/'+visible[i].title,'Poster open: '+visible[i].title);}
 function closeLB(){$('#lightbox').hidden=true;document.body.classList.remove('lb-open');}
 function showLB(){
   const p=visible[lbIndex]; if(!p)return;
@@ -1033,8 +1036,8 @@ function showLB(){
   $('#lb-sub').textContent=[trText(p.match),p.date].filter(Boolean).join(' · ');
   $('#lb-clubs').textContent=p.clubs.map(nameEn).join(' × ');
   $('#lb-links').innerHTML=linkBtns(p)+
-   `<a class="p-link" href="${esc(p.image)}" download>${lang==='en'?'Download phone wallpaper':'تنزيل خلفية جوال'} ⬇</a>
-    <a class="p-link" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>`;
+   `<a class="p-link" data-track="wallpaper-download/${esc(p.title)}" href="${esc(p.image)}" download>${lang==='en'?'Download phone wallpaper':'تنزيل خلفية جوال'} ⬇</a>
+    <a class="p-link" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>`;
   $('#lb-count').textContent=(lbIndex+1)+' / '+visible.length;
 }
 const step=d=>{lbIndex=(lbIndex+d+visible.length)%visible.length;showLB();};
@@ -1065,7 +1068,7 @@ function renderMatches(){
     </div>`;}).join('');
   $$('#match-list .pred button').forEach(b=>b.onclick=()=>{
     const m=MATCHES[+b.dataset.m], key=m.date+' '+m.home+'×'+m.away;
-    const p=store.get('thewolf-preds',{}); p[key]=b.dataset.o; store.set('thewolf-preds',p); renderMatches();});
+    const p=store.get('thewolf-preds',{}); p[key]=b.dataset.o; store.set('thewolf-preds',p);track('prediction/'+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away)+' -> '+(NAME_EN[b.dataset.o]||b.dataset.o),'Prediction: '+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away)); renderMatches();});
   $$('#match-list [data-goto]').forEach(a=>a.onclick=()=>{query=a.dataset.goto;$('#search').value=query;club='الكل';render(true);});
   const done=MATCHES.filter(m=>m.result);
   const hits=done.filter(m=>preds[m.date+' '+m.home+'×'+m.away]===m.result).length;
@@ -1083,7 +1086,7 @@ function renderPoll(){
   const mine=store.get('thewolf-poll-'+POLL.id,'');
   $('#poll-box').innerHTML=POLL.options.map(o=>
     `<button type="button" data-o="${esc(o)}" class="${mine===o?'on':''}" aria-pressed="${mine===o}">${esc(nameEn(o))}${mine===o?(lang==='en'?' ✓ your vote':' ✓ صوتك'):''}</button>`).join('');
-  $$('#poll-box button').forEach(b=>b.onclick=()=>{store.set('thewolf-poll-'+POLL.id,b.dataset.o);renderPoll();});
+  $$('#poll-box button').forEach(b=>b.onclick=()=>{store.set('thewolf-poll-'+POLL.id,b.dataset.o);track('poll-vote/'+(NAME_EN[b.dataset.o]||b.dataset.o),'Poll vote: '+(NAME_EN[b.dataset.o]||b.dataset.o));renderPoll();});
 }
 
 /* عدّاد بوستر الأسبوع: الجمعة 1 يناير 2027 10:00 ليبيا = 08:00 UTC */
@@ -1148,7 +1151,7 @@ $$('.svc-pick button').forEach(btn=>btn.onclick=()=>{
   $$('.svc-pick button').forEach(b=>b.setAttribute('aria-pressed','false'));
   btn.setAttribute('aria-pressed','true');
   currentSvc=btn.dataset.svc; lastTemplate=template(currentSvc); orderMsg.value=lastTemplate;});
-$('#copy-order').onclick=async()=>{
+$('#copy-order').onclick=async()=>{track('order-copy','Order message copied');
   const done=()=>{const c=$('#copy-msg');c.classList.add('show');
     setTimeout(()=>c.classList.remove('show'),3500);};
   try{await navigator.clipboard.writeText(orderMsg.value);done();}
@@ -1172,8 +1175,10 @@ function applyLang(){
   if(!$('#lightbox').hidden) showLB();
 }
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';
-  try{localStorage.setItem('thewolf-lang',lang)}catch(e){} applyLang();};
+  try{localStorage.setItem('thewolf-lang',lang)}catch(e){} track('language-switch/'+lang,'Language switch to '+lang); applyLang();};
 applyLang();
 </script>
+<!-- GoatCounter: عدّاد زيارات ونقرات، لوحته خاصة بالذيب على thewolf.goatcounter.com -->
+<script data-goatcounter="https://thewolf.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
