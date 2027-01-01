@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270101-9">
+<meta name="site-version" content="20270101-10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b16">
@@ -903,10 +903,42 @@
       </div>
       <div class="poll" id="poll-box"></div>
       <p class="note" id="poll-note">صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.</p>
+      <div class="sec-head reveal poll-head">
+        <p class="en-tag">FANS POLL</p>
+        <h2>من أكبر جمهور في ليبيا؟</h2>
+        <p>الأهلي طرابلس أم الاتحاد؟ صوّت مرة واحدة من جهازك.</p>
+      </div>
+      <div class="poll" id="poll2-box"></div>
+      <p class="note" id="poll2-note">تصويتك يحفظ على جهازك فقط.</p>
+
     </div>
   </section>
 
 
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">ALL POSTERS</p>
+        <h2>كل البوسترات</h2>
+        <p id="posters-sub"></p>
+      </div>
+      <div class="filter-bar reveal" id="filterBar">
+        <div class="sort-row" id="sort-bar"></div>
+        <div class="follow-bar" id="follow-bar"></div>
+        <div class="club-btns" id="filters" role="group" aria-label="فلترة البوسترات حسب النادي"></div>
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="search" placeholder="ابحث باسم لاعب أو نادٍ أو عنوان بوستر…" aria-label="بحث في البوسترات باسم اللاعب أو النادي أو العنوان">
+          </label>
+          <p class="result-count" id="showing" role="status"></p>
+          <button type="button" class="clear-btn" id="clear" hidden>مسح الفلتر والبحث</button>
+        </div>
+      </div>
+      <p class="no-results" id="empty" hidden>لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.</p>
+      <div class="poster-grid" id="grid"></div>
+    </div>
+  </section>
   <section id="clubs">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -952,30 +984,6 @@
     </div>
   </section>
 
-  <section class="works" id="works">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="en-tag">ALL POSTERS</p>
-        <h2>كل البوسترات</h2>
-        <p id="posters-sub"></p>
-      </div>
-      <div class="filter-bar reveal" id="filterBar">
-        <div class="sort-row" id="sort-bar"></div>
-        <div class="follow-bar" id="follow-bar"></div>
-        <div class="club-btns" id="filters" role="group" aria-label="فلترة البوسترات حسب النادي"></div>
-        <div class="search-row">
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input type="search" id="search" placeholder="ابحث باسم لاعب أو نادٍ أو عنوان بوستر…" aria-label="بحث في البوسترات باسم اللاعب أو النادي أو العنوان">
-          </label>
-          <p class="result-count" id="showing" role="status"></p>
-          <button type="button" class="clear-btn" id="clear" hidden>مسح الفلتر والبحث</button>
-        </div>
-      </div>
-      <p class="no-results" id="empty" hidden>لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.</p>
-      <div class="poster-grid" id="grid"></div>
-    </div>
-  </section>
 
   <section id="services">
     <div class="wrap">
@@ -1161,7 +1169,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270101-9"></script>
+<script src="data.js?v=20270101-10"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -2081,5 +2089,12 @@ loadPollCounts(); loadPredCounts(); migrateLocalVotes();
 </script>
 <!-- GoatCounter: عدّاد زيارات ونقرات، لوحته خاصة بالذيب على thewolf.goatcounter.com -->
 <script data-goatcounter="https://thewolf.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){var key='thewolf-poll-biggest-fans';function render(){var box=document.getElementById('poll2-box');if(!box)return;var mine='';try{mine=localStorage.getItem(key)||''}catch(e){}
+box.innerHTML=['الأهلي طرابلس','الاتحاد'].map(function(o){return '<button type="button" data-opt="'+o+'" class="'+(mine===o?'on':'')+'" '+(mine?'disabled':'')+'>'+o+(mine===o?' ✓ اختيارك':'')+'</button>'}).join('');
+box.querySelectorAll('button').forEach(function(b){b.onclick=function(){try{localStorage.setItem(key,b.dataset.opt)}catch(e){}render();var n=document.getElementById('poll2-note');if(n)n.textContent='شكراً لتصويتك 🐺 اختيارك محفوظ على جهازك.';};});}
+document.addEventListener('DOMContentLoaded',render);render();})();
+</script>
 </body>
 </html>

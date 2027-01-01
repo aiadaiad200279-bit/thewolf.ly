@@ -11,6 +11,8 @@
 //   players:["اسم اللاعب"], date:"2027-01-01", image:"posters/اسم-الصورة.jpg", badge:"",
 //   facebook:"رابط المنشور", instagram:"", threads:"", behance:"" },
 const POSTERS = [
+  { title:"WEDDING GIFT", sub:"هدية الزفاف — الأخضر 1-0 التعاون — منجد البرعصي", match:"الأخضر × التعاون", clubs:["الأخضر", "التعاون"], players:["منجد البرعصي", "بوا كاني"], date:"2027-01-01", image:"posters/182-wedding-gift-1.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid022eFhRzeb54EzBgqhiGNdBkpxp2KuTs9yY7Di3Uxxa97iu17P1VgT94BhKwqbEGUpl/", instagram:"https://www.instagram.com/p/DhqVle5DvrV/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhqVr56DmAl", behance:"" },
+  { title:"WEDDING GIFT", sub:"هدية الزفاف — الأخضر 1-0 التعاون — بوا كاني", match:"الأخضر × التعاون", clubs:["الأخضر", "التعاون"], players:["منجد البرعصي", "بوا كاني"], date:"2027-01-01", image:"posters/183-wedding-gift-2.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid022eFhRzeb54EzBgqhiGNdBkpxp2KuTs9yY7Di3Uxxa97iu17P1VgT94BhKwqbEGUpl/", instagram:"https://www.instagram.com/p/DhqVle5DvrV/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhqVr56DmAl", behance:"" },
   { title:"PRESSURE", sub:"الضغط — النصر × دارنس — «الفحامة أم الأنيق؟»", match:"النصر × دارنس", clubs:["النصر", "دارنس"], players:["أحمد فكرون"], date:"2027-01-01", image:"posters/178-pressure.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid0qfZPgSYWgEV4B6R64n9zeeuXCzpA5ggcmaNqZVzok1Nwm7WbW8EJjwmK2YHqFAuSl/", instagram:"https://www.instagram.com/p/DhoazsIjuyI/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/Dhp48p5jivY", behance:"" },
   { title:"LEAVE A MARK", sub:"اترك بصمتك — النصر × دارنس — «الفحامة أم الأنيق؟»", match:"النصر × دارنس", clubs:["النصر", "دارنس"], players:["أحمد فكرون"], date:"2027-01-01", image:"posters/179-leave-a-mark.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid0qfZPgSYWgEV4B6R64n9zeeuXCzpA5ggcmaNqZVzok1Nwm7WbW8EJjwmK2YHqFAuSl/", instagram:"https://www.instagram.com/p/DhoazsIjuyI/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/Dhp48p5jivY", behance:"" },
   { title:"THE DEAN", sub:"العميد — الاتحاد × الوطن — «العميد أم الوطن؟»", match:"الاتحاد × الوطن", clubs:["الاتحاد", "الوطن"], players:["أحمد بن علي"], date:"2027-01-01", image:"posters/180-the-dean.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid028r6qmnVz3og2Y4HJeNGqDS9GVoWz1WVApjYgsxCaLVduM25vR838RqZkmjjxmLWnl/", instagram:"https://www.instagram.com/p/DhnhAQOCd60/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhpsX1kkww1", behance:"" },
@@ -260,6 +262,9 @@ const PLAYERS = [
   { name:"جفالة", club:"", number:"", image:"", creditedBy:"" },
   { name:"كوكي", club:"", number:"", image:"", creditedBy:"" },
   { name:"الشلوي", club:"", number:"", image:"", creditedBy:"" },
+  { name:"عمر الخوجة", club:"الاتحاد", number:"", image:"", creditedBy:"" },
+  { name:"أحمد طلحة", club:"الاتحاد", number:"", image:"", creditedBy:"" },
+  { name:"منجد البرعصي", club:"الأخضر", number:"", image:"", creditedBy:"" },
   { name:"بوكو", club:"", number:"", image:"", creditedBy:"" },
   { name:"محمد عياد", club:"الاتحاد", number:"1", image:"", creditedBy:"" },
   { name:"علي يوسف", club:"الاتحاد", number:"2", image:"", creditedBy:"" },
