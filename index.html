@@ -620,7 +620,7 @@
   [dir="ltr"] .hero::after{background:
       linear-gradient(to top, var(--bg) 2%, rgba(6,11,22,.25) 45%, rgba(6,11,22,.35) 100%),
       linear-gradient(to right, rgba(6,11,22,.88) 0%, rgba(6,11,22,.45) 46%, rgba(6,11,22,0) 78%)}
-  [dir="ltr"] .hero-img img{object-position:72% 50%}
+  [dir="ltr"] .hero-img img{object-position:28% 50%;transform:scaleX(-1)}
   [dir="ltr"] body{font-family:"Cairo",system-ui,sans-serif}
 </style>
 </head>
@@ -674,7 +674,7 @@
       <div class="sec-head reveal"><p class="en-tag">WHO IS THE WOLF</p><h2>من هو الذيب؟</h2></div>
       <div class="about-grid">
         <div class="reveal">
-          <p>أنا <b>عياد حمد</b>، المعروف بـ<b class="en" dir="ltr">AIAD The Wolf</b>، مصمم رياضي من مدينة <b>البيضاء</b> في ليبيا، وصاحب صفحة <b class="en" dir="ltr">Wolf Studios – Sports Media</b> المتخصصة في بوسترات مباريات كرة القدم الليبية.</p>
+          <p>أنا <b>عياد الذيب</b>، المعروف بـ<b class="en" dir="ltr">AIAD The Wolf</b>، مصمم رياضي من مدينة <b>البيضاء</b> في ليبيا، وصاحب صفحة <b class="en" dir="ltr">Wolf Studios – Sports Media</b> المتخصصة في بوسترات مباريات كرة القدم الليبية.</p>
           <p>كل بوستر عندي قصة مباراة: عنوان ضخم واحد، ألوان الفريقين، وسؤال يفتح النقاش قبل الصافرة — ثم بوستر نتيجة بعدها يلخّص ما حدث. تصميمات فوتوشوب، بعضها بمساعدة الذكاء الاصطناعي، بروح جمهور يعرف أندية ليبيا وألقابها وملاعبها.</p>
           <p>هذا الموقع هو البيت الرسمي للصفحة على نطاقها <b class="en" dir="ltr">thewolf.ly</b>: الأعمال، الخدمات، وطريقة الطلب، في مكان واحد بدل التشتت بين المنصات.</p>
           <div class="chips">
@@ -684,7 +684,7 @@
         </div>
         <aside class="id-card reveal" aria-label="بطاقة تعريف المصمم">
           <p class="who">AIAD <span>THE WOLF</span></p>
-          <p class="ar-name">عياد حمد — الذيب</p>
+          <p class="ar-name">عياد الذيب</p>
           <div class="id-rows">
             <div><span>الاستوديو</span><b class="en" dir="ltr">Wolf Studios</b></div>
             <div><span>المجال</span><b>إعلام وتصميم رياضي</b></div>
@@ -889,10 +889,10 @@ const UI_EN={
 'إعلام وتصميم رياضي · البيضاء، ليبيا':'Sports media & design · Al Bayda, Libya','الكرة الليبية…':'Libyan football…','بروح':'with the spirit of','الذيب':'the Wolf',
 'بوسترات مباريات كرة قدم ليبية بهوية سينمائية: يوم المباراة، النتيجة بعد الصافرة، وريلز عمودية تنبض بحركة الملعب. من صفحة':'Libyan football match posters with a cinematic identity: matchday, the result after the whistle, and vertical reels alive with the stadium. From','إلى جمهور الكرة في ليبيا.':'to football fans in Libya.',
 'شاهد الأعمال المختارة':'See selected works','الصفحة على فيسبوك':'Facebook page','بوسترات يوم مباراة':'Matchday posters','بوسترات نتائج':'Result posters','ريلز عمودية':'Vertical reels','تصميمات أندية ولاعبين':'Club & player designs',
-'من هو الذيب؟':'Who is the Wolf?','أنا':'I am','عياد حمد':'Aiad Hamad','، المعروف بـ':', known as','، مصمم رياضي من مدينة':', a sports designer from','البيضاء':'Al Bayda','في ليبيا، وصاحب صفحة':'in Libya, and owner of','المتخصصة في بوسترات مباريات كرة القدم الليبية.':'specialising in Libyan football match posters.',
+'من هو الذيب؟':'Who is the Wolf?','أنا':'I am','عياد الذيب':'Aiad The Wolf','، المعروف بـ':', known as','، مصمم رياضي من مدينة':', a sports designer from','البيضاء':'Al Bayda','في ليبيا، وصاحب صفحة':'in Libya, and owner of','المتخصصة في بوسترات مباريات كرة القدم الليبية.':'specialising in Libyan football match posters.',
 'كل بوستر عندي قصة مباراة: عنوان ضخم واحد، ألوان الفريقين، وسؤال يفتح النقاش قبل الصافرة — ثم بوستر نتيجة بعدها يلخّص ما حدث. تصميمات فوتوشوب، بعضها بمساعدة الذكاء الاصطناعي، بروح جمهور يعرف أندية ليبيا وألقابها وملاعبها.':'Every poster is a match story: one huge headline, both teams’ colours, and a question that opens the debate before the whistle — then a result poster that sums up what happened. Photoshop designs, some with AI assistance, in the spirit of fans who know Libya’s clubs, nicknames and stadiums.',
 'هذا الموقع هو البيت الرسمي للصفحة على نطاقها':'This site is the page’s official home on its domain',': الأعمال، الخدمات، وطريقة الطلب، في مكان واحد بدل التشتت بين المنصات.':': works, services and how to order, in one place instead of scattered across platforms.',
-'بوسترات مباريات ليبية':'Libyan match posters','عناوين سينمائية':'Cinematic headlines','هوية أندية ولاعبين':'Club & player identity','عياد حمد — الذيب':'Aiad Hamad — The Wolf',
+'بوسترات مباريات ليبية':'Libyan match posters','عناوين سينمائية':'Cinematic headlines','هوية أندية ولاعبين':'Club & player identity','عياد الذيب':'Aiad The Wolf',
 'الاستوديو':'Studio','المجال':'Field','إعلام وتصميم رياضي':'Sports media & design','المدينة':'City','البيضاء، ليبيا':'Al Bayda, Libya','النطاق الرسمي':'Official domain','الصفحة':'Page',
 'بوستراً في المعرض':'posters in the gallery','من أبريل إلى ديسمبر 2026':'April to December 2026','نادياً ومنتخباً':'clubs & national teams','في فلترة الأعمال':'in the works filter','أشهر من العمل':'months of work','أبريل – ديسمبر 2026':'April – December 2026',
 'قادم الجمعة 10:00 بتوقيت ليبيا':'Coming Friday 10:00 Libya time','الضوء الأول — الأخضر × التعاون':'First Light — Al Akhdar × Al Taawoun','موعد النشر: الجمعة 1 يناير 2027، الساعة 10:00 صباحاً بتوقيت ليبيا':'Publishing: Friday 1 January 2027, 10:00 AM Libya time','«الضوء الأول أم حاكم الوسطى؟»':'“First Light or Ruler of the Middle?”',
