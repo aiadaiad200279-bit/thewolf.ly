@@ -4,12 +4,26 @@
 <meta charset="utf-8">
 <!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270101-2">
+<meta name="site-version" content="20270101-4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الذيب">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://thewolf.ly/">
+<meta name="keywords" content="بوسترات الكرة الليبية, كرة قدم ليبية, Wolf Studios, الذيب, Libyan football posters, matchday posters Libya">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://thewolf.ly/#organization","name":"Wolf Studios – Sports Media","alternateName":"الذيب","url":"https://thewolf.ly/","logo":"https://thewolf.ly/assets/logo-white.png","sameAs":["https://www.facebook.com/wolfstudios.ly","https://www.instagram.com/aiad_libyan_wolf","https://www.threads.com/@aiad_libyan_wolf","https://www.behance.net/aiadaiad2"],"address":{"@type":"PostalAddress","addressLocality":"Al Bayda","addressCountry":"LY"}},
+ {"@type":"WebSite","@id":"https://thewolf.ly/#website","name":"thewolf.ly — Wolf Studios","alternateName":"موقع الذيب","url":"https://thewolf.ly/","inLanguage":["ar","en"],"publisher":{"@id":"https://thewolf.ly/#organization"},"description":"بوسترات مباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا. Libyan football match posters and club and player designs from Al Bayda, Libya."}
+]}
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <title>thewolf.ly — Wolf Studios | بوسترات الكرة الليبية</title>
-<meta name="description" content="Wolf Studios – Sports Media | بوسترات مباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا.">
+<meta name="description" content="بوسترات الكرة الليبية بروح الذيب: بوسترات مباريات ونتائج وتصميمات أندية ولاعبين من Wolf Studios في البيضاء، ليبيا. Libyan football posters by Wolf Studios.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wolf Studios – Sports Media">
 <meta property="og:title" content="thewolf.ly — Wolf Studios | بوسترات الكرة الليبية">
@@ -24,7 +38,7 @@
 <meta name="twitter:description" content="177 بوستراً لمباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا — بروح الذيب.">
 <meta name="twitter:image" content="https://thewolf.ly/assets/og-cover.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -65,12 +79,10 @@
   .nav-in{display:flex; align-items:center; gap:1.2rem; min-height:64px}
   .brand{display:flex; align-items:center; gap:.65rem; font-weight:900; line-height:1.15}
   .brand .mark{
-    width:40px;height:40px;flex:0 0 40px;border-radius:11px;
-    background:linear-gradient(145deg,#1b3f7d,#0a1a36);
-    border:1px solid rgba(120,180,255,.45);
-    display:grid;place-items:center; color:var(--cyan);
+    width:48px;height:48px;flex:0 0 48px;
+    display:grid;place-items:center;
   }
-  .brand .mark svg{width:26px;height:26px}
+  .brand .mark img{width:48px;height:48px;object-fit:contain}
   .brand small{display:block; color:var(--faint); font-weight:700; font-size:.72rem; letter-spacing:.14em}
   .brand .name{font-size:1.02rem}
   nav.links{display:flex; gap:.3rem; margin-inline-start:auto}
@@ -198,6 +210,7 @@
     font-size:1.9rem; font-weight:700; letter-spacing:.06em; margin:0; line-height:1.2}
   .id-card .who span{color:var(--amber)}
   .id-card .ar-name{font-weight:900; font-size:1.25rem; margin:.2rem 0 1rem}
+  .id-logo{width:min(190px,72%);height:auto;margin:0 auto 1rem;position:relative}
   .id-rows{position:relative; display:grid; gap:.7rem; font-weight:700; color:var(--muted)}
   .id-rows div{display:flex; justify-content:space-between; gap:1rem; border-top:1px dashed var(--line); padding-top:.7rem}
   .id-rows b{color:#fff; text-align:left}
@@ -400,6 +413,8 @@
 
   footer{border-top:1px solid var(--line); padding:2.4rem 0 3rem; background:var(--bg2)}
   .foot-in{display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between}
+  .foot-id{display:flex;align-items:center;gap:1rem}
+  .foot-logo{width:76px;height:76px;object-fit:contain;flex:0 0 76px}
   .foot-brand{font-weight:900}
   .foot-brand .en{color:var(--amber)}
   footer p{margin:.2rem 0 0; color:var(--faint); font-weight:700; font-size:.92rem}
@@ -706,13 +721,49 @@
   #updateBar button{cursor:pointer;border:0;border-radius:999px;padding:.35rem .9rem;font:inherit;font-weight:700}
   #updateNow{background:var(--amber,#f5a623);color:#1a1200}
   #updateDismiss{background:transparent;color:inherit;opacity:.75;padding:.35rem .4rem}
+
+  /* حزمة التفاعلات: تطبيق، نماذج، تصحيحات، محللون، شارة */
+  .install-btn[hidden],.install-note[hidden]{display:none}
+  .install-note{max-width:52ch;color:#ffd9a0;font-weight:800;margin:.8rem 0 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .gold-badge{margin:1rem 0;padding:1.1rem 1.3rem;border-radius:var(--radius);border:1px solid rgba(255,179,64,.65);
+    background:linear-gradient(145deg,rgba(255,179,64,.2),rgba(13,23,41,.9));display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .gold-badge strong{font-size:1.25rem;color:#ffd9a0}
+  .gold-badge a,.ics-btn,.copy-link-btn,.correct-btn{cursor:pointer;font-family:inherit}
+  .ics-btn{margin-inline-start:.6rem;padding:.35rem .9rem;border-radius:999px;border:1px solid rgba(87,200,255,.45);
+    background:rgba(87,200,255,.12);color:#dbe9ff;font-weight:900}
+  .ics-btn:hover{background:var(--amber);color:#1a1200}
+  .form-box{background:linear-gradient(160deg,#0e1d38,#0a1528 75%);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.6rem;margin-top:1.2rem}
+  .form-box h3{margin:0 0 .4rem;font-size:1.35rem;font-weight:900}
+  .form-box>p{color:var(--muted);font-weight:600;margin:0 0 1.1rem}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-grid .full{grid-column:1/-1}
+  .field label{display:block;font-weight:900;margin-bottom:.35rem}
+  .field input,.field textarea,.field select{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line);
+    background:rgba(6,11,22,.65);color:var(--ink);font-family:inherit;font-size:1rem}
+  .field textarea{min-height:130px;resize:vertical}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+  .form-status{min-height:1.7em;font-weight:900;margin:1rem 0 0}
+  .form-status.ok{color:var(--green)} .form-status.err{color:#ff8a8a}
+  .rules{border:1px solid rgba(255,179,64,.4);background:rgba(255,179,64,.07);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}
+  .rules ul{margin:.4rem 0;padding-inline-start:1.3rem;color:#e7eefc;font-weight:600}
+  .analyses-list{display:grid;gap:1rem;margin-top:1.2rem}
+  .analysis-card{background:linear-gradient(160deg,#0e1d38,#0a1528 75%);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.4rem}
+  .analysis-card h3{margin:.2rem 0 .5rem;font-size:1.35rem}
+  .analysis-meta{color:var(--faint);font-weight:800;font-size:.92rem}
+  .analysis-body{white-space:pre-wrap;color:#dbe6fa;font-weight:600}
+  .empty-note{border:1px dashed rgba(148,184,255,.4);border-radius:var(--radius);padding:1.4rem;text-align:center;
+    color:var(--muted);font-weight:800}
+  @media(max-width:720px){.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Wolf Studios – Sports Media">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4.5 5.2 3 11l3.2 4.6L8 21l4-2.2L16 21l1.8-5.4L21 11l-1.5-5.8L12 2Zm-3.4 9.1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6.8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM12 17.6 9.7 15h4.6L12 17.6Z"/></svg></span>
+      <span class="mark"><img src="assets/logo-white.png" alt="لوقو الذيب الرسمي — Wolf Studios, AIAD The Wolf" width="48" height="48"></span>
       <span><span class="name en" dir="ltr">WOLF STUDIOS</span><small class="en" dir="ltr">SPORTS MEDIA · thewolf.ly</small></span>
     </a>
     <nav class="links" aria-label="أقسام الموقع">
@@ -721,6 +772,7 @@
       <a href="#matches">المباريات والتوقعات</a>
       <a href="#works">الأعمال</a>
       <a href="#services">الخدمات</a>
+      <a href="#analysts">ركن المحللين</a>
       <a href="#social">التواصل</a>
       <a class="nav-cta" href="#order">اطلب تصميمك</a>
     </nav>
@@ -741,7 +793,9 @@
       <div class="cta-row">
         <a class="btn btn-amber" href="#works">شاهد الأعمال المختارة</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">الصفحة على فيسبوك</a>
+        <button class="btn btn-ghost install-btn" type="button" id="install-app" hidden>ثبّت تطبيق الذيب</button>
       </div>
+      <p class="install-note" id="install-note" hidden></p>
       <div class="hero-meta">
         <span><span class="dot" aria-hidden="true"></span> بوسترات يوم مباراة</span>
         <span><span class="dot" aria-hidden="true"></span> بوسترات نتائج</span>
@@ -767,6 +821,7 @@
           </div>
         </div>
         <aside class="id-card reveal" aria-label="بطاقة تعريف المصمم">
+          <img class="id-logo" src="assets/logo-white.png" alt="لوقو الذيب الرسمي — Wolf Studios, AIAD The Wolf" loading="lazy">
           <p class="who">AIAD <span>THE WOLF</span></p>
           <p class="ar-name">عياد الذيب</p>
           <div class="id-rows">
@@ -822,6 +877,7 @@
       </div>
       <div id="match-list"></div>
       <p class="note" id="pred-score"></p>
+      <div id="gold-badge"></div>
       <div class="sec-head reveal poll-head">
         <p class="en-tag">FAN VOTE</p>
         <h2>تصويت الجمهور</h2>
@@ -914,6 +970,77 @@
         <p class="pay-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>الدفع داخل ليبيا بالتحويل عبر التطبيقات المصرفية الليبية — نتفق على التفاصيل في الرسائل عند الطلب.</p>
       </div>
     </div>
+  
+      <div class="form-box reveal">
+        <h3>صندوق طلبات التصميم</h3>
+        <p>أو اترك طلبك هنا مباشرة، فيصل الذيب مرتباً في صندوقه، بجانب طريقة الرسائل لا بديلاً عنها. لا ترسل رقم حساب أو كلمة سر.</p>
+        <form id="design-order-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="order-name">اسمك</label><input id="order-name" name="name" maxlength="80" required autocomplete="name" placeholder="مثال: أحمد من بنغازي"></div>
+            <div class="field"><label for="order-contact">وسيلة التواصل</label><input id="order-contact" name="contact" maxlength="120" required placeholder="رقم واتساب أو حساب فيسبوك/إنستقرام"></div>
+            <div class="field"><label for="order-club">النادي</label><input id="order-club" name="club" maxlength="80" placeholder="مثال: الأخضر"></div>
+            <div class="field full"><label for="order-details">تفاصيل التصميم</label><textarea id="order-details" name="details" maxlength="1500" required placeholder="المباراة أو الفكرة، اللاعب ورقمه، وموعد النشر المطلوب بتوقيت ليبيا"></textarea></div>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg-actions"><button class="btn btn-amber" type="submit">أرسل الطلب للذيب</button></div>
+          <p class="form-status" id="design-order-status" role="status"></p>
+        </form>
+      </div>
+  </section>
+
+
+  <section id="corrections">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">CORRECT US</p><h2>صحّح لنا</h2>
+        <p>رأيت معلومة تحتاج تصحيحاً في بوستر أو مباراة أو لقب نادٍ؟ أرسلها لنا، فالذيب يتعلم من جمهوره. التصحيح يصل الذيب وحده ولا يظهر للجمهور.</p>
+      </div>
+      <div class="form-box reveal">
+        <form id="correction-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="correction-poster">البوستر أو المعلومة</label><input id="correction-poster" name="poster_title" maxlength="160" required placeholder="مثال: بوستر FIRST LIGHT، موعد المباراة"></div>
+            <div class="field"><label for="correction-source">المصدر (اختياري)</label><input id="correction-source" name="source" maxlength="300" placeholder="رابط أو اسم مصدر يثبت التصحيح"></div>
+            <div class="field full"><label for="correction-text">التصحيح</label><textarea id="correction-text" name="correction" maxlength="1500" required placeholder="اكتب المعلومة الصحيحة بهدوء ووضوح"></textarea></div>
+            <div class="field"><label for="correction-name">اسمك (اختياري)</label><input id="correction-name" name="name" maxlength="80" autocomplete="name" placeholder="حتى نشكرك إن أردت"></div>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg-actions"><button class="btn btn-amber" type="submit">أرسل التصحيح</button></div>
+          <p class="form-status" id="correction-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">ANALYSTS' CORNER</p><h2>ركن المحللين</h2>
+        <p>مساحة لجمهور الكرة الليبية يكتب فيها تحليله للمباريات والأندية، ويقرأ تحليلات غيره بعد اعتماد الذيب.</p>
+      </div>
+      <div id="analyses-list" class="analyses-list" aria-live="polite"></div>
+      <div class="form-box reveal">
+        <h3>أرسل تحليلك</h3>
+        <div class="rules">
+          <strong>قواعد الركن</strong>
+          <ul>
+            <li>تحليل كروي فقط، دون تجريح أو إساءة لأي نادٍ أو لاعب أو مشجع.</li>
+            <li>النشر بعد موافقة الذيب، وللذيب حق الرفض والحذف دون إبداء سبب.</li>
+            <li>اكتب باسمك أو لقبك الذي تريد ظهوره، ولا ترسل بيانات خاصة.</li>
+          </ul>
+        </div>
+        <form id="analysis-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="analysis-author">اسمك أو لقبك</label><input id="analysis-author" name="author" maxlength="80" required placeholder="مثال: محلل من البيضاء"></div>
+            <div class="field"><label for="analysis-club">النادي أو المباراة</label><input id="analysis-club" name="club" maxlength="100" placeholder="مثال: النصر × دارنس"></div>
+            <div class="field full"><label for="analysis-title">عنوان التحليل</label><input id="analysis-title" name="title" maxlength="160" required placeholder="عنوان قصير يلخص فكرتك"></div>
+            <div class="field full"><label for="analysis-body">نص التحليل</label><textarea id="analysis-body" name="body" maxlength="6000" required placeholder="اكتب تحليلك الكروي هنا، باحترام ودون تجريح"></textarea></div>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg-actions"><button class="btn btn-amber" type="submit">أرسل للمراجعة</button></div>
+          <p class="form-status" id="analysis-status" role="status"></p>
+        </form>
+      </div>
+    </div>
   </section>
 
   <section id="social">
@@ -934,9 +1061,12 @@
 
 <footer>
   <div class="wrap foot-in">
-    <div>
+    <div class="foot-id">
+      <img class="foot-logo" src="assets/logo-white.png" alt="لوقو الذيب الرسمي — Wolf Studios, AIAD The Wolf" loading="lazy">
+      <div>
       <span class="foot-brand"><span class="en" dir="ltr">WOLF STUDIOS</span> – Sports Media</span>
       <p><span class="en" dir="ltr">thewolf.ly</span> · البيضاء، ليبيا · بوسترات الكرة الليبية بروح الذيب</p>
+      </div>
     </div>
     <nav class="foot-links" aria-label="روابط التواصل">
       <a href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">فيسبوك</a>
@@ -974,7 +1104,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270101-2"></script>
+<script src="data.js?v=20270101-4"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -1023,13 +1153,28 @@ const UI_EN={
 'ثريدز':'Threads','النقاش السريع حول المباريات والتصميمات.':'Quick discussion around matches and designs.',
 'بيهانس':'Behance','معرض الأعمال: مشاريع البوسترات بجودتها الكاملة.':'The portfolio: poster projects in full quality.',
 '· البيضاء، ليبيا · بوسترات الكرة الليبية بروح الذيب':'· Al Bayda, Libya · Libyan football posters with the Wolf’s spirit',
-'أقسام الموقع':'Site sections','رسم سينمائي لذيب يقف على حافة ملعب كرة قدم ليلي تحت أضواء الكشافات وبجانبه كرة قدم':'Cinematic artwork of a wolf standing at the edge of a night football stadium under floodlights, a football beside it',
+'أقسام الموقع':'Site sections','لوقو الذيب الرسمي — Wolf Studios, AIAD The Wolf':'Official Wolf logo — Wolf Studios, AIAD The Wolf','رسم سينمائي لذيب يقف على حافة ملعب كرة قدم ليلي تحت أضواء الكشافات وبجانبه كرة قدم':'Cinematic artwork of a wolf standing at the edge of a night football stadium under floodlights, a football beside it',
 'بطاقة تعريف المصمم':'Designer ID card','أرقام المعرض':'Gallery numbers','بوستر FIRST LIGHT — الضوء الأول، الأخضر × التعاون':'FIRST LIGHT poster — Al Akhdar × Al Taawoun',
 'العد التنازلي لنشر بوستر FIRST LIGHT':'Countdown to the FIRST LIGHT poster','فلترة البوسترات حسب النادي':'Filter posters by club',
 'ابحث باسم لاعب أو نادٍ أو عنوان بوستر…':'Search by player, club or poster title…','بحث في البوسترات باسم اللاعب أو النادي أو العنوان':'Search posters by player, club or title',
-'نوع التصميم':'Design type','روابط التواصل':'Social links','العودة إلى أعلى الصفحة':'Back to top','عرض مكبر للبوستر':'Enlarged poster view','إغلاق العرض المكبر':'Close enlarged view','البوستر السابق':'Previous poster','البوستر التالي':'Next poster'};
+'نوع التصميم':'Design type','روابط التواصل':'Social links','العودة إلى أعلى الصفحة':'Back to top','عرض مكبر للبوستر':'Enlarged poster view','إغلاق العرض المكبر':'Close enlarged view','البوستر السابق':'Previous poster','البوستر التالي':'Next poster',
+'ثبّت تطبيق الذيب':'Install the Wolf app','ركن المحللين':"Analysts' Corner",
+'صندوق طلبات التصميم':'Design order inbox','أو اترك طلبك هنا مباشرة، فيصل الذيب مرتباً في صندوقه، بجانب طريقة الرسائل لا بديلاً عنها. لا ترسل رقم حساب أو كلمة سر.':'Or leave your order here directly and it reaches the Wolf neatly in his inbox, alongside messaging, not instead of it. Never send an account number or password.',
+'اسمك':'Your name','وسيلة التواصل':'How to reach you','النادي':'Club','تفاصيل التصميم':'Design details','أرسل الطلب للذيب':'Send the order to the Wolf',
+'مثال: أحمد من بنغازي':'e.g. Ahmed from Benghazi','رقم واتساب أو حساب فيسبوك/إنستقرام':'WhatsApp number or Facebook/Instagram account','مثال: الأخضر':'e.g. Al Akhdar','المباراة أو الفكرة، اللاعب ورقمه، وموعد النشر المطلوب بتوقيت ليبيا':'The match or idea, the player and his number, and the wanted publishing time in Libya time',
+'صحّح لنا':'Correct Us','رأيت معلومة تحتاج تصحيحاً في بوستر أو مباراة أو لقب نادٍ؟ أرسلها لنا، فالذيب يتعلم من جمهوره. التصحيح يصل الذيب وحده ولا يظهر للجمهور.':'Spotted information that needs correcting in a poster, match or club nickname? Send it to us — the Wolf learns from his fans. Corrections reach the Wolf only and are not shown publicly.',
+'البوستر أو المعلومة':'Poster or information','المصدر (اختياري)':'Source (optional)','التصحيح':'The correction','اسمك (اختياري)':'Your name (optional)','أرسل التصحيح':'Send correction',
+'مثال: بوستر FIRST LIGHT، موعد المباراة':'e.g. FIRST LIGHT poster, match time','رابط أو اسم مصدر يثبت التصحيح':'A link or source name that proves the correction','اكتب المعلومة الصحيحة بهدوء ووضوح':'Write the correct information calmly and clearly','حتى نشكرك إن أردت':'So we can thank you, if you like',
+'مساحة لجمهور الكرة الليبية يكتب فيها تحليله للمباريات والأندية، ويقرأ تحليلات غيره بعد اعتماد الذيب.':'A space for Libyan football fans to write match and club analysis, and read others after the Wolf approves it.',
+'أرسل تحليلك':'Send your analysis','قواعد الركن':'Corner rules',
+'تحليل كروي فقط، دون تجريح أو إساءة لأي نادٍ أو لاعب أو مشجع.':'Football analysis only, with no insults or abuse toward any club, player or fan.',
+'النشر بعد موافقة الذيب، وللذيب حق الرفض والحذف دون إبداء سبب.':'Publishing is after the Wolf’s approval, and the Wolf may reject or delete without giving a reason.',
+'اكتب باسمك أو لقبك الذي تريد ظهوره، ولا ترسل بيانات خاصة.':'Write under the name or nickname you want shown, and never send private data.',
+'اسمك أو لقبك':'Your name or nickname','النادي أو المباراة':'Club or match','عنوان التحليل':'Analysis title','نص التحليل':'Analysis text','أرسل للمراجعة':'Send for review',
+'مثال: محلل من البيضاء':'e.g. Analyst from Al Bayda','مثال: النصر × دارنس':'e.g. Al Nasr × Darnes','عنوان قصير يلخص فكرتك':'A short title that sums up your idea','اكتب تحليلك الكروي هنا، باحترام ودون تجريح':'Write your football analysis here, respectfully and without insults',
+};
 const origText=new WeakMap(), origAttr=new WeakMap();
-const DYNAMIC='#quiz-box,#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
+const DYNAMIC='#analyses-list,#design-order-status,#correction-status,#analysis-status,#install-note,#quiz-box,#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
 function translateStatic(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -1075,6 +1220,8 @@ const likePending=new Set();
 let likedPosters=new Set();
 try{likedPosters=new Set(JSON.parse(localStorage.getItem('thewolf-liked-posters')||'[]'));}catch(e){}
 const posterId=p=>String(p.image||'').split('/').pop().replace(/\.[^.]+$/,'');
+const posterUrl=p=>'https://thewolf.ly/?poster='+encodeURIComponent(posterId(p));
+const copyLinkBtn=(p,small)=>`<button type="button" class="p-link${small?' small':''} copy-link-btn" data-copy-poster="${esc(posterId(p))}" data-copy-title="${esc(p.title)}">${lang==='en'?'Copy link':'نسخ الرابط'} 🔗</button>`;
 const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>';
 function likeLabel(p,count,liked){
   return lang==='en'
@@ -1214,8 +1361,8 @@ function render(animate){
     ${p.sub?`<p class="p-ar">${esc(trText(p.sub))}</p>`:''}
     ${p.match?`<p class="p-sub">${esc(trText(p.match))}</p>`:''}
     ${p.badge?`<span class="p-badge" style="margin:.4rem 1.1rem 0">${esc(trText(p.badge))}</span>`:''}
-    <div class="p-links">${likeBtn(p)}${linkBtns(p,true)}
-      <a class="p-link small" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
+    <div class="p-links">${likeBtn(p)}${copyLinkBtn(p,true)}${linkBtns(p,true)}
+      <a class="p-link small" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — '+posterUrl(p))}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
     </div>
    </article>`).join('');
   $('#showing').textContent=lang==='en'?`Showing ${visible.length} of ${POSTERS.length}`:`عرض ${visible.length} من ${POSTERS.length}`;
@@ -1250,8 +1397,14 @@ $('#clear').onclick=()=>{club='الكل';query='';$('#search').value='';
   render(true); $('#search').focus();};
 
 /* العرض المكبر */
-function openLB(i){lbIndex=i;showLB();$('#lightbox').hidden=false;document.body.classList.add('lb-open');if(visible[i])track('poster-open/'+visible[i].title,'Poster open: '+visible[i].title);}
-function closeLB(){$('#lightbox').hidden=true;document.body.classList.remove('lb-open');}
+const baseTitle=()=>lang==='en'?'thewolf.ly — Wolf Studios | Libyan Football Posters':'thewolf.ly — Wolf Studios | بوسترات الكرة الليبية';
+function openLB(i){lbIndex=i;showLB();$('#lightbox').hidden=false;document.body.classList.add('lb-open');
+  const p=visible[i]; if(p){document.title=p.title+' — thewolf.ly';
+    const u=new URL(location.href); u.searchParams.set('poster',posterId(p)); history.replaceState(null,'',u);
+    track('poster-open/'+p.title,'Poster open: '+p.title);}}
+function closeLB(){$('#lightbox').hidden=true;document.body.classList.remove('lb-open');
+  document.title=baseTitle();
+  const u=new URL(location.href); if(u.searchParams.has('poster')){u.searchParams.delete('poster');history.replaceState(null,'',u);}}
 function showLB(){
   const p=visible[lbIndex]; if(!p)return;
   $('#lb-img').src=p.image; $('#lb-img').alt=(lang==='en'?'Poster ':'بوستر ')+p.title+(p.match?' — '+trText(p.match):'');
@@ -1259,10 +1412,13 @@ function showLB(){
   $('#lb-ar').textContent=trText(p.sub||'');
   $('#lb-sub').textContent=[trText(p.match),p.date].filter(Boolean).join(' · ');
   $('#lb-clubs').textContent=p.clubs.map(nameEn).join(' × ');
-  $('#lb-links').innerHTML=likeBtn(p,'like-lb')+linkBtns(p)+
+  $('#lb-links').innerHTML=likeBtn(p,'like-lb')+copyLinkBtn(p)+linkBtns(p)+
    `<a class="p-link" data-track="wallpaper-download/${esc(p.title)}" href="${esc(p.image)}" download>${lang==='en'?'Download phone wallpaper':'تنزيل خلفية جوال'} ⬇</a>
-    <a class="p-link" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>`;
+    <a class="p-link" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — '+posterUrl(p))}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>
+    <button type="button" class="p-link correct-btn" data-correct-poster="${esc(p.title)}">${lang==='en'?'Correct info':'صحّح معلومة'} ✎</button>`;
   $('#lb-count').textContent=(lbIndex+1)+' / '+visible.length;
+  document.title=p.title+' — thewolf.ly';
+  const u=new URL(location.href); u.searchParams.set('poster',posterId(p)); history.replaceState(null,'',u);
 }
 const step=d=>{lbIndex=(lbIndex+d+visible.length)%visible.length;showLB();};
 $('#lb-next').onclick=()=>step(1); $('#lb-prev').onclick=()=>step(-1);
@@ -1368,7 +1524,7 @@ function renderMatches(){
     const total=counts?CHOICES(m).reduce((t,[c])=>t+(counts[c]||0),0):null;
     const card=POSTERS.find(p=>p.title===m.poster);
     return `<div class="match reveal in"><div class="teams">${esc(nameEn(m.home))} × ${esc(nameEn(m.away))}</div>
-     <div class="when">${esc(m.date)} · ${esc(m.time)} ${lang==='en'?'Libya time':'بتوقيت ليبيا'} · <span data-cd="${esc(m.date)}T${esc(m.time)}:00+02:00"></span></div>
+     <div class="when">${esc(m.date)} · ${esc(m.time)} ${lang==='en'?'Libya time':'بتوقيت ليبيا'} · <span data-cd="${esc(m.date)}T${esc(m.time)}:00+02:00"></span><button type="button" class="ics-btn" data-ics="${i}">${lang==='en'?'Remind me':'ذكّرني بالمباراة'} ⏰</button></div>
      ${card?`<a href="#works" data-goto="${esc(card.title)}">${lang==='en'?'See the poster card':'شاهد بطاقة البوستر'}</a>`:''}
      <div class="pred">${CHOICES(m).map(([c,v])=>
        voteBtn(nameEn(v),mine===v,!!mine||votePending.has(id),counts?(counts[c]||0):0,total,
@@ -1378,6 +1534,7 @@ function renderMatches(){
        :`<p class="vote-total">${lang==='en'?'Your prediction is recorded; percentages are unavailable right now.':'توقعك مسجل، والنسب غير متاحة الآن.'}</p>`):''}
      ${m.result?`<p class="note">${lang==='en'?'Result: ':'النتيجة: '}${esc(trText(m.result))}${mine?(mine===m.result?(lang==='en'?' — your prediction was right 🐺 +3 points':' — توقعك أصاب 🐺 +3 نقاط'):(lang==='en'?' — your prediction missed, 0 points':' — توقعك لم يصب، 0 نقطة')):(lang==='en'?' — you did not predict this match':' — لم تتوقع هذه المباراة')}</p>`:''}
     </div>`;}).join('');
+  $$('#match-list [data-ics]').forEach(b=>b.onclick=()=>downloadICS(MATCHES[+b.dataset.ics]));
   $$('#match-list .pred button').forEach(b=>b.onclick=()=>{
     castPrediction(MATCHES[+b.dataset.m],b.dataset.c,b.dataset.o);});
   $$('#match-list [data-goto]').forEach(a=>a.onclick=()=>{query=a.dataset.goto;$('#search').value=query;club='الكل';render(true);});
@@ -1387,6 +1544,7 @@ function renderMatches(){
     ?(lang==='en'?`Your score on this device: ${hits} of ${done.length} finished matches correct — ${hits*3} points.`
                  :`نتيجتك على هذا الجهاز: أصبت ${hits} من ${done.length} مباريات منتهية — ${hits*3} نقطة.`)
     :'')+(voteError==='pred'?(lang==='en'?' Connection failed, please try again.':' تعذّر الاتصال، حاول مجدداً.'):'');
+  renderGoldBadge(hits);
   tickMatches();
 }
 function tickMatches(){
@@ -1561,6 +1719,168 @@ function renderQuiz(){
   };
 }
 
+
+/* ===== حزمة التفاعلات: تطبيق، طلبات، تصحيحات، محللون، شارة، تذكير ===== */
+const sbInsert=async(table,row)=>{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table,{
+    method:'POST',
+    headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify(row)});
+  if(!r.ok)throw new Error('insert failed');
+};
+const formMsg=(id,ok,ar,en)=>{const el=$(id); if(!el)return;
+  el.textContent=lang==='en'?en:ar; el.className='form-status '+(ok?'ok':'err');};
+function wireForm(formId,statusId,build,eventName,okAr,okEn){
+  const form=$(formId); if(!form)return;
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const fd=new FormData(form);
+    if(String(fd.get('website')||'').trim())return; /* حقل خفي ضد السبام */
+    const row=build(fd);
+    if(!row){formMsg(statusId,false,'عبّئ الحقول المطلوبة، وتأكد أن النصوص ليست طويلة جداً.','Fill the required fields and check the texts are not too long.');return;}
+    const btn=form.querySelector('button[type=submit]'); if(btn)btn.disabled=true;
+    formMsg(statusId,true,'جارٍ الإرسال…','Sending…');
+    try{
+      await sbInsert(row.table,row.data);
+      track(eventName,eventName);
+      form.reset();
+      formMsg(statusId,true,okAr,okEn);
+    }catch(err){
+      /* النص يبقى في النموذج كما هو حتى لا يضيع تعب الزائر */
+      formMsg(statusId,false,'تعذّر الإرسال الآن، نصك محفوظ في النموذج، حاول مجدداً بعد قليل.','Sending failed; your text is still in the form, please try again shortly.');
+    }finally{ if(btn)btn.disabled=false; }
+  };
+}
+const clean=(v,max)=>String(v||'').trim().slice(0,max);
+wireForm('#design-order-form','#design-order-status',fd=>{
+  const name=clean(fd.get('name'),80),contact=clean(fd.get('contact'),120),
+        club=clean(fd.get('club'),80),details=clean(fd.get('details'),1500);
+  if(!name||!contact||!details)return null;
+  return {table:'design_orders',data:{name,contact,club,details}};
+},'design-order-submit','وصل طلبك إلى الذيب 🐺 شكراً لك، سيتواصل معك عبر وسيلة التواصل التي كتبتها.','Your order reached the Wolf 🐺 Thank you; he will contact you via the details you left.');
+wireForm('#correction-form','#correction-status',fd=>{
+  const poster_title=clean(fd.get('poster_title'),160),correction=clean(fd.get('correction'),1500),
+        source=clean(fd.get('source'),300),name=clean(fd.get('name'),80);
+  if(!poster_title||!correction)return null;
+  return {table:'corrections',data:{poster_title,correction,source,name}};
+},'correction-submit','شكراً لك يا بطل 🐺 وصل تصحيحك إلى الذيب، ونتعلم من جمهورنا دائماً.','Thank you 🐺 Your correction reached the Wolf; we always learn from our fans.');
+wireForm('#analysis-form','#analysis-status',fd=>{
+  const author=clean(fd.get('author'),80),title=clean(fd.get('title'),160),
+        club=clean(fd.get('club'),100),body=clean(fd.get('body'),6000);
+  if(!author||!title||!body)return null;
+  return {table:'analyses',data:{author,title,body,club,approved:false}};
+},'analysis-submit','وصل تحليلك للمراجعة 🐺 إن اعتمده الذيب سيظهر في ركن المحللين.','Your analysis was sent for review 🐺 If the Wolf approves it, it will appear in the Analysts’ Corner.');
+
+let analysesRows=null;
+async function loadAnalyses(){
+  try{
+    const rows=await sbGet('analyses?select=author,title,body,club,created_at&approved=eq.true&order=created_at.desc&limit=50');
+    analysesRows=Array.isArray(rows)?rows:[];
+  }catch(e){analysesRows=null;}
+  renderAnalyses();
+}
+function renderAnalyses(){
+  const box=$('#analyses-list'); if(!box)return;
+  const en=lang==='en';
+  if(analysesRows===null){
+    box.innerHTML=`<p class="empty-note">${en?'Analyses could not be loaded right now. You can still send yours below.':'تعذّر تحميل التحليلات الآن، ويمكنك إرسال تحليلك بالأسفل.'}</p>`;return;
+  }
+  if(!analysesRows.length){
+    box.innerHTML=`<p class="empty-note">${en?'No approved analysis yet — be the first analyst in the Wolf’s corner 🐺':'لا تحليل معتمداً بعد، كن أول محلل في ركن الذيب 🐺'}</p>`;return;
+  }
+  box.innerHTML=analysesRows.map(a=>{
+    const when=a.created_at?new Date(a.created_at).toLocaleDateString(en?'en-GB':'ar-LY'):'';
+    return `<article class="analysis-card">
+      <p class="analysis-meta">${esc(a.author||'')}${a.club?' · '+esc(trText(a.club)):''}${when?' · '+esc(when):''}</p>
+      <h3>${esc(a.title||'')}</h3>
+      <p class="analysis-body">${esc(a.body||'')}</p>
+    </article>`;}).join('');
+}
+
+/* نسخ رابط البوستر وفتح نموذج التصحيح معبأ */
+document.addEventListener('click',async e=>{
+  const copy=e.target.closest('[data-copy-poster]');
+  if(copy){
+    const url='https://thewolf.ly/?poster='+encodeURIComponent(copy.dataset.copyPoster);
+    const old=copy.textContent;
+    try{await navigator.clipboard.writeText(url);}
+    catch(err){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+    copy.textContent=lang==='en'?'Copied ✓':'تم النسخ ✓';
+    track('poster-link-copy/'+(copy.dataset.copyTitle||''),'Poster link copied: '+(copy.dataset.copyTitle||''));
+    setTimeout(()=>{copy.textContent=old;},2500);
+    return;
+  }
+  const corr=e.target.closest('[data-correct-poster]');
+  if(corr){
+    closeLB();
+    const input=$('#correction-poster'); if(input)input.value=corr.dataset.correctPoster||'';
+    const sec=$('#corrections'); if(sec)sec.scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
+    track('correction-open/'+(corr.dataset.correctPoster||''),'Correction opened: '+(corr.dataset.correctPoster||''));
+    setTimeout(()=>{const t=$('#correction-text'); if(t)t.focus();},600);
+  }
+});
+
+/* شارة المتوقع الذهبي عند 3 إصابات فأكثر على هذا الجهاز */
+function renderGoldBadge(hits){
+  const box=$('#gold-badge'); if(!box)return;
+  if(!hits||hits<3){box.innerHTML='';return;}
+  const en=lang==='en';
+  const share=en
+    ?`I earned the Golden Predictor badge on thewolf.ly with ${hits} correct predictions 🐺🏅 https://thewolf.ly/#matches`
+    :`حصلت على شارة المتوقع الذهبي في موقع الذيب بعد ${hits} توقعات صحيحة 🐺🏅 https://thewolf.ly/#matches`;
+  box.innerHTML=`<div class="gold-badge"><strong>🏅 ${en?'Golden Predictor':'المتوقع الذهبي'}</strong>
+    <span>${en?hits+' correct predictions on this device — well played!':hits+' توقعات صحيحة على هذا الجهاز، أحسنت يا بطل!'}</span>
+    <a class="p-link" data-track="gold-badge-share" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">${en?'Share badge on WhatsApp':'شارك الشارة واتساب'} ↗</a></div>`;
+}
+
+/* تذكير مباراة بملف تقويم، الموعد بتوقيت ليبيا والتنبيه قبلها بساعة */
+function downloadICS(m){
+  const start=new Date(m.date+'T'+m.time+':00+02:00');
+  const end=new Date(start.getTime()+2*3600*1000);
+  const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title=(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//thewolf.ly//Match Reminder//AR','BEGIN:VEVENT',
+    'UID:'+matchId(m)+'@thewolf.ly','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(start),'DTEND:'+fmt(end),
+    'SUMMARY:'+m.home+' × '+m.away+' — thewolf.ly',
+    'DESCRIPTION:'+(lang==='en'?'Match reminder from thewolf.ly, Libya time.':'تذكير مباراة من موقع الذيب، بتوقيت ليبيا.'),
+    'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download=matchId(m)+'.ics'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  track('match-reminder/'+title,'Match reminder: '+title);
+}
+
+/* تثبيت التطبيق على الجوال */
+let installPrompt=null;
+const renderInstall=()=>{
+  const btn=$('#install-app'),note=$('#install-note'); if(!btn||!note)return;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(standalone){btn.hidden=true;note.hidden=true;return;}
+  if(installPrompt){btn.hidden=false;note.hidden=true;return;}
+  btn.hidden=true;
+  if(ios){note.hidden=false;
+    note.textContent=lang==='en'
+      ?'On iPhone: tap Share, then “Add to Home Screen” to install the Wolf app.'
+      :'على آيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق الذيب.';}
+  else note.hidden=true;
+};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;renderInstall();});
+addEventListener('appinstalled',()=>{installPrompt=null;renderInstall();track('pwa-installed','PWA installed');});
+const installBtn=$('#install-app');
+if(installBtn)installBtn.onclick=async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  const choice=await installPrompt.userChoice.catch(()=>null);
+  track('pwa-install-'+(choice&&choice.outcome?choice.outcome:'unknown'),'PWA install prompt');
+  installPrompt=null; renderInstall();
+};
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='en'?'ltr':'rtl';
@@ -1568,7 +1888,7 @@ function applyLang(){
   btn.textContent=lang==='en'?'العربية':'English';
   btn.setAttribute('aria-label',lang==='en'?'التبديل إلى العربية':'Switch to English');
   translateStatic(); renderMarquee(); renderPostersSub();
-  render(); renderMatches(); renderPoll(); renderQuiz(); tickWeek();
+  render(); renderMatches(); renderPoll(); renderQuiz(); renderAnalyses(); renderInstall(); tickWeek();
   if(orderMsg.value===lastTemplate){lastTemplate=template(currentSvc);orderMsg.value=lastTemplate;}
   orderMsg.dir=lang==='en'?'ltr':'rtl';
   if(!$('#lightbox').hidden) showLB();
@@ -1577,6 +1897,15 @@ function applyLang(){
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';
   try{localStorage.setItem('thewolf-lang',lang)}catch(e){} track('language-switch/'+lang,'Language switch to '+lang); applyLang();};
 applyLang();
+loadAnalyses();
+(function(){
+  const pid=new URLSearchParams(location.search).get('poster');
+  if(!pid)return;
+  const p=POSTERS.find(x=>posterId(x)===pid);
+  if(!p)return;
+  club='الكل'; query=''; const sb=$('#search'); if(sb)sb.value=''; render(false);
+  const i=visible.indexOf(p); if(i>=0)openLB(i);
+})();
 loadPollCounts(); loadPredCounts(); migrateLocalVotes();
 
 /* ===== فحص تحديث الموقع: الزائر العائد قد يرى نسخة محفوظة قديمة =====
