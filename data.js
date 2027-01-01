@@ -194,12 +194,82 @@ const POSTERS = [
 // حدّث هذه القائمة كل جولة: غيّر الفرق والتاريخ والوقت بتوقيت ليبيا،
 // وposter هو عنوان بطاقة البوستر في المعرض إن وجدت، اتركه فارغاً إن لم توجد.
 // result اتركه فارغاً قبل المباراة، وبعدها اكتب اسم الفائز أو "تعادل" ليرى الزائر نتيجته.
+// stadium الملعب إن تأكد من مصدر رسمي، اتركه فارغاً إن لم يتأكد ولا تخترعه.
+// راجع جدول الجولة أسبوعياً من لجنة تنظيم المسابقات أولاً ثم Jadwal Live، ولا تنشر إلا بعد مراجعتك.
 const MATCHES = [
-  { home:"الأخضر", away:"التعاون", date:"2027-01-01", time:"15:00", poster:"FIRST LIGHT", result:"" },
-  { home:"الاتحاد", away:"الوطن", date:"2027-01-01", time:"15:30", poster:"", result:"" },
-  { home:"النصر", away:"دارنس", date:"2027-01-01", time:"18:00", poster:"", result:"" },
+  { home:"الأخضر", away:"التعاون", date:"2027-01-01", time:"15:00", poster:"FIRST LIGHT", stadium:"", result:"" },
+  { home:"الاتحاد", away:"الوطن", date:"2027-01-01", time:"15:30", poster:"", stadium:"", result:"" },
+  { home:"النصر", away:"دارنس", date:"2027-01-01", time:"18:00", poster:"", stadium:"", result:"" },
 ];
 
 // ---------- تصويت الجمهور: سؤال واحد بخيارين ----------
 // غيّر السؤال والخيارين كل أسبوع، وغيّر id حتى يبدأ تصويت جديد.
 const POLL = { id:"nasr-darnes-2027-01-01", question:"الفحامة أم الأنيق؟", options:["الفحامة","الأنيق"] };
+
+// ---------- الأندية والمنتخبات: صفحة كل نادٍ ----------
+// اللقب والمدينة المؤكدان فقط من مرجع الألقاب، والفارغ يعني غير مؤكد فلا تخترعه.
+// color لون عرض في الموقع فقط. لإضافة نادٍ انسخ سطراً وغيّر كلماته.
+const CLUBS = [
+  { name:"الأخضر", nickname:"العنيد", city:"البيضاء", color:"#1faa59" },
+  { name:"الأهلي طرابلس", nickname:"القلعة الخضراء", city:"طرابلس", color:"#159947" },
+  { name:"النصر", nickname:"الفحامة", city:"بنغازي", color:"#0e7a3d" },
+  { name:"الاتحاد", nickname:"التيحة", city:"طرابلس", color:"#d7263d" },
+  { name:"الهلال", nickname:"القلعة الزرقاء", city:"بنغازي", color:"#2471c5" },
+  { name:"الأهلي بنغازي", nickname:"الجزارة", city:"بنغازي", color:"#c1272d" },
+  { name:"المدينة", nickname:"الحواتة", city:"طرابلس", color:"#222222" },
+  { name:"السويحلي", nickname:"الفرسان", city:"مصراتة", color:"#c1272d" },
+  { name:"الصداقة", nickname:"القلعة الصفراء", city:"شحات", color:"#e3b505" },
+  { name:"الأفريقي", nickname:"العريق", city:"درنة", color:"#7a4a21" },
+  { name:"دارنس", nickname:"الأنيق", city:"درنة", color:"#e3b505" },
+  { name:"التحدي", nickname:"الفهود", city:"بنغازي", color:"#333333" },
+  { name:"الخمس", nickname:"الريّاس", city:"الخمس", color:"#1b7f9e" },
+  { name:"البطنان", nickname:"", city:"طبرق", color:"#444444" },
+  { name:"خليج سرت", nickname:"الخلجاوي", city:"سرت", color:"#1b7f9e" },
+  { name:"بنغازي الجديدة", nickname:"", city:"بنغازي", color:"#5b7a99" },
+  { name:"الاتحاد العسكري", nickname:"", city:"", color:"#5a6b3c" },
+  { name:"التعاون", nickname:"حاكم الوسطى", city:"إجدابيا", color:"#e3b505" },
+  { name:"الشرارة", nickname:"", city:"سبها", color:"#e07b24" },
+  { name:"البشائر", nickname:"", city:"مصراتة", color:"#5b7a99" },
+  { name:"الملعب الليبي", nickname:"", city:"", color:"#5b7a99" },
+  { name:"الاتحاد المصراتي", nickname:"", city:"مصراتة", color:"#8a3324" },
+  { name:"الصباح", nickname:"قطار الصباح", city:"مصراتة", color:"#1faa59" },
+  { name:"الوطن", nickname:"", city:"أبو عيسى", color:"#5b7a99" },
+  { name:"الأولمبي", nickname:"", city:"الزاوية", color:"#2471c5" },
+  { name:"الشموع", nickname:"القلعة الشمعاوية", city:"مصراتة", color:"#e07b24" },
+  { name:"منتخب ليبيا", nickname:"", city:"", color:"#159947" },
+  { name:"منتخب تونس", nickname:"", city:"", color:"#c1272d" },
+  { name:"منتخب ليبيا تحت 23", nickname:"", city:"", color:"#159947" },
+  { name:"منتخب غانا تحت 23", nickname:"", city:"", color:"#e3b505" },
+  { name:"ديربان سيتي", nickname:"", city:"", color:"#2471c5" },
+  { name:"عزام", nickname:"", city:"", color:"#2471c5" },
+  { name:"الجيش الملكي", nickname:"", city:"", color:"#333333" },
+];
+
+// ---------- اللاعبون: قائمة كل نادٍ ----------
+// من أسماء لاعبي البوسترات. الرقم والنادي المؤكدان فقط، والفارغ يظهر «؟» حتى يثبت.
+// image صورة اللاعب اختيارية: ضعها لاحقاً في مجلد players واكتب "players/الاسم.jpg"،
+// وإن تركتها فارغة ظهرت صورة رمزية مؤقتة. creditedBy اسم من عرّف اللاعب بعد اعتمادك.
+const PLAYERS = [
+  { name:"آري بابل", club:"الأخضر", number:"30", image:"", creditedBy:"" },
+  { name:"الصاوي", club:"الأفريقي", number:"21", image:"", creditedBy:"" },
+  { name:"مؤيد اللافي", club:"الأهلي طرابلس", number:"", image:"", creditedBy:"" },
+  { name:"بوا كاني", club:"", number:"", image:"", creditedBy:"" },
+  { name:"الهوني", club:"", number:"", image:"", creditedBy:"" },
+  { name:"توغاي", club:"", number:"", image:"", creditedBy:"" },
+  { name:"القجدار", club:"", number:"", image:"", creditedBy:"" },
+  { name:"يوسف", club:"", number:"", image:"", creditedBy:"" },
+  { name:"جفالة", club:"", number:"", image:"", creditedBy:"" },
+  { name:"كوكي", club:"", number:"", image:"", creditedBy:"" },
+  { name:"الجازولي نوح", club:"", number:"", image:"", creditedBy:"" },
+  { name:"عبد الكريم حلمي", club:"الأخضر", number:"", image:"", creditedBy:"" },
+  { name:"الشلوي", club:"", number:"", image:"", creditedBy:"" },
+  { name:"الحبيشي", club:"", number:"", image:"", creditedBy:"" },
+  { name:"بوكو", club:"", number:"", image:"", creditedBy:"" },
+  { name:"العرفي", club:"", number:"", image:"", creditedBy:"" },
+];
+
+// ---------- من هذا اللاعب؟ صور بلا اسم أو رقم ----------
+// ضع صورة اللاعب في مجلد players ثم أضف سطراً: { image:"players/صورة.jpg", hint:"ناديه أو المباراة إن عرفتهما" }
+// الجمهور يرسل التعريف إليك للمراجعة، ولا يظهر شيء قبل اعتمادك وإضافته إلى PLAYERS.
+const UNKNOWN_PLAYERS = [
+];

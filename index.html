@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270101-5">
+<meta name="site-version" content="20270101-6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b16">
@@ -757,6 +757,24 @@
   .empty-note{border:1px dashed rgba(148,184,255,.4);border-radius:var(--radius);padding:1.4rem;text-align:center;
     color:var(--muted);font-weight:800}
   @media(max-width:720px){.form-grid{grid-template-columns:1fr}}
+
+  /* مباريات الأسبوع والأندية واللاعبون */
+  .team-link{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:.1rem .2rem;border-radius:.4rem}
+  .team-link:hover{color:var(--amber);text-decoration:underline}
+  .club-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+  .club-card{text-align:start;background:var(--card,#0d1626);border:1px solid var(--border,#1e2c47);border-inline-start:5px solid var(--club,#f5a623);border-radius:1rem;padding:.9rem;cursor:pointer;color:inherit;font:inherit}
+  .club-card:hover{border-color:var(--amber)}
+  .club-card b{display:block;font-size:1.05rem}.club-card span{color:var(--faint);font-size:.85rem}
+  .club-panel{position:fixed;inset:0;z-index:1300;background:rgba(2,6,16,.82);display:flex;align-items:flex-end;justify-content:center}
+  .club-panel[hidden]{display:none}
+  .club-sheet{background:#0a1322;color:#eef3fb;width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:1.4rem 1.4rem 0 0;padding:1.4rem;border-top:5px solid var(--club,#f5a623)}
+  .player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem;margin-top:1rem}
+  .player-card{background:#0d1930;border:1px solid #1e2c47;border-radius:1rem;padding:.8rem;text-align:center}
+  .player-ava{width:74px;height:74px;margin:0 auto .5rem;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--club,#334),#101d33);border:3px solid var(--club,#f5a623);overflow:hidden}
+  .player-ava img{width:100%;height:100%;object-fit:cover}
+  .player-num{color:var(--amber);font-weight:900}
+  .unknown-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem;margin-bottom:1.2rem}
+  .unknown-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1rem}
 </style>
 </head>
 <body>
@@ -871,8 +889,8 @@
   <section class="matches" id="matches">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="en-tag">MATCH CENTRE</p>
-        <h2>مركز المباريات والتوقعات</h2>
+        <p class="en-tag">MATCHES OF THE WEEK</p>
+        <h2>مباريات الأسبوع</h2>
         <p>مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.</p>
       </div>
       <div id="match-list"></div>
@@ -885,6 +903,41 @@
       </div>
       <div class="poll" id="poll-box"></div>
       <p class="note" id="poll-note">صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.</p>
+    </div>
+  </section>
+
+
+  <section id="clubs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">CLUBS & PLAYERS</p>
+        <h2>الأندية واللاعبون</h2>
+        <p>اضغط اسم أي نادٍ لترى لقبه ومدينته وبوستراته وقائمة لاعبيه بأرقامهم. الرقم «؟» يعني لم يثبت بعد، وساعدنا بتعريفه في ركن «من هذا اللاعب؟».</p>
+      </div>
+      <div class="club-grid" id="club-grid"></div>
+    </div>
+  </section>
+
+  <section id="unknown">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">WHO IS THIS PLAYER?</p>
+        <h2>من هذا اللاعب؟</h2>
+        <p>صور لاعبين عند الذيب لا يعرف اسمهم أو رقمهم بعد. عرّفهم لنا، فيصل التعريف إلى الذيب للمراجعة ولا ينشر مباشرة، وبعد اعتماده يظهر اللاعب في قائمة ناديه ومعه شارة من عرّفه إن كتب اسمه.</p>
+      </div>
+      <div class="unknown-grid" id="unknown-grid"></div>
+      <form id="identify-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="id-name">اسم اللاعب</label><input id="id-name" name="player_name" maxlength="80" required placeholder="مثال: آري بابل"></div>
+          <div class="field"><label for="id-number">رقمه</label><input id="id-number" name="player_number" maxlength="10" placeholder="مثال: 30"></div>
+          <div class="field"><label for="id-club">ناديه</label><input id="id-club" name="player_club" maxlength="80" placeholder="مثال: الأخضر"></div>
+          <div class="field"><label for="id-by">اسمك (اختياري)</label><input id="id-by" name="contributor" maxlength="80" placeholder="لشارة من عرّف اللاعب"></div>
+          <div class="field full"><label for="id-photo">الصورة أو البوستر</label><input id="id-photo" name="photo_ref" maxlength="160" placeholder="اسم الصورة أو عنوان البوستر الذي رأيته"></div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+        </div>
+        <button class="btn btn-amber" type="submit">أرسل التعريف للذيب</button>
+        <p class="form-status" id="identify-status" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -1085,6 +1138,10 @@
   <button type="button" id="updateDismiss" aria-label="إغلاق">✕</button>
 </div>
 
+
+<div class="club-panel" id="club-panel" hidden role="dialog" aria-modal="true" aria-label="صفحة النادي">
+  <div class="club-sheet" id="club-sheet"></div>
+</div>
 <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض مكبر للبوستر">
   <div class="lb-backdrop" data-lb-close></div>
   <figure class="lb-box">
@@ -1104,7 +1161,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270101-5"></script>
+<script src="data.js?v=20270101-6"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -1112,7 +1169,7 @@ let lang='ar'; try{lang=localStorage.getItem('thewolf-lang')==='en'?'en':'ar'}ca
 /* إحصائيات GoatCounter: زيارات ونقرات فقط، بلا بيانات شخصية، واللوحة خاصة بالذيب */
 const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true});}catch(e){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.track);});
-const NAME_EN={'الأخضر':'Al Akhdar','التعاون':'Al Taawoun','الهلال':'Al Hilal','الأهلي بنغازي':'Al Ahly Benghazi','خليج سرت':'Khaleej Sirte','التحدي':'Al Tahaddy','الصداقة':'Al Sadaqa','بنغازي الجديدة':'Benghazi Al Jadida','الاتحاد المصراتي':'Al Ittihad Misrata','الأهلي طرابلس':'Al Ahly Tripoli','الأفريقي':'Al Afriqi','الصباح':'Al Sabah','الاتحاد':'Al Ittihad','الشرارة':'Al Sharara','النصر':'Al Nasr','دارنس':'Darnes','المدينة':'Al Madina','ديربان سيتي':'Durban City','البشائر':'Al Bashair','الاتحاد العسكري':'Al Ittihad Al Askari','الخمس':'Al Khums','الوطن':'Al Watan','البطنان':'Al Butnan','الجيش الملكي':'AS FAR','السويحلي':'Al Swehly','الأولمبي':'Al Olompi','عزام':'Azam','الملعب الليبي':'Al Malaab Al Libi','منتخب ليبيا تحت 23':'Libya U23','منتخب غانا تحت 23':'Ghana U23','منتخب ليبيا':'Libya','منتخب تونس':'Tunisia','الشموع':'Al Shomoo','الكل':'All','تعادل':'Draw','الصاوي':'Al Sawi','بوا كاني':'Boua Kane','الهوني':'Al Houni','اللافي':'Al Lafi','آري بابل':'Ary Babil','توغاي':'Tougai','القجدار':'Al Qajdar','يوسف':'Youssef','جفالة':'Jafala','كوكي':'Kouki','مؤيد اللافي':'Moayad Al Lafi','الجازولي نوح':'Al Jazouli Nouh','الجازولي':'Al Jazouli','عبد الكريم حلمي':'Abdel Karim Helmi','بابل':'Babil','الشلوي':'Al Shalwi','الحبيشي':'Al Habishi','بوكو':'Boukou','العرفي':'Al Orfi','محمد خليل':'Mohamed Khalil','مايلي':'Mayli','نوح':'Nouh','المصراتي':'Al Misrati','الفحامة':'Al Fahama','الأنيق':'Al Aneeq'};
+const NAME_EN={'الأخضر':'Al Akhdar','التعاون':'Al Taawoun','الهلال':'Al Hilal','الأهلي بنغازي':'Al Ahly Benghazi','خليج سرت':'Khaleej Sirte','التحدي':'Al Tahaddy','الصداقة':'Al Sadaqa','بنغازي الجديدة':'Benghazi Al Jadida','الاتحاد المصراتي':'Al Ittihad Misrata','الأهلي طرابلس':'Al Ahly Tripoli','الأفريقي':'Al Afriqi','الصباح':'Al Sabah','الاتحاد':'Al Ittihad','الشرارة':'Al Sharara','النصر':'Al Nasr','دارنس':'Darnes','المدينة':'Al Madina','ديربان سيتي':'Durban City','البشائر':'Al Bashair','الاتحاد العسكري':'Al Ittihad Al Askari','الخمس':'Al Khums','الوطن':'Al Watan','البطنان':'Al Butnan','الجيش الملكي':'AS FAR','السويحلي':'Al Swehly','الأولمبي':'Al Olompi','عزام':'Azam','الملعب الليبي':'Al Malaab Al Libi','منتخب ليبيا تحت 23':'Libya U23','منتخب غانا تحت 23':'Ghana U23','منتخب ليبيا':'Libya','منتخب تونس':'Tunisia','الشموع':'Al Shomoo','الكل':'All','تعادل':'Draw','الصاوي':'Al Sawi','بوا كاني':'Boua Kane','الهوني':'Al Houni','اللافي':'Al Lafi','آري بابل':'Ary Babil','توغاي':'Tougai','القجدار':'Al Qajdar','يوسف':'Youssef','جفالة':'Jafala','كوكي':'Kouki','مؤيد اللافي':'Moayad Al Lafi','الجازولي نوح':'Al Jazouli Nouh','الجازولي':'Al Jazouli','عبد الكريم حلمي':'Abdel Karim Helmi','بابل':'Babil','الشلوي':'Al Shalwi','الحبيشي':'Al Habishi','بوكو':'Boukou','العرفي':'Al Orfi','محمد خليل':'Mohamed Khalil','مايلي':'Mayli','نوح':'Nouh','المصراتي':'Al Misrati','الفحامة':'Al Fahama','الأنيق':'Al Aneeq','العنيد':'The Stubborn','القلعة الخضراء':'The Green Castle','التيحة':'Al Tiha','الجزارة':'The Butchers','الحواتة':'Al Hawata','الفرسان':'The Knights','القلعة الصفراء':'The Yellow Castle','العريق':'The Ancient','الفهود':'The Cheetahs','الريّاس':'The Captains','الخلجاوي':'Al Khaljawi','حاكم الوسطى':'Ruler of the Middle','قطار الصباح':'Morning Train','القلعة الشمعاوية':'The Candle Castle','البيضاء':'Al Bayda','طرابلس':'Tripoli','بنغازي':'Benghazi','مصراتة':'Misrata','شحات':'Shahat','درنة':'Derna','الخمس':'Al Khums','طبرق':'Tobruk','سرت':'Sirte','إجدابيا':'Ajdabiya','سبها':'Sabha','الزاوية':'Al Zawiya','أبو عيسى':'Abu Issa',};
 const PHRASE_EN={'قادم الجمعة 10:00 بتوقيت ليبيا':'Coming Friday 10:00 Libya time','الضوء الأول أم حاكم الوسطى؟':'First Light or Ruler of the Middle?','الفحامة أم الأنيق؟':'Al Fahama or Al Aneeq?','بوستر النتيجة الأول':'first result poster','بوستر النتيجة الثاني':'second result poster','بوسترا يوم المباراة':'matchday posters','بوستر يوم المباراة':'matchday poster','بوستر النتيجة':'result poster','النتيجة بعد الصافرة':'the result after the whistle','يوم مباراة':'Matchday:','يوم المباراة':'Matchday','منشور ترويجي لأعمالي على بيهانس':'promotional post for my Behance work','غير نسخة بوا كاني الموجودة في الموقع':'not the Boua Kane version on the site','نسخة المصراتي 8 الداكنة':'dark Al Misrati 8 version','النسخة الفاتحة':'light version','نسخة العشية':'evening version','أعمالي على':'My work on','نهاية الشوط الأول':'Half-time:','كأس الكونفدرالية':'Confederation Cup','القيادة هي الصوت الوحيد':'Leadership is the only voice','الفهود في عرينهم':'The leopards in their den','منشور صورة بلا كابشن':'photo post without caption','الصيد اكتمل':'The hunt is complete','نام جيداً يا وطن':'Sleep well, Al Watan','الكابوس يعود إلى البيت':'The nightmare returns home','البوابة تفتح':'The gate opens','البوابة تنفتح':'The gate opens','تبدأ المواجهة':'The clash begins','الجدار الأخير':'The Last Wall','عد تنازلي':'countdown','ذكرى التأسيس':'founding anniversary','أربع صور':'four photos','قصة هدف':'Goal story:','الضوء الأول':'First Light','القلعة الزرقاء':'Blue Castle','إلى الخليج':'Into the Gulf','الأرض القديمة':'Ancient Ground','لهب واحد':'One Flame','الموجة الثامنة':'Eighth Wave','الموجة أم الجدار؟':'Wave or Wall?','خيط/حبل':'thread/rope','تطريز':'embroidery','بيتنا':'Our House','غداً':'Tomorrow','غدًا':'Tomorrow','يومان':'two days','أيام':'days','بقي':'Remaining:','بعد':'in','الكابوس':'the nightmare','إلى البيت':'home','نتيجة':'Result:','عاماً':'years','رقم':'No.','أم':'or','بوسترات':'posters','بوستر':'poster'};
 const TR_ENTRIES=Object.entries({...PHRASE_EN,...NAME_EN}).sort((a,b)=>b[0].length-a[0].length);
 const nameEn=n=>lang==='en'?(NAME_EN[n]||n):n;
@@ -1131,7 +1188,7 @@ const UI_EN={
 'بوستراً في المعرض':'posters in the gallery','من أبريل إلى ديسمبر 2026':'April to December 2026','نادياً ومنتخباً':'clubs & national teams','في فلترة الأعمال':'in the works filter','أشهر من العمل':'months of work','أبريل – ديسمبر 2026':'April – December 2026',
 'قادم الجمعة 10:00 بتوقيت ليبيا':'Coming Friday 10:00 Libya time','الضوء الأول — الأخضر × التعاون':'First Light — Al Akhdar × Al Taawoun','موعد النشر: الجمعة 1 يناير 2027، الساعة 10:00 صباحاً بتوقيت ليبيا':'Publishing: Friday 1 January 2027, 10:00 AM Libya time','«الضوء الأول أم حاكم الوسطى؟»':'“First Light or Ruler of the Middle?”',
 'يوم':'days','ساعة':'hours','دقيقة':'minutes','ثانية':'seconds','نُشر الآن 🐺 تابعه على منصات الذيب':'Published now 🐺 Follow it on the Wolf’s platforms','شاهد كل البوسترات':'See all posters',
-'مركز المباريات والتوقعات':'Match Centre & Predictions','مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.':'Today’s matches in Libya time. Predict the winner or a draw and see the fans’ real prediction percentages. Once per device, no account, no sign-up.',
+'مباريات الأسبوع':'Matches of the Week','مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.':'Today’s matches in Libya time. Predict the winner or a draw and see the fans’ real prediction percentages. Once per device, no account, no sign-up.',
 'تصويت الجمهور':'Fan Vote','صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.':'Vote once from your device to see the fans’ real percentages.',
 'اختبار المشجع':'Fan Quiz','خمسة أسئلة من ألقاب الأندية الليبية وأرشيف الذيب. جاوب واعرف لقبك، وشارك نتيجتك مع جمهورك.':'Five questions from Libyan club nicknames and the Wolf’s archive. Answer, earn your title, and share your score with your fans.',
 'كل البوسترات':'All Posters','مسح الفلتر والبحث':'Clear filter & search','لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.':'No matching posters here 🐺 Try another name, or clear the filter to see the full gallery.',
@@ -1158,7 +1215,12 @@ const UI_EN={
 'العد التنازلي لنشر بوستر FIRST LIGHT':'Countdown to the FIRST LIGHT poster','فلترة البوسترات حسب النادي':'Filter posters by club',
 'ابحث باسم لاعب أو نادٍ أو عنوان بوستر…':'Search by player, club or poster title…','بحث في البوسترات باسم اللاعب أو النادي أو العنوان':'Search posters by player, club or title',
 'نوع التصميم':'Design type','روابط التواصل':'Social links','العودة إلى أعلى الصفحة':'Back to top','عرض مكبر للبوستر':'Enlarged poster view','إغلاق العرض المكبر':'Close enlarged view','البوستر السابق':'Previous poster','البوستر التالي':'Next poster',
-'ثبّت تطبيق الذيب':'Install the Wolf app','ركن المحللين':"Analysts' Corner",
+'ثبّت تطبيق الذيب':'Install the Wolf app',
+'الأندية واللاعبون':'Clubs & Players','من هذا اللاعب؟':'Who Is This Player?',
+'اضغط اسم أي نادٍ لترى لقبه ومدينته وبوستراته وقائمة لاعبيه بأرقامهم. الرقم «؟» يعني لم يثبت بعد، وساعدنا بتعريفه في ركن «من هذا اللاعب؟».':'Tap any club to see its nickname, city, posters and player list with numbers. A “?” number is not confirmed yet — help us identify it in “Who Is This Player?”.',
+'صور لاعبين عند الذيب لا يعرف اسمهم أو رقمهم بعد. عرّفهم لنا، فيصل التعريف إلى الذيب للمراجعة ولا ينشر مباشرة، وبعد اعتماده يظهر اللاعب في قائمة ناديه ومعه شارة من عرّفه إن كتب اسمه.':'Player photos the Wolf cannot name or number yet. Identify them for us: your answer reaches the Wolf for review and is not published directly; once approved, the player joins his club list with a credit badge for whoever identified him.',
+'اسم اللاعب':'Player name','رقمه':'His number','ناديه':'His club','الصورة أو البوستر':'Photo or poster','أرسل التعريف للذيب':'Send identification to the Wolf',
+'مثال: آري بابل':'e.g. Ary Babil','مثال: 30':'e.g. 30','لشارة من عرّف اللاعب':'For the identifier credit badge','اسم الصورة أو عنوان البوستر الذي رأيته':'Photo name or poster title you saw','صفحة النادي':'Club page','ركن المحللين':"Analysts' Corner",
 'صندوق طلبات التصميم':'Design order inbox','أو اترك طلبك هنا مباشرة، فيصل الذيب مرتباً في صندوقه، بجانب طريقة الرسائل لا بديلاً عنها. لا ترسل رقم حساب أو كلمة سر.':'Or leave your order here directly and it reaches the Wolf neatly in his inbox, alongside messaging, not instead of it. Never send an account number or password.',
 'اسمك':'Your name','وسيلة التواصل':'How to reach you','النادي':'Club','تفاصيل التصميم':'Design details','أرسل الطلب للذيب':'Send the order to the Wolf',
 'مثال: أحمد من بنغازي':'e.g. Ahmed from Benghazi','رقم واتساب أو حساب فيسبوك/إنستقرام':'WhatsApp number or Facebook/Instagram account','مثال: الأخضر':'e.g. Al Akhdar','المباراة أو الفكرة، اللاعب ورقمه، وموعد النشر المطلوب بتوقيت ليبيا':'The match or idea, the player and his number, and the wanted publishing time in Libya time',
@@ -1174,7 +1236,7 @@ const UI_EN={
 'مثال: محلل من البيضاء':'e.g. Analyst from Al Bayda','مثال: النصر × دارنس':'e.g. Al Nasr × Darnes','عنوان قصير يلخص فكرتك':'A short title that sums up your idea','اكتب تحليلك الكروي هنا، باحترام ودون تجريح':'Write your football analysis here, respectfully and without insults',
 };
 const origText=new WeakMap(), origAttr=new WeakMap();
-const DYNAMIC='#analyses-list,#design-order-status,#correction-status,#analysis-status,#install-note,#quiz-box,#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
+const DYNAMIC='#analyses-list,#design-order-status,#correction-status,#analysis-status,#install-note,#quiz-box,#grid,#filters,#sort-bar,#follow-bar,#match-list,#club-grid,#unknown-grid,#club-sheet,#identify-status,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
 function translateStatic(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -1335,9 +1397,9 @@ function renderSortFollow(){
 function renderFilters(){
   $('#filters').innerHTML=['الكل',...clubList].map(c=>
     `<button type="button" class="club-btn${c===club?' is-on':''}" data-club="${esc(c)}" aria-pressed="${c===club}">${esc(nameEn(c))} <span>${c==='الكل'?POSTERS.length:clubCounts[c]}</span></button>`).join('');
-  $$('#filters button').forEach(b=>b.onclick=()=>{club=b.dataset.club;
+  $$('#filters button').forEach(b=>{b.ondblclick=()=>{if(b.dataset.club!=='الكل')openClub(b.dataset.club);};b.onclick=()=>{club=b.dataset.club;
     const u=new URL(location); club==='الكل'?u.searchParams.delete('club'):u.searchParams.set('club',club);
-    history.replaceState(null,'',u); render(true);});
+    history.replaceState(null,'',u); render(true);};});
 }
 const norm=s=>(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'')
   .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
@@ -1411,7 +1473,7 @@ function showLB(){
   $('#lb-en').textContent=p.title;
   $('#lb-ar').textContent=trText(p.sub||'');
   $('#lb-sub').textContent=[trText(p.match),p.date].filter(Boolean).join(' · ');
-  $('#lb-clubs').textContent=p.clubs.map(nameEn).join(' × ');
+  $('#lb-clubs').innerHTML=p.clubs.map(c=>`<button type="button" class="team-link" data-club-open="${esc(c)}">${esc(nameEn(c))}</button>`).join(' × ');
   $('#lb-links').innerHTML=likeBtn(p,'like-lb')+copyLinkBtn(p)+linkBtns(p)+
    `<a class="p-link" data-track="wallpaper-download/${esc(p.title)}" href="${esc(p.image)}" download>${lang==='en'?'Download phone wallpaper':'تنزيل خلفية جوال'} ⬇</a>
     <a class="p-link" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — '+posterUrl(p))}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>
@@ -1523,7 +1585,7 @@ function renderMatches(){
     const counts=predCounts?(predCounts[id]||{}):null;
     const total=counts?CHOICES(m).reduce((t,[c])=>t+(counts[c]||0),0):null;
     const card=POSTERS.find(p=>p.title===m.poster);
-    return `<div class="match reveal in"><div class="teams">${esc(nameEn(m.home))} × ${esc(nameEn(m.away))}</div>
+    return `<div class="match reveal in"><div class="teams"><button type="button" class="team-link" data-club-open="${esc(m.home)}">${esc(nameEn(m.home))}</button> × <button type="button" class="team-link" data-club-open="${esc(m.away)}">${esc(nameEn(m.away))}</button></div>${m.stadium?`<div class="when">🏟 ${esc(trText(m.stadium))}</div>`:''}
      <div class="when">${esc(m.date)} · ${esc(m.time)} ${lang==='en'?'Libya time':'بتوقيت ليبيا'} · <span data-cd="${esc(m.date)}T${esc(m.time)}:00+02:00"></span><button type="button" class="ics-btn" data-ics="${i}">${lang==='en'?'Remind me':'ذكّرني بالمباراة'} ⏰</button></div>
      ${card?`<a href="#works" data-goto="${esc(card.title)}">${lang==='en'?'See the poster card':'شاهد بطاقة البوستر'}</a>`:''}
      <div class="pred">${CHOICES(m).map(([c,v])=>
@@ -1820,6 +1882,69 @@ document.addEventListener('click',async e=>{
   }
 });
 
+
+/* ===== الأندية واللاعبون ومن هذا اللاعب؟ ===== */
+const clubInfo=n=>(typeof CLUBS!=='undefined'?CLUBS:[]).find(c=>c.name===n)||{name:n,nickname:'',city:'',color:'#f5a623'};
+function renderClubs(){
+  const box=$('#club-grid'); if(!box)return;
+  const en=lang==='en';
+  const list=(typeof CLUBS!=='undefined'?CLUBS:[]).slice().sort((a,b)=>(clubCounts[b.name]||0)-(clubCounts[a.name]||0));
+  box.innerHTML=list.map(c=>`<button type="button" class="club-card" data-club-open="${esc(c.name)}" style="--club:${esc(c.color||'#f5a623')}">
+    <b>${esc(nameEn(c.name))}</b><span>${[c.nickname?trText(c.nickname):'',c.city?trText(c.city):'',(clubCounts[c.name]||0)+' '+(en?'posters':'بوستراً')].filter(Boolean).join(' · ')}</span></button>`).join('');
+}
+function openClub(name){
+  const c=clubInfo(name), en=lang==='en';
+  const squad=(typeof PLAYERS!=='undefined'?PLAYERS:[]).filter(p=>p.club===name);
+  const sheet=$('#club-sheet'); sheet.style.setProperty('--club',c.color||'#f5a623');
+  sheet.innerHTML=`<button type="button" class="btn btn-ghost" id="club-close">${en?'Close':'إغلاق'} ✕</button>
+   <h2 style="margin:.6rem 0 .2rem">${esc(nameEn(c.name))}</h2>
+   <p class="note">${[c.nickname?trText(c.nickname):'',c.city?trText(c.city):''].filter(Boolean).join(' · ')||(en?'Nickname and city not confirmed yet.':'اللقب والمدينة غير مؤكدين بعد.')}</p>
+   <p><b>${clubCounts[name]||0}</b> ${en?'posters in the archive':'بوستراً في الأرشيف'}
+   <button type="button" class="btn btn-amber" id="club-posters">${en?'Show its posters':'عرض بوستراته'}</button></p>
+   <h3>${en?'Players':'اللاعبون'} (${squad.length})</h3>
+   <input type="search" id="squad-search" placeholder="${en?'Search a player…':'ابحث عن لاعب…'}" aria-label="${en?'Search players':'بحث في اللاعبين'}" style="width:100%;padding:.7rem;border-radius:.8rem">
+   <div class="player-grid" id="squad-grid"></div>`;
+  const draw=q=>{
+    const rows=squad.filter(p=>!q||norm(p.name).includes(norm(q)));
+    $('#squad-grid').innerHTML=rows.length?rows.map(p=>`<div class="player-card" style="--club:${esc(c.color||'#f5a623')}">
+      <div class="player-ava">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:esc((nameEn(p.name)||'?').trim().charAt(0))}</div>
+      <b>${esc(nameEn(p.name))}</b><div class="player-num">${en?'No.':'رقم'} ${esc(p.number||'؟')}</div>
+      ${p.creditedBy?`<div class="note">★ ${en?'Identified by':'عرّفه'} ${esc(p.creditedBy)}</div>`:''}</div>`).join('')
+      :`<p class="note">${en?'No confirmed players in this club list yet. Help us in “Who Is This Player?”.':'لا لاعبين مؤكدين في قائمة هذا النادي بعد، ساعدنا في ركن «من هذا اللاعب؟».'}</p>`;
+  };
+  draw('');
+  $('#squad-search').oninput=e=>draw(e.target.value);
+  $('#club-close').onclick=closeClub;
+  $('#club-posters').onclick=()=>{closeClub();club=name;query='';$('#search').value='';
+    const u=new URL(location);u.searchParams.set('club',club);history.replaceState(null,'',u);
+    render(true);$('#works').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});};
+  $('#club-panel').hidden=false; document.body.classList.add('lb-open');
+  track('club-open/'+slugEn(name),'Club open: '+(NAME_EN[name]||name));
+}
+function closeClub(){$('#club-panel').hidden=true;document.body.classList.remove('lb-open');}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-club-open]');
+  if(b){if(!$('#lightbox').hidden)closeLB();openClub(b.dataset.clubOpen);return;}
+  if(e.target.id==='club-panel')closeClub();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#club-panel').hidden)closeClub();});
+function renderUnknown(){
+  const box=$('#unknown-grid'); if(!box)return;
+  const en=lang==='en', list=typeof UNKNOWN_PLAYERS!=='undefined'?UNKNOWN_PLAYERS:[];
+  box.innerHTML=list.length?list.map((u,i)=>`<figure class="unknown-card">
+    <img src="${esc(u.image)}" alt="${en?'Unknown player':'لاعب مجهول'} ${i+1}" loading="lazy">
+    <figcaption class="note">${esc(trText(u.hint||''))}</figcaption></figure>`).join('')
+   :`<p class="empty-note">${en?'No unknown photos yet 🐺 When the Wolf adds one, your identification will help complete the club lists.':'لا صور مجهولة بعد 🐺 متى أضاف الذيب صورة، تعريفك يكمل قوائم الأندية.'}</p>`;
+}
+wireForm('#identify-form','#identify-status',fd=>{
+  const player=clean(fd.get('player_name'),80),number=clean(fd.get('player_number'),10),
+        pclub=clean(fd.get('player_club'),80),by=clean(fd.get('contributor'),80),photo=clean(fd.get('photo_ref'),160);
+  if(!player)return null;
+  return {table:'corrections',data:{poster_title:photo||'من هذا اللاعب؟',
+    correction:'تعريف لاعب: '+player+(number?' — رقم '+number:'')+(pclub?' — نادي '+pclub:''),
+    source:'',name:by}};
+},'player-identify-submit','شكراً يا بطل 🐺 وصل تعريفك إلى الذيب للمراجعة، وإن اعتمده ظهر اللاعب في قائمة ناديه ومعه شارتك.','Thank you 🐺 Your identification reached the Wolf for review; once approved, the player joins his club list with your credit badge.');
+
 /* شارة المتوقع الذهبي عند 3 إصابات فأكثر على هذا الجهاز */
 function renderGoldBadge(hits){
   const box=$('#gold-badge'); if(!box)return;
@@ -1888,7 +2013,7 @@ function applyLang(){
   btn.textContent=lang==='en'?'العربية':'English';
   btn.setAttribute('aria-label',lang==='en'?'التبديل إلى العربية':'Switch to English');
   translateStatic(); renderMarquee(); renderPostersSub();
-  render(); renderMatches(); renderPoll(); renderQuiz(); renderAnalyses(); renderInstall(); tickWeek();
+  render(); renderMatches(); renderPoll(); renderQuiz(); renderAnalyses(); renderInstall(); renderClubs(); renderUnknown(); tickWeek();
   if(orderMsg.value===lastTemplate){lastTemplate=template(currentSvc);orderMsg.value=lastTemplate;}
   orderMsg.dir=lang==='en'?'ltr':'rtl';
   if(!$('#lightbox').hidden) showLB();
