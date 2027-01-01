@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270101-1">
+<meta name="site-version" content="20270101-2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <script>document.documentElement.classList.add('js');</script>
@@ -602,6 +602,31 @@
   .poll button{flex:1;min-width:170px;padding:1.2rem;border-radius:var(--radius);background:linear-gradient(160deg,#0e1d38,#0a1528 75%);color:var(--ink);border:1px solid var(--line);font-family:inherit;font-size:1.25rem;font-weight:900;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
   .poll button:hover{transform:translateY(-3px);border-color:rgba(255,179,64,.55)}
   .poll button.on{background:var(--amber);color:#1a1200;border-color:var(--amber)}
+  /* اختبار المشجع */
+  .quiz-box{background:linear-gradient(160deg,#0e1d38,#0a1528 75%);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;max-width:760px;margin:0 auto}
+  .quiz-progress{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;color:var(--muted);font-weight:800;font-size:.92rem}
+  .quiz-bar{flex:1;height:9px;border-radius:99px;background:rgba(148,184,255,.14);overflow:hidden}
+  .quiz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--amber));border-radius:99px;transition:width .35s ease}
+  .quiz-q{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:900;line-height:1.5;margin:0 0 1.2rem}
+  .quiz-opts{display:grid;gap:.8rem}
+  .quiz-opt{padding:1rem 1.2rem;border-radius:14px;background:rgba(10,21,40,.65);color:var(--ink);border:1px solid var(--line);font-family:inherit;font-size:1.12rem;font-weight:800;cursor:pointer;text-align:start;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+  .quiz-opt:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(255,179,64,.55)}
+  .quiz-opt:disabled{cursor:default;opacity:1}
+  .quiz-opt.correct{background:rgba(55,214,122,.18);border-color:var(--green);color:#b9ffd3}
+  .quiz-opt.wrong{background:rgba(255,90,90,.16);border-color:#ff5a5a;color:#ffd2d2}
+  .quiz-feedback{min-height:1.6em;margin:1rem 0 0;font-weight:900;font-size:1.05rem}
+  .quiz-feedback.ok{color:var(--green)} .quiz-feedback.no{color:#ff8a8a}
+  .quiz-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.1rem}
+  .quiz-next,.quiz-retry,.quiz-share{padding:.85rem 1.6rem;border-radius:12px;font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem}
+  .quiz-next,.quiz-retry{background:var(--amber);color:#1a1200;border:1px solid var(--amber)}
+  .quiz-share{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .quiz-share:hover{border-color:rgba(255,179,64,.55)}
+  .quiz-result{text-align:center;padding:.6rem 0}
+  .quiz-score{font-size:clamp(2.6rem,8vw,4rem);font-weight:900;color:var(--amber);line-height:1.1;margin:.2rem 0}
+  .quiz-title{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;margin:.3rem 0 .6rem}
+  .quiz-result p{color:var(--muted);margin:0 0 .4rem}
+  .quiz-result .quiz-actions{justify-content:center}
+  @media (prefers-reduced-motion:reduce){.quiz-bar i,.quiz-opt{transition:none}}
   .week-art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
   .hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
     background:radial-gradient(16% 20% at 24% 42%,rgba(255,179,64,.34),rgba(255,179,64,0) 70%);
@@ -807,6 +832,17 @@
     </div>
   </section>
 
+  <section class="quiz" id="quiz">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">FAN QUIZ</p>
+        <h2>اختبار المشجع</h2>
+        <p>خمسة أسئلة من ألقاب الأندية الليبية وأرشيف الذيب. جاوب واعرف لقبك، وشارك نتيجتك مع جمهورك.</p>
+      </div>
+      <div class="quiz-box" id="quiz-box"></div>
+    </div>
+  </section>
+
   <section class="works" id="works">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -938,7 +974,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270101-1"></script>
+<script src="data.js?v=20270101-2"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -967,6 +1003,7 @@ const UI_EN={
 'يوم':'days','ساعة':'hours','دقيقة':'minutes','ثانية':'seconds','نُشر الآن 🐺 تابعه على منصات الذيب':'Published now 🐺 Follow it on the Wolf’s platforms','شاهد كل البوسترات':'See all posters',
 'مركز المباريات والتوقعات':'Match Centre & Predictions','مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.':'Today’s matches in Libya time. Predict the winner or a draw and see the fans’ real prediction percentages. Once per device, no account, no sign-up.',
 'تصويت الجمهور':'Fan Vote','صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.':'Vote once from your device to see the fans’ real percentages.',
+'اختبار المشجع':'Fan Quiz','خمسة أسئلة من ألقاب الأندية الليبية وأرشيف الذيب. جاوب واعرف لقبك، وشارك نتيجتك مع جمهورك.':'Five questions from Libyan club nicknames and the Wolf’s archive. Answer, earn your title, and share your score with your fans.',
 'كل البوسترات':'All Posters','مسح الفلتر والبحث':'Clear filter & search','لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.':'No matching posters here 🐺 Try another name, or clear the filter to see the full gallery.',
 'تصميمات رياضية للأندية واللاعبين وصفحات الجمهور، بهوية واحدة لا تُنسى.':'Sports designs for clubs, players and fan pages, with one unforgettable identity.',
 'بوستر يوم المباراة':'Matchday Poster','بوستر الإعلان قبل الصافرة: عنوان سينمائي واحد، ألوان الفريقين، وسؤال يفتح باب التوقعات والنقاش.':'The pre-match announcement poster: one cinematic headline, both teams’ colours, and a question that opens predictions and debate.',
@@ -992,7 +1029,7 @@ const UI_EN={
 'ابحث باسم لاعب أو نادٍ أو عنوان بوستر…':'Search by player, club or poster title…','بحث في البوسترات باسم اللاعب أو النادي أو العنوان':'Search posters by player, club or title',
 'نوع التصميم':'Design type','روابط التواصل':'Social links','العودة إلى أعلى الصفحة':'Back to top','عرض مكبر للبوستر':'Enlarged poster view','إغلاق العرض المكبر':'Close enlarged view','البوستر السابق':'Previous poster','البوستر التالي':'Next poster'};
 const origText=new WeakMap(), origAttr=new WeakMap();
-const DYNAMIC='#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
+const DYNAMIC='#quiz-box,#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
 function translateStatic(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -1448,6 +1485,82 @@ const toTop=$('#toTop');
 addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 
+
+/* ===== اختبار المشجع: خمسة أسئلة موثقة من ألقاب الأندية وأرشيف الموقع ===== */
+const quizQuestions=()=>{
+  const total=POSTERS.length;
+  return [
+    {q:{ar:'من هو «الفحامة»؟',en:'Who is “Al Fahama” (the Coalmen)?'},
+     opts:[{ar:'النصر',en:'Al Nasr'},{ar:'دارنس',en:'Darnes'},{ar:'الأخضر',en:'Al Akhdar'}],a:0},
+    {q:{ar:'من هو «الأنيق»؟',en:'Who is “Al Aneeq” (the Elegant)?'},
+     opts:[{ar:'دارنس',en:'Darnes'},{ar:'التعاون',en:'Al Taawoun'},{ar:'الوطن',en:'Al Watan'}],a:0},
+    {q:{ar:'نادي مدينة البيضاء صاحب بوسترات الذيب الأولى؟',en:'Which Al Bayda club featured in the Wolf’s first posters?'},
+     opts:[{ar:'الأخضر',en:'Al Akhdar'},{ar:'النصر',en:'Al Nasr'},{ar:'الاتحاد',en:'Al Ittihad'}],a:0},
+    {q:{ar:'«القلعة الخضراء» لقب من؟',en:'“The Green Castle” is whose nickname?'},
+     opts:[{ar:'الأهلي طرابلس',en:'Al Ahly Tripoli'},{ar:'الأخضر',en:'Al Akhdar'},{ar:'السويحلي',en:'Al Swehly'}],a:0},
+    {q:{ar:'كم بوستراً في أرشيف الموقع اليوم؟',en:'How many posters are in the site archive today?'},
+     opts:[{ar:String(total),en:String(total)},{ar:String(Math.max(1,total-80)),en:String(Math.max(1,total-80))},{ar:String(Math.max(1,total-117)),en:String(Math.max(1,total-117))}],a:0}
+  ];
+};
+let quizIdx=0,quizScore=0,quizPicked=null,quizDone=false,quizTracked=false;
+function quizTitle(score){
+  if(score>=5) return {ar:'ذيب المدرجات 🐺',en:'Wolf of the Stands 🐺'};
+  if(score>=3) return {ar:'مشجع أصيل',en:'True Fan'};
+  return {ar:'على الطريق',en:'On Your Way'};
+}
+function renderQuiz(){
+  const box=$('#quiz-box'); if(!box) return;
+  const en=lang==='en', qs=quizQuestions();
+  if(quizDone){
+    const t=quizTitle(quizScore);
+    const shareText=en
+      ?`I scored ${quizScore}/5 in the Fan Quiz on thewolf.ly and earned the title “${t.en}” 🐺 Try it yourself: https://thewolf.ly`
+      :`نتيجتي ${quizScore} من 5 في اختبار المشجع على موقع الذيب، ولقبي «${t.ar}» 🐺 جرّب بنفسك: https://thewolf.ly`;
+    box.innerHTML=`<div class="quiz-result">
+      <p>${en?'Your score':'نتيجتك'}</p>
+      <div class="quiz-score">${quizScore} / ${qs.length}</div>
+      <div class="quiz-title">${en?t.en:t.ar}</div>
+      <p>${en?'Share it with your fans, or play again for a perfect score.':'شاركها مع جمهورك، أو العب من جديد نحو العلامة الكاملة.'}</p>
+      <div class="quiz-actions">
+        <a class="quiz-share" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">${en?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>
+        <button type="button" class="quiz-retry" id="quiz-retry">${en?'Play again':'العب من جديد'}</button>
+      </div></div>`;
+    $('#quiz-retry').onclick=()=>{quizIdx=0;quizScore=0;quizPicked=null;quizDone=false;quizTracked=false;renderQuiz();};
+    if(!quizTracked){quizTracked=true;track('quiz-complete/'+quizScore,'Quiz complete: '+quizScore+'/5');}
+    return;
+  }
+  const q=qs[quizIdx], answered=quizPicked!==null;
+  const pct=Math.round(((quizIdx+(answered?1:0))/qs.length)*100);
+  box.innerHTML=`
+    <div class="quiz-progress"><span>${en?`Question ${quizIdx+1} of ${qs.length}`:`السؤال ${quizIdx+1} من ${qs.length}`}</span>
+      <span class="quiz-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span>
+      <span>${en?'Score':'النقاط'}: ${quizScore}</span></div>
+    <p class="quiz-q">${en?q.q.en:q.q.ar}</p>
+    <div class="quiz-opts">${q.opts.map((o,i)=>{
+      let cls='quiz-opt';
+      if(answered&&i===q.a) cls+=' correct';
+      else if(answered&&i===quizPicked) cls+=' wrong';
+      const mark=answered?(i===q.a?' ✓':(i===quizPicked?' ✗':'')):'';
+      return `<button type="button" class="${cls}" data-quiz-opt="${i}"${answered?' disabled':''}>${en?o.en:o.ar}${mark}</button>`;
+    }).join('')}</div>
+    <p class="quiz-feedback ${answered?(quizPicked===q.a?'ok':'no'):''}" role="status">${answered
+      ?(quizPicked===q.a?(en?'Correct! 🐺':'صحيح! 🐺'):(en?`Not quite — the answer is ${q.opts[q.a].en}.`:`ليست الإجابة — الصحيح: ${q.opts[q.a].ar}.`))
+      :''}</p>
+    ${answered?`<div class="quiz-actions"><button type="button" class="quiz-next" id="quiz-next">${quizIdx===qs.length-1?(en?'See my result':'اعرض نتيجتي'):(en?'Next question':'السؤال التالي')}</button></div>`:''}`;
+  box.querySelectorAll('[data-quiz-opt]').forEach(b=>b.onclick=()=>{
+    if(quizPicked!==null) return;
+    quizPicked=+b.dataset.quizOpt;
+    if(quizPicked===q.a) quizScore++;
+    renderQuiz();
+  });
+  const next=$('#quiz-next');
+  if(next) next.onclick=()=>{
+    if(quizIdx===qs.length-1){quizDone=true;}
+    else{quizIdx++;quizPicked=null;}
+    renderQuiz();
+  };
+}
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='en'?'ltr':'rtl';
@@ -1455,7 +1568,7 @@ function applyLang(){
   btn.textContent=lang==='en'?'العربية':'English';
   btn.setAttribute('aria-label',lang==='en'?'التبديل إلى العربية':'Switch to English');
   translateStatic(); renderMarquee(); renderPostersSub();
-  render(); renderMatches(); renderPoll(); tickWeek();
+  render(); renderMatches(); renderPoll(); renderQuiz(); tickWeek();
   if(orderMsg.value===lastTemplate){lastTemplate=template(currentSvc);orderMsg.value=lastTemplate;}
   orderMsg.dir=lang==='en'?'ltr':'rtl';
   if(!$('#lightbox').hidden) showLB();
