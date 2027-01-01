@@ -4,269 +4,954 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>document.documentElement.classList.add('js');</script>
 <title>thewolf.ly — Wolf Studios | بوسترات الكرة الليبية</title>
 <meta name="description" content="Wolf Studios – Sports Media | بوسترات مباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wolf Studios – Sports Media">
 <meta property="og:title" content="thewolf.ly — Wolf Studios | بوسترات الكرة الليبية">
-<meta property="og:description" content="بوسترات مباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا — بروح الذيب.">
+<meta property="og:description" content="177 بوستراً لمباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا — بروح الذيب.">
 <meta property="og:url" content="https://thewolf.ly/">
 <meta property="og:image" content="https://thewolf.ly/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_LY">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png">
+<meta name="twitter:title" content="thewolf.ly — Wolf Studios | بوسترات الكرة الليبية">
+<meta name="twitter:description" content="177 بوستراً لمباريات كرة القدم الليبية وتصميمات الأندية واللاعبين، من البيضاء، ليبيا — بروح الذيب.">
+<meta name="twitter:image" content="https://thewolf.ly/assets/og-cover.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04120b;--bg2:#071a12;--card:#0a2417;--line:#1d4a30;--txt:#f2f7f0;--mut:#a9c4ae;--acc:#37d67a;--gold:#ffd76a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:hidden}
-a{color:inherit}img{max-width:100%}
-header{position:sticky;top:0;z-index:50;background:rgba(4,18,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{max-width:1200px;margin:auto;display:flex;gap:14px;align-items:center;padding:10px 16px;flex-wrap:wrap}
-nav .brand{font-weight:900;letter-spacing:.5px}nav a{text-decoration:none;color:var(--mut);font-size:14px}nav a:hover{color:var(--acc)}
-nav .cta{margin-inline-start:auto;background:var(--acc);color:#04120b;padding:7px 14px;border-radius:99px;font-weight:800}
-.wrap{max-width:1200px;margin:auto;padding:0 16px}
-.hero{position:relative;text-align:center;padding:70px 16px 40px;background:radial-gradient(600px 300px at 50% 0%,rgba(55,214,122,.25),transparent),linear-gradient(var(--bg2),var(--bg));overflow:hidden}
-.hero img.logo{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,183,64,.55));animation:pulse 3.5s ease-in-out infinite}
-@keyframes pulse{50%{filter:drop-shadow(0 0 40px rgba(255,183,64,.9))}}
-.hero h1{font-size:clamp(34px,7vw,64px);margin:10px 0}.hl{color:var(--acc)}
-.hero p{color:var(--mut);max-width:680px;margin:10px auto;line-height:1.9}
-.btn{display:inline-block;background:var(--acc);color:#04120b;font-weight:800;padding:11px 22px;border-radius:99px;text-decoration:none;margin:6px}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:9px 0;white-space:nowrap;color:var(--mut)}
-.marquee span{display:inline-block;animation:mq 30s linear infinite}
-@keyframes mq{to{transform:translateX(50%)}}
-section{padding:46px 0}h2{font-size:clamp(26px,5vw,40px);margin:0 0 8px}.sub{color:var(--mut);line-height:1.9}
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;text-align:center;flex:1;min-width:140px}
-.stat b{font-size:34px;color:var(--gold);display:block}
-.week{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.week img{border-radius:14px;width:100%}
-.count{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
-.count div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:70px}
-.count b{font-size:26px;display:block;color:var(--acc)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.filters button,.chip{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:8px 15px;cursor:pointer;font:inherit;font-size:14px}
-.filters button.on{background:var(--acc);color:#04120b;font-weight:800}
-.filters button small{opacity:.75}
-.search{width:100%;max-width:460px;padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:20px}
-.poster{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.poster:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.poster .art{display:block;cursor:zoom-in;position:relative}
-.poster .art img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;transition:transform .35s}
-.poster:hover .art img{transform:scale(1.04)}
-.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#04120b;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}
-.p-body{padding:13px 15px}.p-title{font-weight:900;margin:0}.p-sub{color:var(--mut);font-size:13px;margin:5px 0;line-height:1.7}
-.p-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.p-links a{font-size:12px;text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:99px;color:var(--mut)}
-.p-links a:hover{color:var(--acc);border-color:var(--acc)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
-.reveal.in{opacity:1;transform:none}
-.match{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
-.match .teams{font-size:20px;font-weight:900}.match .when{color:var(--mut);font-size:14px;margin:6px 0}
-.pred{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pred button{background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;font:inherit}
-.pred button.on{background:var(--gold);color:#04120b;font-weight:800}
-.note{color:var(--mut);font-size:13px;line-height:1.8}
-.poll{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
-.poll button{flex:1;min-width:160px;padding:18px;border-radius:16px;background:var(--card);color:var(--txt);border:1px solid var(--line);font:inherit;font-size:19px;font-weight:900;cursor:pointer}
-.poll button.on{background:var(--acc);color:#04120b}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;line-height:1.8}
-.svc h3{margin-top:0;color:var(--gold)}
-textarea{width:100%;min-height:130px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;line-height:1.8}
-footer{border-top:1px solid var(--line);padding:34px 16px;text-align:center;color:var(--mut);line-height:2}
-footer a{color:var(--acc);text-decoration:none;margin:0 8px}
-#top{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:20px;cursor:pointer;display:none}
-#lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
-#lightbox.open{display:flex}
-#lightbox img{max-height:72vh;border-radius:14px}
-#lightbox .cap{text-align:center;margin-top:12px;line-height:1.8}
-#lightbox .navb{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:var(--card);color:var(--txt);border:1px solid var(--line);font-size:22px;cursor:pointer}
-#lb-prev{inset-inline-start:14px}#lb-next{inset-inline-end:14px}
-#lb-close{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--txt);border:1px solid var(--line);font-size:19px;cursor:pointer}
-.lb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.lb-actions a,.lb-actions button{font-size:13px;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:99px;color:var(--txt);background:var(--card);cursor:pointer;font:inherit}
-@media(max-width:640px){.week{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+  :root{
+    --bg:#060b16; --bg2:#0a1222; --panel:#0d1729; --line:rgba(148,184,255,.16);
+    --ink:#eef3ff; --muted:#a9b8d4; --faint:#7286a8;
+    --blue:#3d8bff; --cyan:#57c8ff; --amber:#ffb340; --green:#37d67a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Cairo",system-ui,sans-serif; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  .en{font-family:"Oswald","Cairo",sans-serif; letter-spacing:.04em}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  .wrap{width:min(1180px,100% - 40px); margin-inline:auto}
+
+  /* preview ribbon */
+  .preview-bar{
+    background:linear-gradient(90deg,#13294d,#0d1c38); color:#cfe2ff;
+    font-size:.85rem; font-weight:700; text-align:center; padding:.45rem 1rem;
+    border-bottom:1px solid var(--line);
+  }
+  .preview-bar b{color:var(--amber)}
+
+  /* nav */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(6,11,22,.82); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:1.2rem; min-height:64px}
+  .brand{display:flex; align-items:center; gap:.65rem; font-weight:900; line-height:1.15}
+  .brand .mark{
+    width:40px;height:40px;flex:0 0 40px;border-radius:11px;
+    background:linear-gradient(145deg,#1b3f7d,#0a1a36);
+    border:1px solid rgba(120,180,255,.45);
+    display:grid;place-items:center; color:var(--cyan);
+  }
+  .brand .mark svg{width:26px;height:26px}
+  .brand small{display:block; color:var(--faint); font-weight:700; font-size:.72rem; letter-spacing:.14em}
+  .brand .name{font-size:1.02rem}
+  nav.links{display:flex; gap:.3rem; margin-inline-start:auto}
+  nav.links a{
+    padding:.55rem .8rem; border-radius:10px; font-weight:700; color:var(--muted);
+    min-height:44px; display:inline-flex; align-items:center;
+  }
+  nav.links a:hover{color:#fff; background:rgba(87,200,255,.1)}
+  .nav-cta{
+    background:var(--amber); color:#1a1200 !important; font-weight:900;
+  }
+  .nav-cta:hover{background:#ffc266 !important}
+  .nav-cta{white-space:nowrap}
+  .brand small{white-space:nowrap}
+  @media (max-width:720px){
+    nav.links a:not(.nav-cta){display:none}
+    .brand .name{font-size:.92rem}
+    .brand small{font-size:.64rem; letter-spacing:.1em}
+    .nav-in{gap:.6rem}
+    nav.links a{padding:.55rem .9rem}
+  }
+
+  /* hero */
+  .hero{position:relative; isolation:isolate; overflow:hidden}
+  .hero-img{position:absolute; inset:0; z-index:-2}
+  .hero-img img{width:100%; height:100%; object-fit:cover; object-position:28% 50%}
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      linear-gradient(to top, var(--bg) 2%, rgba(6,11,22,.25) 45%, rgba(6,11,22,.35) 100%),
+      linear-gradient(to left, rgba(6,11,22,.88) 0%, rgba(6,11,22,.45) 46%, rgba(6,11,22,0) 78%);
+  }
+  .hero-in{padding:clamp(4.5rem,13vh,8rem) 0 clamp(4rem,10vh,6.5rem)}
+  .hero .kicker{
+    display:inline-flex; align-items:center; gap:.5rem;
+    border:1px solid rgba(255,179,64,.5); color:#ffd9a0;
+    background:rgba(20,14,0,.45); border-radius:999px;
+    padding:.3rem .9rem; font-weight:800; font-size:.88rem;
+  }
+  .hero h1{
+    margin:.9rem 0 .4rem; font-weight:900; line-height:1.12;
+    font-size:clamp(2.5rem,7.5vw,4.9rem); max-width:13ch;
+    text-shadow:0 4px 30px rgba(0,0,0,.6);
+  }
+  .hero h1 .hl{color:var(--amber)}
+  .hero .en-line{
+    font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    font-size:clamp(1.05rem,3vw,1.6rem); font-weight:700; letter-spacing:.32em;
+    color:var(--cyan); margin:0 0 1rem;
+  }
+  .hero p.lead{
+    max-width:52ch; font-size:clamp(1.02rem,2.4vw,1.2rem);
+    color:#d7e4fa; margin:0 0 1.8rem; font-weight:600;
+    text-shadow:0 2px 14px rgba(0,0,0,.7);
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:.8rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem;
+    min-height:52px; padding:.7rem 1.5rem; border-radius:14px;
+    font-weight:900; font-size:1rem; border:1px solid transparent;
+    cursor:pointer; font-family:inherit; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-amber{background:var(--amber); color:#1a1200}
+  .btn-amber:hover{background:#ffc266}
+  .btn-ghost{background:rgba(10,20,40,.55); border-color:rgba(148,184,255,.45); color:#fff; backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(30,55,100,.65)}
+  .btn-blue{background:var(--blue); color:#fff}
+  .btn-blue:hover{background:#5a9dff}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin-top:2.2rem;
+    color:var(--muted); font-weight:700; font-size:.95rem;
+  }
+  .hero-meta span{display:inline-flex; align-items:center; gap:.45rem}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  /* marquee */
+  .marquee{
+    border-block:1px solid var(--line); background:var(--bg2);
+    overflow:hidden; padding:.7rem 0; direction:ltr;
+  }
+  .marquee-track{
+    display:flex; gap:2.6rem; width:max-content; white-space:nowrap;
+    animation:scroll 30s linear infinite;
+    font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.22em;
+    color:var(--faint); font-size:.95rem;
+  }
+  .marquee-track b{color:var(--amber); font-weight:700}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .marquee-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  section{padding:clamp(3.2rem,8vw,5.5rem) 0}
+  .sec-head{margin-bottom:2.2rem; max-width:70ch}
+  .sec-head .en-tag{
+    font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    letter-spacing:.34em; color:var(--cyan); font-weight:700; font-size:.85rem; margin:0 0 .3rem;
+  }
+  .sec-head h2{margin:0 0 .5rem; font-size:clamp(1.8rem,4.5vw,2.7rem); font-weight:900; line-height:1.25}
+  .sec-head p{margin:0; color:var(--muted); font-weight:600; font-size:1.05rem}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:2.5rem; align-items:start}
+  @media (max-width:840px){.about-grid{grid-template-columns:1fr}}
+  .about-grid p{color:#cfdcf2; font-size:1.08rem; margin:0 0 1.1rem; font-weight:600}
+  .about-grid p b{color:#fff}
+  .chips{display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.4rem}
+  .chip{
+    border:1px solid var(--line); background:var(--panel); border-radius:999px;
+    padding:.35rem 1rem; font-weight:800; font-size:.92rem; color:#cfe0fb;
+  }
+  .id-card{
+    background:linear-gradient(160deg,#10203f,#0a1528 70%);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.6rem; position:relative; overflow:hidden;
+  }
+  .id-card::before{
+    content:"WOLF"; position:absolute; inset-inline-end:-.2rem; bottom:-1.6rem;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:6.5rem; letter-spacing:.05em;
+    color:rgba(87,200,255,.07); line-height:1; direction:ltr;
+  }
+  .id-card .who{font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    font-size:1.9rem; font-weight:700; letter-spacing:.06em; margin:0; line-height:1.2}
+  .id-card .who span{color:var(--amber)}
+  .id-card .ar-name{font-weight:900; font-size:1.25rem; margin:.2rem 0 1rem}
+  .id-rows{position:relative; display:grid; gap:.7rem; font-weight:700; color:var(--muted)}
+  .id-rows div{display:flex; justify-content:space-between; gap:1rem; border-top:1px dashed var(--line); padding-top:.7rem}
+  .id-rows b{color:#fff; text-align:left}
+
+  /* works */
+  .works{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+  .poster-grid{
+    display:grid; gap:1.1rem;
+    grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+  }
+  @media (max-width:520px){.poster-grid{grid-template-columns:repeat(2,1fr); gap:.8rem}}
+  .poster{
+    position:relative; border-radius:16px; overflow:hidden; aspect-ratio:4/5;
+    border:1px solid var(--line); display:flex; flex-direction:column; justify-content:flex-end;
+    padding:1.1rem; isolation:isolate; transition:transform .2s ease, border-color .2s ease;
+  }
+  .poster:hover{transform:translateY(-5px); border-color:rgba(255,179,64,.55)}
+  .poster .art{position:absolute; inset:0; z-index:-1; overflow:hidden; background:#0a1528}
+  .poster .art svg{width:100%; height:100%}
+  .poster .art img{width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform .35s ease}
+  .poster.has-photo:hover .art img{transform:scale(1.045)}
+  /* photo cards: the real poster fills the cover area, title and links sit
+     in a caption band below it inside the same frame */
+  .poster:not(.has-photo){aspect-ratio:auto; min-height:100%}
+  .poster.has-photo{
+    aspect-ratio:auto; padding:0; justify-content:flex-start;
+    background:linear-gradient(180deg,#0d1729,#0a1322);
+  }
+  .poster.has-photo .art{
+    position:relative; inset:auto; z-index:0; flex:0 0 auto;
+    width:100%; aspect-ratio:4/4.95;
+    border-bottom:1px solid var(--line);
+  }
+  .poster.has-photo .p-en{font-size:1.38rem; padding:.95rem 1.1rem 0}
+  .poster.has-photo .p-ar{padding:0 1.1rem; color:#ffd9a0}
+  .poster.has-photo .art + .p-ar{padding-top:.95rem}
+  .poster.has-photo .p-sub{padding:0 1.1rem; margin-bottom:0; color:var(--muted); text-shadow:none}
+  .poster.has-photo .p-links{margin-top:auto; padding:.75rem 1.1rem 1.1rem}
+  /* landscape posters: show the whole image over a blurred fill of itself */
+  .poster .art img.blur{position:absolute; inset:0; filter:blur(20px) brightness(.5); transform:scale(1.18)}
+  .poster.has-photo:hover .art img.blur{transform:scale(1.18)}
+  .poster .art img.wide{position:relative; object-fit:contain; object-position:center 38%}
+  @media (prefers-reduced-motion:reduce){.poster .art img{transition:none} .poster.has-photo:hover .art img{transform:none} .poster.has-photo:hover .art img.blur{transform:scale(1.18)}}
+  .poster .p-en{
+    font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    font-weight:700; font-size:clamp(1.5rem,3.4vw,2rem); line-height:1.05; letter-spacing:.03em;
+    text-shadow:0 3px 18px rgba(0,0,0,.65); margin:0;
+  }
+  .poster .p-ar{font-weight:900; font-size:1.02rem; line-height:1.45; margin:.25rem 0 .15rem; color:#ffe9c4}
+  .poster .p-sub{font-weight:700; font-size:.9rem; line-height:1.45; margin:0 0 .55rem; color:#d7e4fa; text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .poster .p-link{
+    display:inline-flex; align-items:center; gap:.4rem; font-weight:800; font-size:.88rem;
+    color:#fff; background:rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.3);
+    border-radius:999px; padding:.28rem .85rem; width:max-content; backdrop-filter:blur(4px);
+    min-height:36px;
+  }
+  .poster-main{position:absolute; inset:0; z-index:1; border-radius:inherit}
+  .poster .p-en,.poster .p-ar,.poster .p-sub{position:relative; z-index:2; pointer-events:none}
+  .p-links{position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.45rem}
+  .p-link.small{font-size:.82rem; padding:.28rem .7rem; color:#dbe9ff}
+  .p-link:hover{background:rgba(255,179,64,.85); color:#1a1200; border-color:transparent}
+  .p-badge{
+    position:relative; z-index:2; display:inline-flex; align-items:center;
+    font-weight:900; font-size:.88rem; color:#1a1200; background:var(--amber);
+    border-radius:999px; padding:.32rem .9rem; width:max-content; min-height:36px;
+  }
+  .works-note{color:var(--faint); font-weight:700; font-size:.92rem; margin-top:1.3rem}
+  .works-note a{color:var(--cyan); text-decoration:underline; text-underline-offset:3px; padding:.3rem 0}
+
+
+  /* filter + search */
+  .filter-bar{margin:0 0 1.6rem}
+  .club-btns{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem}
+  .club-btn{
+    font-family:inherit; font-weight:800; font-size:.92rem; color:var(--muted);
+    background:rgba(87,200,255,.06); border:1px solid var(--line); border-radius:999px;
+    padding:.45rem 1rem; min-height:44px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .club-btn span{color:var(--faint); font-size:.8rem; font-weight:700}
+  .club-btn:hover{color:#fff; border-color:rgba(87,200,255,.5)}
+  .club-btn.is-on{background:var(--amber); border-color:var(--amber); color:#1a1200}
+  .club-btn.is-on span{color:#6b4d00}
+  .search-row{display:flex; flex-wrap:wrap; align-items:center; gap:.8rem}
+  .search-box{
+    display:flex; align-items:center; gap:.55rem; flex:1 1 280px; max-width:520px;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:0 1rem;
+  }
+  .search-box:focus-within{border-color:rgba(255,179,64,.65)}
+  .search-box svg{width:20px; height:20px; flex:0 0 20px; color:var(--faint)}
+  .search-box input{
+    flex:1; min-width:0; background:none; border:0; outline:0; color:var(--ink);
+    font-family:inherit; font-weight:700; font-size:1rem; min-height:52px;
+  }
+  .search-box input::placeholder{color:var(--faint); font-weight:600}
+  .result-count{margin:0; font-weight:900; color:#ffd9a0}
+  .clear-btn{
+    font-family:inherit; font-weight:800; font-size:.92rem; color:var(--cyan);
+    background:none; border:1px solid rgba(87,200,255,.45); border-radius:999px;
+    padding:.45rem 1rem; min-height:44px; cursor:pointer;
+  }
+  .clear-btn:hover{background:rgba(87,200,255,.12); color:#fff}
+  .no-results{
+    text-align:center; font-weight:800; color:var(--muted); font-size:1.05rem;
+    border:1px dashed var(--line); border-radius:16px; padding:2.2rem 1.2rem; margin:0 0 1.6rem;
+  }
+  .poster[hidden]{display:none !important}
+  .pay-note{
+    display:flex; align-items:center; gap:.6rem; font-weight:800; color:#cfe2ff;
+    background:rgba(55,214,122,.08); border:1px solid rgba(55,214,122,.35);
+    border-radius:14px; padding:.8rem 1.1rem; margin:1.2rem 0 0;
+  }
+  .pay-note svg{width:22px; height:22px; flex:0 0 22px; color:var(--green)}
+  #toTop{
+    position:fixed; inset-inline-end:1rem; z-index:60;
+    bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:52px; height:52px; border-radius:50%; cursor:pointer;
+    background:var(--amber); color:#1a1200; border:1px solid rgba(255,255,255,.35);
+    display:grid; place-items:center; box-shadow:0 10px 28px rgba(0,0,0,.45);
+    opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  #toTop[hidden]{display:none}
+  #toTop.show{opacity:1; pointer-events:auto; transform:none}
+  #toTop svg{width:24px; height:24px}
+  @media (prefers-reduced-motion:reduce){#toTop{transition:none}}
+
+  /* services */
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{
+    display:grid; grid-template-columns:64px 1fr auto; gap:1.2rem; align-items:center;
+    padding:1.5rem .4rem; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:640px){.svc{grid-template-columns:44px 1fr} .svc .s-en{display:none}}
+  .svc .num{
+    font-family:"Oswald",sans-serif; direction:ltr; font-size:1.5rem; font-weight:700;
+    color:transparent; -webkit-text-stroke:1.5px var(--amber);
+  }
+  .svc h3{margin:0 0 .25rem; font-size:1.3rem; font-weight:900}
+  .svc p{margin:0; color:var(--muted); font-weight:600; max-width:58ch}
+  .svc .s-en{
+    font-family:"Oswald",sans-serif; direction:ltr; letter-spacing:.26em;
+    color:var(--faint); font-weight:600; font-size:.85rem; white-space:nowrap;
+  }
+
+  /* order */
+  .order{background:linear-gradient(180deg,var(--bg),#0b1830 30%,#0b1830 75%,var(--bg))}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; margin-bottom:2.4rem}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem}
+  .step .n{
+    width:42px;height:42px;border-radius:12px; display:grid; place-items:center;
+    background:rgba(255,179,64,.14); color:var(--amber);
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:.8rem;
+  }
+  .step h3{margin:0 0 .35rem; font-weight:900; font-size:1.12rem}
+  .step p{margin:0; color:var(--muted); font-weight:600}
+  .msg-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:clamp(1.3rem,3.5vw,2rem);
+  }
+  .msg-box h3{margin:0 0 .4rem; font-weight:900; font-size:1.3rem}
+  .msg-box>p{margin:0 0 1.2rem; color:var(--muted); font-weight:600}
+  .svc-pick{display:flex; flex-wrap:wrap; gap:.55rem; margin-bottom:1rem}
+  .svc-pick button{
+    min-height:44px; padding:.5rem 1.1rem; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:#0a1528; color:#cfe0fb;
+    font-family:inherit; font-weight:800; font-size:.95rem;
+  }
+  .svc-pick button[aria-pressed="true"]{background:var(--amber); color:#1a1200; border-color:var(--amber)}
+  textarea{
+    width:100%; min-height:128px; resize:vertical;
+    background:#081120; color:var(--ink); border:1px solid var(--line);
+    border-radius:14px; padding:1rem; font-family:inherit; font-size:1rem; line-height:1.8;
+  }
+  textarea:focus{outline:2px solid var(--blue); outline-offset:1px}
+  .msg-actions{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.1rem; align-items:center}
+  .copied{color:var(--green); font-weight:900; opacity:0; transition:opacity .2s}
+  .copied.show{opacity:1}
+
+  /* social */
+  .social-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem}
+  @media (max-width:900px){.social-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:460px){.social-grid{grid-template-columns:1fr}}
+  .social{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.4rem; display:block; transition:transform .18s ease, border-color .18s ease;
+    min-height:44px;
+  }
+  .social:hover{transform:translateY(-4px); border-color:rgba(87,200,255,.55)}
+  .social .ic{
+    width:48px;height:48px;border-radius:14px; display:grid; place-items:center;
+    margin-bottom:.9rem; color:#fff;
+  }
+  .social .ic svg{width:26px;height:26px}
+  .ic-fb{background:#1877f2}.ic-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)}
+  .ic-th{background:#16181d;border:1px solid #333a47}.ic-be{background:#1769ff}
+  .social h3{margin:0; font-weight:900; font-size:1.12rem}
+  .social .handle{direction:ltr; text-align:right; color:var(--cyan); font-weight:700; font-size:.95rem; word-break:break-all}
+  .social p{margin:.45rem 0 0; color:var(--muted); font-weight:600; font-size:.95rem}
+
+  footer{border-top:1px solid var(--line); padding:2.4rem 0 3rem; background:var(--bg2)}
+  .foot-in{display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between}
+  .foot-brand{font-weight:900}
+  .foot-brand .en{color:var(--amber)}
+  footer p{margin:.2rem 0 0; color:var(--faint); font-weight:700; font-size:.92rem}
+  .foot-links{display:flex; flex-wrap:wrap; gap:.3rem}
+  .foot-links a{padding:.55rem .7rem; min-height:44px; display:inline-flex; align-items:center;
+    color:var(--muted); font-weight:800; border-radius:10px}
+  .foot-links a:hover{color:#fff; background:rgba(87,200,255,.1)}
+
+  /* ===== effects pack ===== */
+  /* staggered reveal on scroll (only when JS is on; content visible otherwise) */
+  html.js .reveal{opacity:0; transform:translateY(24px)}
+  html.js .reveal.in{
+    opacity:1; transform:none;
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .25s ease;
+  }
+  .poster{transition:transform .22s ease, border-color .2s ease, box-shadow .25s ease}
+  .poster:hover{box-shadow:0 18px 42px rgba(0,0,0,.5), 0 0 0 1px rgba(255,179,64,.25)}
+  .poster:active{transform:translateY(-2px) scale(.995)}
+  .poster .art{cursor:zoom-in}
+  .poster .art:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+
+  /* living hero: drifting stadium lights + soft pulsing glow + parallax layers */
+  .hero-img{transform:scale(1.12); will-change:transform}
+  .hero-lights{
+    position:absolute; inset:-12% -6%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(38% 30% at 78% 12%, rgba(87,200,255,.34), rgba(87,200,255,0) 70%),
+      radial-gradient(30% 26% at 12% 8%, rgba(61,139,255,.30), rgba(61,139,255,0) 70%),
+      radial-gradient(16% 14% at 33% 30%, rgba(255,179,64,.20), rgba(255,179,64,0) 70%);
+    mix-blend-mode:screen;
+    animation:lightsDrift 16s ease-in-out infinite alternate;
+    will-change:transform,opacity;
+  }
+  @keyframes lightsDrift{
+    from{transform:translate3d(-1.6%,0,0); opacity:.75}
+    to{transform:translate3d(1.6%,-1.2%,0); opacity:1}
+  }
+  .hero-in{position:relative; z-index:1}
+
+  /* clubs marquee */
+  .marquee-track{
+    animation-duration:58s; font-family:"Cairo",sans-serif; letter-spacing:0;
+    font-weight:800; font-size:1.02rem; color:#9db9e4;
+  }
+  .marquee-track b{color:var(--amber); font-size:.8rem; vertical-align:middle}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+
+  /* live counters */
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; margin-top:2.6rem;
+  }
+  @media (max-width:640px){.stats{grid-template-columns:1fr; gap:.8rem}}
+  .stat{
+    background:linear-gradient(160deg,#0e1d38,#0a1528 75%);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.3rem 1.4rem; text-align:center;
+  }
+  .stat .num{
+    font-family:"Oswald","Cairo",sans-serif; direction:ltr;
+    font-size:clamp(2.2rem,6vw,3.1rem); font-weight:700; line-height:1.1; color:var(--amber);
+  }
+  .stat .lbl{font-weight:800; color:#d7e4fa; margin-top:.15rem}
+  .stat .sub{font-weight:700; color:var(--faint); font-size:.9rem}
+
+  /* poster of the week */
+  .week{background:linear-gradient(180deg,var(--bg),#0a1a12 26%,#0a1a12 74%,var(--bg))}
+  .week-card{
+    display:grid; grid-template-columns:minmax(240px,380px) 1fr; gap:clamp(1.4rem,4vw,3rem);
+    align-items:center;
+    background:linear-gradient(150deg,#0d2417,#081120 68%);
+    border:1px solid rgba(55,214,122,.35); border-radius:22px;
+    padding:clamp(1.4rem,4vw,2.6rem); overflow:hidden; position:relative;
+  }
+  @media (max-width:760px){.week-card{grid-template-columns:1fr}}
+  .week-art{
+    position:relative; border-radius:16px; overflow:hidden; aspect-ratio:4/5;
+    border:1px solid rgba(255,215,106,.4); box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .week-art svg{width:100%; height:100%; display:block}
+  .week-art .week-badge{
+    position:absolute; top:.9rem; inset-inline-start:.9rem;
+    background:var(--amber); color:#1a1200; font-weight:900; font-size:.88rem;
+    border-radius:999px; padding:.32rem .95rem;
+  }
+  .week-info .en-tag{
+    font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    letter-spacing:.34em; color:var(--green); font-weight:700; font-size:.85rem; margin:0 0 .3rem;
+  }
+  .week-info h2{margin:0 0 .4rem; font-size:clamp(1.8rem,4.5vw,2.6rem); font-weight:900; line-height:1.25}
+  .week-title{font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    font-size:clamp(1.6rem,4vw,2.3rem); font-weight:700; line-height:1.1; margin:.2rem 0 0}
+  .week-match{font-weight:900; font-size:1.2rem; color:#ffd9a0; margin:.35rem 0 .2rem}
+  .week-when{font-weight:700; color:var(--muted); margin:0 0 .4rem}
+  .week-q{font-weight:800; color:#cfe0fb; margin:0 0 1.3rem}
+  .countdown{display:flex; flex-wrap:wrap; gap:.7rem; margin:0 0 1.4rem}
+  .cd-box{
+    min-width:76px; text-align:center; padding:.65rem .8rem;
+    background:rgba(6,11,22,.55); border:1px solid rgba(55,214,122,.4); border-radius:14px;
+  }
+  .cd-box .v{
+    font-family:"Oswald","Cairo",sans-serif; direction:ltr;
+    font-size:1.9rem; font-weight:700; line-height:1.15; color:#fff;
+    font-variant-numeric:tabular-nums;
+  }
+  .cd-box .k{font-weight:800; color:var(--faint); font-size:.85rem}
+  .week-live{font-weight:900; font-size:1.25rem; color:var(--green); margin:0 0 1.4rem}
+
+  /* lightbox */
+  .lb{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:14px}
+  .lb[hidden]{display:none}
+  .lb-backdrop{position:absolute; inset:0; background:rgba(3,6,12,.9); backdrop-filter:blur(8px)}
+  .lb-box{
+    position:relative; margin:0; width:min(1040px,100%);
+    max-height:calc(100dvh - 28px);
+    display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:0;
+    background:linear-gradient(165deg,#0e1c34,#081120 75%);
+    border:1px solid rgba(148,184,255,.35); border-radius:20px; overflow:hidden;
+    box-shadow:0 40px 100px rgba(0,0,0,.7);
+    animation:lbIn .28s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes lbIn{from{opacity:0; transform:scale(.96) translateY(10px)} to{opacity:1; transform:none}}
+  .lb-media{
+    display:grid; place-items:center; background:#050a14; min-height:0;
+    padding:clamp(.6rem,2vw,1.2rem);
+  }
+  .lb-media img{
+    max-width:100%; max-height:calc(100dvh - 90px); width:auto; height:auto;
+    object-fit:contain; border-radius:10px;
+    box-shadow:0 18px 50px rgba(0,0,0,.6);
+  }
+  .lb-media svg{width:min(420px,100%); height:auto; border-radius:10px}
+  .lb-cap{
+    padding:1.6rem 1.5rem; display:flex; flex-direction:column; gap:.5rem;
+    overflow-y:auto; border-inline-start:1px solid var(--line);
+  }
+  .lb-en{
+    display:block; font-family:"Oswald",sans-serif; direction:ltr; text-align:right;
+    font-weight:700; font-size:1.9rem; line-height:1.1; letter-spacing:.03em;
+  }
+  .lb-ar{display:block; font-weight:900; font-size:1.12rem; color:#ffd9a0; margin-top:.3rem}
+  .lb-title-link:hover .lb-ar{color:var(--amber); text-decoration:underline; text-underline-offset:4px}
+  .lb-sub{margin:0; font-weight:700; color:#d7e4fa}
+  .lb-clubs{margin:0; font-weight:700; color:var(--faint); font-size:.92rem}
+  .lb-links{display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.6rem}
+  .lb-links .p-link{background:rgba(87,200,255,.1); border-color:rgba(148,184,255,.4)}
+  .lb-count{margin:auto 0 0; padding-top:1rem; font-weight:900; color:var(--faint); direction:ltr; text-align:right;
+    font-variant-numeric:tabular-nums}
+  .lb-btn{
+    position:absolute; z-index:3; width:48px; height:48px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer;
+    background:rgba(10,20,40,.78); color:#fff;
+    border:1px solid rgba(148,184,255,.5); backdrop-filter:blur(6px);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .lb-btn:hover{background:rgba(255,179,64,.9); color:#1a1200}
+  .lb-btn:active{transform:scale(.94)}
+  .lb-btn svg{width:22px; height:22px}
+  .lb-close{top:.8rem; inset-inline-end:.8rem}
+  .lb-prev{top:50%; inset-inline-start:.8rem; transform:translateY(-50%)}
+  .lb-next{top:50%; inset-inline-end:.8rem; transform:translateY(-50%)}
+  .lb-prev:active,.lb-next:active{transform:translateY(-50%) scale(.94)}
+  @media (max-width:760px){
+    .lb{padding:8px}
+    .lb-box{grid-template-columns:1fr; max-height:calc(100dvh - 16px)}
+    .lb-media img{max-height:52dvh}
+    .lb-cap{border-inline-start:0; border-top:1px solid var(--line); padding:1.1rem 1.2rem 1.3rem}
+    .lb-en{font-size:1.5rem}
+    .lb-count{padding-top:.4rem}
+    .lb-prev{top:26dvh}
+    .lb-next{top:26dvh}
+  }
+  body.lb-open{overflow:hidden}
+
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal{opacity:1; transform:none}
+    html.js .reveal.in{transition:none}
+    .hero-lights{animation:none}
+    .hero-img{transform:none}
+    .marquee-track{animation:none}
+    .lb-box{animation:none}
+    .poster,.poster .art img,.lb-btn{transition:none}
+    .poster:hover{transform:none}
+  }
+
+  /* ===== v2 features in the original identity ===== */
+  .matches{background:linear-gradient(180deg,var(--bg),#0a1a12 30%,#0a1a12 72%,var(--bg))}
+  .match{background:linear-gradient(160deg,#0e1d38,#0a1528 75%);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin:0 0 1.1rem;transition:border-color .2s ease,transform .2s ease}
+  .match:hover{border-color:rgba(255,179,64,.45);transform:translateY(-3px)}
+  .match .teams{font-size:1.35rem;font-weight:900}
+  .match .when{color:var(--muted);font-weight:700;margin:.3rem 0 .6rem}
+  .match .when [data-cd]{color:var(--green);font-weight:900}
+  .match a[data-goto]{color:var(--cyan);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .pred{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.9rem}
+  .pred button{font-family:inherit;font-weight:800;color:#cfe0fb;background:#0a1528;border:1px solid var(--line);border-radius:999px;padding:.5rem 1.2rem;min-height:44px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .pred button:hover{border-color:rgba(87,200,255,.55);color:#fff}
+  .pred button.on{background:var(--amber);border-color:var(--amber);color:#1a1200}
+  .note{color:var(--muted);font-weight:700;line-height:1.85}
+  .poll-head{margin-top:2.6rem}
+  .poll{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+  .poll button{flex:1;min-width:170px;padding:1.2rem;border-radius:var(--radius);background:linear-gradient(160deg,#0e1d38,#0a1528 75%);color:var(--ink);border:1px solid var(--line);font-family:inherit;font-size:1.25rem;font-weight:900;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+  .poll button:hover{transform:translateY(-3px);border-color:rgba(255,179,64,.55)}
+  .poll button.on{background:var(--amber);color:#1a1200;border-color:var(--amber)}
+  .week-art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(16% 20% at 24% 42%,rgba(255,179,64,.34),rgba(255,179,64,0) 70%);
+    animation:eyeGlow 3.5s ease-in-out infinite}
+  @keyframes eyeGlow{50%{opacity:.45}}
+  .lb-links .p-link{cursor:pointer;font-family:inherit}
+  @media (prefers-reduced-motion:reduce){.hero-glow{animation:none}.match,.poll button{transition:none}.match:hover,.poll button:hover{transform:none}}
 </style>
 </head>
 <body>
-<header><nav>
-<span class="brand">WOLF STUDIOS</span>
-<a href="#about">من هو الذيب</a><a href="#week">بوستر الأسبوع</a><a href="#matches">المباريات والتوقعات</a>
-<a href="#posters">الأعمال</a><a href="#services">الخدمات</a><a href="#order">اطلب تصميمك</a>
-<a class="cta" href="#order">اطلب تصميمك</a>
-</nav></header>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Wolf Studios – Sports Media">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4.5 5.2 3 11l3.2 4.6L8 21l4-2.2L16 21l1.8-5.4L21 11l-1.5-5.8L12 2Zm-3.4 9.1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6.8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM12 17.6 9.7 15h4.6L12 17.6Z"/></svg></span>
+      <span><span class="name en" dir="ltr">WOLF STUDIOS</span><small class="en" dir="ltr">SPORTS MEDIA · thewolf.ly</small></span>
+    </a>
+    <nav class="links" aria-label="أقسام الموقع">
+      <a href="#about">من هو الذيب</a>
+      <a href="#week">بوستر الأسبوع</a>
+      <a href="#matches">المباريات والتوقعات</a>
+      <a href="#works">الأعمال</a>
+      <a href="#services">الخدمات</a>
+      <a href="#social">التواصل</a>
+      <a class="nav-cta" href="#order">اطلب تصميمك</a>
+    </nav>
+  </div>
+</header>
 
-<div class="hero">
-<img class="logo" src="assets/hero.png" alt="شعار الذيب">
-<p>إعلام وتصميم رياضي · البيضاء، ليبيا</p>
-<h1>الكرة الليبية…<br>بروح <span class="hl">الذيب</span></h1>
-<p>بوسترات مباريات كرة قدم ليبية بهوية سينمائية: يوم المباراة، النتيجة بعد الصافرة، وريلز عمودية تنبض بحركة الملعب. من صفحة Wolf Studios – Sports Media إلى جمهور الكرة في ليبيا.</p>
-<a class="btn" href="#posters">شاهد الأعمال</a>
-<a class="btn ghost" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">الصفحة على فيسبوك</a>
-</div>
-<div class="marquee" aria-hidden="true"><span id="marquee"></span></div>
+<main id="top">
+  <div class="hero">
+    <div class="hero-img"><img src="assets/og-cover.webp" alt="رسم سينمائي لذيب يقف على حافة ملعب كرة قدم ليلي تحت أضواء الكشافات وبجانبه كرة قدم"></div>
+    <div class="hero-lights" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <span class="kicker">إعلام وتصميم رياضي · البيضاء، ليبيا</span>
+      <h1>الكرة الليبية…<br>بروح <span class="hl">الذيب</span></h1>
+      <p class="en-line">THE WOLF IS HERE</p>
+      <p class="lead">بوسترات مباريات كرة قدم ليبية بهوية سينمائية: يوم المباراة، النتيجة بعد الصافرة، وريلز عمودية تنبض بحركة الملعب. من صفحة <b class="en" dir="ltr">Wolf Studios – Sports Media</b> إلى جمهور الكرة في ليبيا.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber" href="#works">شاهد الأعمال المختارة</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">الصفحة على فيسبوك</a>
+      </div>
+      <div class="hero-meta">
+        <span><span class="dot" aria-hidden="true"></span> بوسترات يوم مباراة</span>
+        <span><span class="dot" aria-hidden="true"></span> بوسترات نتائج</span>
+        <span><span class="dot" aria-hidden="true"></span> ريلز عمودية</span>
+        <span><span class="dot" aria-hidden="true"></span> تصميمات أندية ولاعبين</span>
+      </div>
+    </div>
+  </div>
 
-<main class="wrap">
-<section id="about">
-<h2>من هو الذيب؟</h2>
-<p class="sub">أنا عياد حمد، المعروف بـ AIAD The Wolf، مصمم رياضي من مدينة البيضاء في ليبيا، وصاحب صفحة Wolf Studios – Sports Media المتخصصة في بوسترات مباريات كرة القدم الليبية. كل بوستر عندي قصة مباراة: عنوان ضخم واحد، ألوان الفريقين، وسؤال يفتح النقاش قبل الصافرة — ثم بوستر نتيجة بعدها يلخّص ما حدث. تصميمات فوتوشوب، بعضها بمساعدة الذكاء الاصطناعي، بروح جمهور يعرف أندية ليبيا وألقابها وملاعبها.</p>
-<div class="stats">
-<div class="stat"><b data-count id="st-posters">0</b>بوستراً في المعرض</div>
-<div class="stat"><b data-count id="st-clubs">0</b>نادياً ومنتخباً في الفلترة</div>
-<div class="stat"><b data-count="9">0</b>أشهر من العمل أبريل – ديسمبر 2026</div>
-</div>
-</section>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
-<section id="week">
-<h2>بوستر الأسبوع</h2>
-<div class="week">
-<img id="week-img" alt="بوستر FIRST LIGHT — الأخضر × التعاون">
-<div>
-<h3 style="margin:0;font-size:28px">FIRST LIGHT</h3>
-<p class="sub">الضوء الأول — الأخضر × التعاون<br>موعد النشر: الجمعة 1 يناير 2027، الساعة 10:00 صباحاً بتوقيت ليبيا<br>«الضوء الأول أم حاكم الوسطى؟»</p>
-<div class="count" id="countdown">
-<div><b id="cd-d">–</b>يوم</div><div><b id="cd-h">–</b>ساعة</div><div><b id="cd-m">–</b>دقيقة</div><div><b id="cd-s">–</b>ثانية</div>
-</div>
-<p class="sub" id="cd-done" hidden>نُشر الآن 🐺 تابعه على منصات الذيب</p>
-<a class="btn" href="#posters">شاهد كل البوسترات</a>
-</div></div>
-</section>
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="en-tag">WHO IS THE WOLF</p><h2>من هو الذيب؟</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>أنا <b>عياد حمد</b>، المعروف بـ<b class="en" dir="ltr">AIAD The Wolf</b>، مصمم رياضي من مدينة <b>البيضاء</b> في ليبيا، وصاحب صفحة <b class="en" dir="ltr">Wolf Studios – Sports Media</b> المتخصصة في بوسترات مباريات كرة القدم الليبية.</p>
+          <p>كل بوستر عندي قصة مباراة: عنوان ضخم واحد، ألوان الفريقين، وسؤال يفتح النقاش قبل الصافرة — ثم بوستر نتيجة بعدها يلخّص ما حدث. تصميمات فوتوشوب، بعضها بمساعدة الذكاء الاصطناعي، بروح جمهور يعرف أندية ليبيا وألقابها وملاعبها.</p>
+          <p>هذا الموقع هو البيت الرسمي للصفحة على نطاقها <b class="en" dir="ltr">thewolf.ly</b>: الأعمال، الخدمات، وطريقة الطلب، في مكان واحد بدل التشتت بين المنصات.</p>
+          <div class="chips">
+            <span class="chip">بوسترات مباريات ليبية</span><span class="chip">عناوين سينمائية</span>
+            <span class="chip">هوية أندية ولاعبين</span><span class="chip">ريلز عمودية</span>
+          </div>
+        </div>
+        <aside class="id-card reveal" aria-label="بطاقة تعريف المصمم">
+          <p class="who">AIAD <span>THE WOLF</span></p>
+          <p class="ar-name">عياد حمد — الذيب</p>
+          <div class="id-rows">
+            <div><span>الاستوديو</span><b class="en" dir="ltr">Wolf Studios</b></div>
+            <div><span>المجال</span><b>إعلام وتصميم رياضي</b></div>
+            <div><span>المدينة</span><b>البيضاء، ليبيا</b></div>
+            <div><span>النطاق الرسمي</span><b class="en" dir="ltr">thewolf.ly</b></div>
+            <div><span>الصفحة</span><b class="en" dir="ltr">@wolfstudios.ly</b></div>
+          </div>
+        </aside>
+      </div>
+      <div class="stats reveal" aria-label="أرقام المعرض">
+        <div class="stat"><div class="num" data-count id="st-posters">0</div><div class="lbl">بوستراً في المعرض</div><div class="sub">من أبريل إلى ديسمبر 2026</div></div>
+        <div class="stat"><div class="num" data-count id="st-clubs">0</div><div class="lbl">نادياً ومنتخباً</div><div class="sub">في فلترة الأعمال</div></div>
+        <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">أشهر من العمل</div><div class="sub">أبريل – ديسمبر 2026</div></div>
+      </div>
+    </div>
+  </section>
 
-<section id="matches">
-<h2>مركز المباريات والتوقعات</h2>
-<p class="sub">مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وتوقعاتك تُحفظ على جهازك أنت فقط، لا حساب ولا تسجيل، فإذا غيّرت جهازك بدأت من جديد.</p>
-<div id="match-list"></div>
-<p class="note" id="pred-score"></p>
-<h3 style="margin-top:34px">تصويت الجمهور</h3>
-<p class="sub" id="poll-q"></p>
-<div class="poll" id="poll-box"></div>
-<p class="note">صوتك يُحفظ على جهازك فقط، ولا نعرض نسباً عالمية لا نملكها.</p>
-</section>
+  <section class="week" id="week">
+    <div class="wrap">
+      <div class="week-card reveal">
+        <div class="week-art">
+          <img id="week-img" alt="بوستر FIRST LIGHT — الضوء الأول، الأخضر × التعاون">
+          <span class="week-badge">قادم الجمعة 10:00 بتوقيت ليبيا</span>
+        </div>
+        <div class="week-info">
+          <p class="en-tag">POSTER OF THE WEEK</p>
+          <h2>بوستر الأسبوع</h2>
+          <p class="week-title">FIRST LIGHT</p>
+          <p class="week-match">الضوء الأول — الأخضر × التعاون</p>
+          <p class="week-when">موعد النشر: الجمعة 1 يناير 2027، الساعة 10:00 صباحاً بتوقيت ليبيا</p>
+          <p class="week-q">«الضوء الأول أم حاكم الوسطى؟»</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="العد التنازلي لنشر بوستر FIRST LIGHT">
+            <div class="cd-box"><div class="v" id="cd-d">–</div><div class="k">يوم</div></div>
+            <div class="cd-box"><div class="v" id="cd-h">–</div><div class="k">ساعة</div></div>
+            <div class="cd-box"><div class="v" id="cd-m">–</div><div class="k">دقيقة</div></div>
+            <div class="cd-box"><div class="v" id="cd-s">–</div><div class="k">ثانية</div></div>
+          </div>
+          <p class="week-live" id="cd-done" hidden>نُشر الآن 🐺 تابعه على منصات الذيب</p>
+          <a class="btn btn-ghost" href="#works">شاهد كل البوسترات</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="posters">
-<h2>كل البوسترات</h2>
-<p class="sub" id="posters-sub"></p>
-<input class="search" id="search" type="search" placeholder="ابحث باسم لاعب أو نادٍ أو عنوان بوستر…" aria-label="بحث في البوسترات">
-<div class="filters" id="filters"></div>
-<p class="note"><span id="showing"></span> · <button class="chip" id="clear" hidden>مسح الفلتر والبحث</button></p>
-<div class="grid" id="grid"></div>
-<p class="sub" id="empty" hidden>لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.</p>
-</section>
+  <section class="matches" id="matches">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">MATCH CENTRE</p>
+        <h2>مركز المباريات والتوقعات</h2>
+        <p>مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وتوقعاتك تُحفظ على جهازك أنت فقط، لا حساب ولا تسجيل، فإذا غيّرت جهازك بدأت من جديد.</p>
+      </div>
+      <div id="match-list"></div>
+      <p class="note" id="pred-score"></p>
+      <div class="sec-head reveal poll-head">
+        <p class="en-tag">FAN VOTE</p>
+        <h2>تصويت الجمهور</h2>
+        <p id="poll-q"></p>
+      </div>
+      <div class="poll" id="poll-box"></div>
+      <p class="note">صوتك يُحفظ على جهازك فقط، ولا نعرض نسباً عالمية لا نملكها.</p>
+    </div>
+  </section>
 
-<section id="services">
-<h2>الخدمات</h2>
-<div class="services">
-<div class="svc"><h3>بوستر يوم المباراة</h3>عنوان سينمائي واحد وسؤال يفتح النقاش قبل الصافرة.</div>
-<div class="svc"><h3>بوستر النتيجة</h3>خلاصة المباراة بعد الصافرة: النتيجة والهداف ولحظة الحسم.</div>
-<div class="svc"><h3>ريل عمودي</h3>تحريك البوستر فيديو عمودياً بنصوصه وشعاراته كاملة.</div>
-<div class="svc"><h3>تصميمات أندية ولاعبين</h3>هوية خاصة لناديك أو لاعبك المفضل بروح الذيب.</div>
-</div>
-</section>
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">ALL POSTERS</p>
+        <h2>كل البوسترات</h2>
+        <p id="posters-sub"></p>
+      </div>
+      <div class="filter-bar reveal" id="filterBar">
+        <div class="club-btns" id="filters" role="group" aria-label="فلترة البوسترات حسب النادي"></div>
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="search" placeholder="ابحث باسم لاعب أو نادٍ أو عنوان بوستر…" aria-label="بحث في البوسترات باسم اللاعب أو النادي أو العنوان">
+          </label>
+          <p class="result-count" id="showing" role="status"></p>
+          <button type="button" class="clear-btn" id="clear" hidden>مسح الفلتر والبحث</button>
+        </div>
+      </div>
+      <p class="no-results" id="empty" hidden>لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.</p>
+      <div class="poster-grid" id="grid"></div>
+    </div>
+  </section>
 
-<section id="order">
-<h2>اطلب تصميمك</h2>
-<p class="sub">الخطوات: املأ رسالة الطلب الجاهزة، انسخها وأرسلها لصفحة الذيب على فيسبوك أو إنستقرام، نتفق على التفاصيل والسعر، ثم التسليم بعد الاتفاق. الدفع داخل ليبيا بالتحويل عبر التطبيقات المصرفية الليبية، وتفاصيل التحويل تصلك في الرسائل الخاصة بعد الاتفاق.</p>
-<textarea id="order-text">السلام عليكم يا الذيب، أريد طلب تصميم:
-نوع التصميم: بوستر يوم مباراة / بوستر نتيجة / ريل عمودي / تصميم نادٍ أو لاعب
-المباراة أو النادي:
-اللاعب ورقمه:
-التاريخ والوقت بتوقيت ليبيا:
-ملاحظات:</textarea>
-<p><button class="btn" id="copy-order">انسخ رسالة الطلب</button>
-<a class="btn ghost" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">فيسبوك</a>
-<a class="btn ghost" href="https://www.instagram.com/aiad_libyan_wolf" target="_blank" rel="noopener">إنستقرام</a></p>
-<p class="note" id="copy-msg"></p>
-</section>
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">SERVICES</p><h2>الخدمات</h2>
+        <p>تصميمات رياضية للأندية واللاعبين وصفحات الجمهور، بهوية واحدة لا تُنسى.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="num">01</span><div><h3>بوستر يوم المباراة</h3><p>بوستر الإعلان قبل الصافرة: عنوان سينمائي واحد، ألوان الفريقين، وسؤال يفتح باب التوقعات والنقاش.</p></div><span class="s-en">MATCHDAY POSTER</span></div>
+        <div class="svc reveal"><span class="num">02</span><div><h3>بوستر النتيجة</h3><p>خلاصة ما بعد الصافرة في تصميم واحد: النتيجة، أبطال المباراة، ولحظة الحسم كما عاشها الجمهور.</p></div><span class="s-en">RESULT POSTER</span></div>
+        <div class="svc reveal"><span class="num">03</span><div><h3>ريل عمودي من البوستر</h3><p>تحويل البوستر إلى فيديو عمودي قصير بحركة حقيقية، مع بقاء النصوص والشعارات واضحة دون قصّ.</p></div><span class="s-en">POSTER REEL</span></div>
+        <div class="svc reveal"><span class="num">04</span><div><h3>تصميمات أندية ولاعبين</h3><p>تصميمات خاصة بنادٍ أو لاعب: تقديم لاعب، احتفال بإنجاز، أو هوية بصرية لموسم كامل.</p></div><span class="s-en">CLUB &amp; PLAYER</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">ORDER A DESIGN</p><h2>اطلب تصميمك</h2>
+        <p>الطلب يبدأ برسالة واحدة على فيسبوك أو إنستقرام. جهّز رسالتك هنا، انسخها، وأرسلها.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><h3>راسل الصفحة</h3><p>أرسل رسالة إلى صفحة فيسبوك أو حساب إنستقرام، وقل إنك تريد تصميماً.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>أرسل التفاصيل</h3><p>المباراة أو الفكرة، الفريقان أو اللاعب، والموعد الذي تريد النشر فيه.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>نتفق ونبدأ</h3><p>نتفق على الفكرة والتفاصيل في الرسائل، ثم يبدأ التصميم بروح الذيب.</p></div>
+      </div>
+      <div class="msg-box reveal">
+        <h3>جهّز رسالة الطلب</h3>
+        <p>اختر نوع التصميم، عدّل النص كما تشاء، ثم انسخه وأرسله في رسائل فيسبوك أو إنستقرام.</p>
+        <div class="svc-pick" role="group" aria-label="نوع التصميم">
+          <button type="button" data-svc="بوستر يوم مباراة" aria-pressed="true">بوستر يوم مباراة</button>
+          <button type="button" data-svc="بوستر نتيجة" aria-pressed="false">بوستر نتيجة</button>
+          <button type="button" data-svc="ريل عمودي من بوستر" aria-pressed="false">ريل عمودي</button>
+          <button type="button" data-svc="تصميم نادٍ أو لاعب" aria-pressed="false">تصميم نادٍ / لاعب</button>
+        </div>
+        <label for="order-text" style="font-weight:900;display:block;margin-bottom:.5rem">نص الرسالة</label>
+        <textarea id="order-text" dir="rtl"></textarea>
+        <div class="msg-actions">
+          <button class="btn btn-amber" type="button" id="copy-order">انسخ الرسالة</button>
+          <a class="btn btn-blue" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">أرسلها عبر فيسبوك</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/aiad_libyan_wolf" target="_blank" rel="noopener">أرسلها عبر إنستقرام</a>
+          <span class="copied" id="copy-msg" role="status">تم النسخ ✓ الصقها في الرسائل</span>
+        </div>
+        <p class="pay-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>الدفع داخل ليبيا بالتحويل عبر التطبيقات المصرفية الليبية — نتفق على التفاصيل في الرسائل عند الطلب.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="en-tag">FOLLOW THE WOLF</p><h2>تابع الذيب</h2>
+        <p>كل المنصات الرسمية في مكان واحد، من النطاق الرسمي <b class="en" dir="ltr">thewolf.ly</b>.</p>
+      </div>
+      <div class="social-grid">
+        <a class="social reveal" href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener"><span class="ic ic-fb en" aria-hidden="true" style="font-size:26px;font-weight:700">f</span><h3>فيسبوك</h3><span class="handle">@wolfstudios.ly</span><p>البيت الأساسي: البوسترات والريلز وخلاصات النتائج.</p></a>
+        <a class="social reveal" href="https://www.instagram.com/aiad_libyan_wolf" target="_blank" rel="noopener"><span class="ic ic-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><h3>إنستقرام</h3><span class="handle">@aiad_libyan_wolf</span><p>البوسترات والريلز العمودية بصيغة المنصة.</p></a>
+        <a class="social reveal" href="https://www.threads.com/@aiad_libyan_wolf" target="_blank" rel="noopener"><span class="ic ic-th en" aria-hidden="true" style="font-size:24px;font-weight:700">@</span><h3>ثريدز</h3><span class="handle">@aiad_libyan_wolf</span><p>النقاش السريع حول المباريات والتصميمات.</p></a>
+        <a class="social reveal" href="https://www.behance.net/aiadaiad2" target="_blank" rel="noopener"><span class="ic ic-be en" aria-hidden="true" style="font-size:20px;font-weight:700">Be</span><h3>بيهانس</h3><span class="handle">behance.net/aiadaiad2</span><p>معرض الأعمال: مشاريع البوسترات بجودتها الكاملة.</p></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-تابع الذيب<br>
-<a href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">فيسبوك</a>
-<a href="https://www.instagram.com/aiad_libyan_wolf" target="_blank" rel="noopener">إنستقرام</a>
-<a href="https://www.threads.com/@aiad_libyan_wolf" target="_blank" rel="noopener">ثريدز</a>
-<a href="https://www.behance.net/aiadaiad2" target="_blank" rel="noopener">Behance</a>
-<br>Wolf Studios – Sports Media · thewolf.ly · البيضاء، ليبيا
+  <div class="wrap foot-in">
+    <div>
+      <span class="foot-brand"><span class="en" dir="ltr">WOLF STUDIOS</span> – Sports Media</span>
+      <p><span class="en" dir="ltr">thewolf.ly</span> · البيضاء، ليبيا · بوسترات الكرة الليبية بروح الذيب</p>
+    </div>
+    <nav class="foot-links" aria-label="روابط التواصل">
+      <a href="https://www.facebook.com/wolfstudios.ly" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/aiad_libyan_wolf" target="_blank" rel="noopener">إنستقرام</a>
+      <a href="https://www.threads.com/@aiad_libyan_wolf" target="_blank" rel="noopener">ثريدز</a>
+      <a href="https://www.behance.net/aiadaiad2" target="_blank" rel="noopener">بيهانس</a>
+    </nav>
+  </div>
 </footer>
 
-<button id="top" aria-label="العودة للأعلى">↑</button>
-<div id="lightbox" role="dialog" aria-label="عرض البوستر مكبراً">
-<button id="lb-close" aria-label="إغلاق">✕</button>
-<button class="navb" id="lb-prev" aria-label="السابق">›</button>
-<img id="lb-img" alt="">
-<div class="cap"><b id="lb-title"></b><div id="lb-sub" class="note"></div>
-<div class="lb-actions" id="lb-actions"></div></div>
-<button class="navb" id="lb-next" aria-label="التالي">‹</button>
+<button type="button" id="toTop" aria-label="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض مكبر للبوستر">
+  <div class="lb-backdrop" data-lb-close></div>
+  <figure class="lb-box">
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="إغلاق العرض المكبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="البوستر السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="البوستر التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="lb-media"><img id="lb-img" alt=""></div>
+    <figcaption class="lb-cap">
+      <span class="lb-en" id="lb-en"></span>
+      <span class="lb-ar" id="lb-ar"></span>
+      <p class="lb-sub" id="lb-sub"></p>
+      <p class="lb-clubs" id="lb-clubs"></p>
+      <div class="lb-links" id="lb-links"></div>
+      <p class="lb-count" id="lb-count" role="status"></p>
+    </figcaption>
+  </figure>
 </div>
 
 <script src="data.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let club=new URLSearchParams(location.search).get('club')||'الكل', query='', visible=[], lbIndex=0;
 const clubCounts={}; POSTERS.forEach(p=>p.clubs.forEach(c=>clubCounts[c]=(clubCounts[c]||0)+1));
 const clubList=Object.entries(clubCounts).sort((a,b)=>b[1]-a[1]).filter(([,n])=>n>=5).map(([c])=>c);
-$('#marquee').textContent=(clubList.join(' ✦ ')+' ✦ ').repeat(2);
+$('#marqueeTrack').innerHTML=clubList.map(c=>`<span>${esc(c)} <b>✦</b></span>`).join('');
+$('#marqueeTrack').innerHTML+=$('#marqueeTrack').innerHTML;
 $('#st-posters').dataset.count=POSTERS.length;
-$('#st-clubs').dataset.count=Object.keys(clubCounts).filter(c=>clubCounts[c]>=5).length;
-$('#posters-sub').textContent=POSTERS.length+' بطاقة من أبريل إلى ديسمبر 2026، أرشيف بوسترات الصفحة من الأحدث إلى الأقدم. اضغط صورة أي بطاقة لعرضها مكبرة هنا، وروابط منصاتها توصلك إلى منشورها نفسه.';
+$('#st-clubs').dataset.count=clubList.length;
+$('#posters-sub').textContent=POSTERS.length+' بطاقة من أبريل إلى ديسمبر 2026، أرشيف بوسترات الصفحة من الأحدث إلى الأقدم: كل مباراة لها اسم، وكل اسم له سؤال ينتظر إجابته في الملعب. اضغط صورة أي بطاقة لعرضها مكبرة هنا، وعنوانها أو روابط منصاتها توصلك إلى منشورها نفسه.';
 const week=POSTERS.find(p=>p.title==='FIRST LIGHT'); if(week) $('#week-img').src=week.image;
 
-function linkBtns(p){
+function linkBtns(p,small){
   const L=[['facebook','فيسبوك'],['instagram','إنستقرام'],['threads','ثريدز'],['behance','Behance']];
-  return L.filter(([k])=>p[k]).map(([k,n])=>`<a href="${esc(p[k])}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+  return L.filter(([k])=>p[k]).map(([k,n],i)=>`<a class="p-link${small&&i?' small':''}" href="${esc(p[k])}" target="_blank" rel="noopener" aria-label="منشور ${esc(p.title)} على ${n}">${n} ↗</a>`).join('');
 }
 function renderFilters(){
   $('#filters').innerHTML=['الكل',...clubList].map(c=>
-    `<button data-club="${esc(c)}" class="${c===club?'on':''}">${esc(c)} <small>${c==='الكل'?POSTERS.length:clubCounts[c]}</small></button>`).join('');
+    `<button type="button" class="club-btn${c===club?' is-on':''}" data-club="${esc(c)}" aria-pressed="${c===club}">${esc(c)} <span>${c==='الكل'?POSTERS.length:clubCounts[c]}</span></button>`).join('');
   $$('#filters button').forEach(b=>b.onclick=()=>{club=b.dataset.club;
     const u=new URL(location); club==='الكل'?u.searchParams.delete('club'):u.searchParams.set('club',club);
-    history.replaceState(null,'',u); render();});
+    history.replaceState(null,'',u); render(true);});
 }
-function render(){
-  const q=query.trim();
+const norm=s=>(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'')
+  .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+function render(animate){
+  const before=new Map();
+  if(animate&&!reduceMotion) $$('#grid .poster').forEach(el=>before.set(el.dataset.key,el.getBoundingClientRect()));
+  const q=norm(query.trim());
   visible=POSTERS.filter(p=>(club==='الكل'||p.clubs.includes(club)) &&
-    (!q || [p.title,p.sub,p.match,...p.clubs,...p.players].join(' ').includes(q)));
+    (!q || q.split(/\s+/).every(w=>norm([p.title,p.sub,p.match,...p.clubs,...p.players].join(' ')).includes(w))));
   $('#grid').innerHTML=visible.map((p,i)=>`
-   <article class="poster reveal in">
+   <article class="poster has-photo reveal in" data-key="${esc(p.title+'|'+p.image)}">
     <span class="art" data-i="${i}" role="button" tabindex="0" aria-label="عرض ${esc(p.title)} مكبراً">
       <img src="${esc(p.image)}" alt="بوستر ${esc(p.title)}${p.match?' — '+esc(p.match):''}" loading="${i<4?'eager':'lazy'}">
-      ${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}
     </span>
-    <div class="p-body"><p class="p-title">${esc(p.title)}</p>
-    ${p.sub?`<p class="p-sub">${esc(p.sub)}</p>`:''}
-    <div class="p-links">${linkBtns(p)}
-      <a href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">واتساب ↗</a>
-    </div></div>
+    <p class="p-en">${esc(p.title)}</p>
+    ${p.sub?`<p class="p-ar">${esc(p.sub)}</p>`:''}
+    ${p.match?`<p class="p-sub">${esc(p.match)}</p>`:''}
+    ${p.badge?`<span class="p-badge" style="margin:.4rem 1.1rem 0">${esc(p.badge)}</span>`:''}
+    <div class="p-links">${linkBtns(p,true)}
+      <a class="p-link small" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">واتساب ↗</a>
+    </div>
    </article>`).join('');
   $('#showing').textContent=`عرض ${visible.length} من ${POSTERS.length}`;
   $('#empty').hidden=visible.length>0;
-  $('#clear').hidden=!(club!=='الكل'||q);
+  $('#clear').hidden=!(club!=='الكل'||query.trim());
   renderFilters();
-  $$('#grid .art').forEach(el=>{el.onclick=()=>openLB(+el.dataset.i);
-    el.onkeydown=e=>{if(e.key==='Enter')openLB(+el.dataset.i)};});
+  $$('#grid .art').forEach(el=>{
+    el.onclick=()=>openLB(+el.dataset.i);
+    el.onkeydown=e=>{if(e.key==='Enter')openLB(+el.dataset.i)};
+    const img=el.querySelector('img');
+    const wide=()=>{if(img.naturalWidth>img.naturalHeight&&!el.querySelector('.blur')){
+      const b=img.cloneNode(); b.className='blur'; b.alt=''; b.removeAttribute('loading');
+      img.classList.add('wide'); el.prepend(b);}};
+    img.complete?wide():img.addEventListener('load',wide,{once:true});
+  });
+  if(animate&&!reduceMotion){
+    let entered=0;
+    $$('#grid .poster').forEach(el=>{
+      const f=before.get(el.dataset.key);
+      if(f){const l=el.getBoundingClientRect(),dx=f.left-l.left,dy=f.top-l.top;
+        if(dx||dy) el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],
+          {duration:430,easing:'cubic-bezier(.2,.7,.2,1)'});}
+      else if(entered<24){entered++;
+        el.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'translate(0,0) scale(1)'}],
+          {duration:380,easing:'ease-out',delay:Math.min(entered*24,240),fill:'backwards'});}
+    });
+  }
 }
-$('#search').oninput=e=>{query=e.target.value;render();};
-$('#clear').onclick=()=>{club='الكل';query='';$('#search').value='';render();};
+$('#search').oninput=e=>{query=e.target.value;render(true);};
+$('#clear').onclick=()=>{club='الكل';query='';$('#search').value='';
+  const u=new URL(location); u.searchParams.delete('club'); history.replaceState(null,'',u);
+  render(true); $('#search').focus();};
 
 /* العرض المكبر */
-function openLB(i){lbIndex=i;showLB();$('#lightbox').classList.add('open');}
+function openLB(i){lbIndex=i;showLB();$('#lightbox').hidden=false;document.body.classList.add('lb-open');}
+function closeLB(){$('#lightbox').hidden=true;document.body.classList.remove('lb-open');}
 function showLB(){
   const p=visible[lbIndex]; if(!p)return;
-  $('#lb-img').src=p.image; $('#lb-img').alt='بوستر '+p.title;
-  $('#lb-title').textContent=p.title+(p.sub?' — '+p.sub:'');
-  $('#lb-sub').textContent=(p.match||'')+(p.date?' · '+p.date:'')+` · ${lbIndex+1}/${visible.length}`;
-  $('#lb-actions').innerHTML=linkBtns(p)+
-   `<a href="${esc(p.image)}" download>تنزيل خلفية جوال ⬇</a>
-    <a href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">مشاركة واتساب ↗</a>`;
+  $('#lb-img').src=p.image; $('#lb-img').alt='بوستر '+p.title+(p.match?' — '+p.match:'');
+  $('#lb-en').textContent=p.title;
+  $('#lb-ar').textContent=p.sub||'';
+  $('#lb-sub').textContent=[p.match,p.date].filter(Boolean).join(' · ');
+  $('#lb-clubs').textContent=p.clubs.join(' × ');
+  $('#lb-links').innerHTML=linkBtns(p)+
+   `<a class="p-link" href="${esc(p.image)}" download>تنزيل خلفية جوال ⬇</a>
+    <a class="p-link" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">مشاركة واتساب ↗</a>`;
+  $('#lb-count').textContent=(lbIndex+1)+' / '+visible.length;
 }
 const step=d=>{lbIndex=(lbIndex+d+visible.length)%visible.length;showLB();};
 $('#lb-next').onclick=()=>step(1); $('#lb-prev').onclick=()=>step(-1);
-$('#lb-close').onclick=()=>$('#lightbox').classList.remove('open');
-$('#lightbox').onclick=e=>{if(e.target.id==='lightbox')e.target.classList.remove('open');};
-document.onkeydown=e=>{if(!$('#lightbox').classList.contains('open'))return;
-  if(e.key==='Escape')$('#lightbox').classList.remove('open');
+$('#lb-close').onclick=closeLB;
+$('[data-lb-close]').onclick=closeLB;
+document.onkeydown=e=>{if($('#lightbox').hidden)return;
+  if(e.key==='Escape')closeLB();
   if(e.key==='ArrowLeft')step(1); if(e.key==='ArrowRight')step(-1);};
 let touchX=null;
 $('#lightbox').ontouchstart=e=>touchX=e.touches[0].clientX;
@@ -281,18 +966,18 @@ function renderMatches(){
   $('#match-list').innerHTML=MATCHES.map((m,i)=>{
     const opts=[m.home,'تعادل',m.away], key=m.date+' '+m.home+'×'+m.away;
     const card=POSTERS.find(p=>p.title===m.poster);
-    return `<div class="match"><div class="teams">${esc(m.home)} × ${esc(m.away)}</div>
+    return `<div class="match reveal in"><div class="teams">${esc(m.home)} × ${esc(m.away)}</div>
      <div class="when">${esc(m.date)} · ${esc(m.time)} بتوقيت ليبيا · <span data-cd="${esc(m.date)}T${esc(m.time)}:00+02:00"></span></div>
-     ${card?`<a href="#posters" data-goto="${esc(card.title)}">شاهد بطاقة البوستر</a>`:''}
-     <div class="pred">${opts.map(o=>`<button data-m="${i}" data-o="${esc(o)}" class="${preds[key]===o?'on':''}">${esc(o)}</button>`).join('')}</div>
+     ${card?`<a href="#works" data-goto="${esc(card.title)}">شاهد بطاقة البوستر</a>`:''}
+     <div class="pred">${opts.map(o=>`<button type="button" data-m="${i}" data-o="${esc(o)}" class="${preds[key]===o?'on':''}" aria-pressed="${preds[key]===o}">${esc(o)}</button>`).join('')}</div>
      ${m.result?`<p class="note">النتيجة: ${esc(m.result)}${preds[key]?(preds[key]===m.result?' — توقعك أصاب 🐺':' — توقعك لم يصب'):' — لم تتوقع هذه المباراة'}</p>`:''}
     </div>`;}).join('');
   $$('#match-list .pred button').forEach(b=>b.onclick=()=>{
     const m=MATCHES[+b.dataset.m], key=m.date+' '+m.home+'×'+m.away;
     const p=store.get('thewolf-preds',{}); p[key]=b.dataset.o; store.set('thewolf-preds',p); renderMatches();});
-  $$('#match-list [data-goto]').forEach(a=>a.onclick=()=>{query=a.dataset.goto;$('#search').value=query;club='الكل';render();});
-  const done=MATCHES.filter(m=>m.result), preds2=store.get('thewolf-preds',{});
-  const hits=done.filter(m=>preds2[m.date+' '+m.home+'×'+m.away]===m.result).length;
+  $$('#match-list [data-goto]').forEach(a=>a.onclick=()=>{query=a.dataset.goto;$('#search').value=query;club='الكل';render(true);});
+  const done=MATCHES.filter(m=>m.result);
+  const hits=done.filter(m=>preds[m.date+' '+m.home+'×'+m.away]===m.result).length;
   $('#pred-score').textContent=done.length?`نتيجتك على هذا الجهاز: أصبت ${hits} من ${done.length} مباريات منتهية.`:'';
   tickMatches();
 }
@@ -306,7 +991,7 @@ function renderPoll(){
   $('#poll-q').textContent=POLL.question;
   const mine=store.get('thewolf-poll-'+POLL.id,'');
   $('#poll-box').innerHTML=POLL.options.map(o=>
-    `<button data-o="${esc(o)}" class="${mine===o?'on':''}">${esc(o)}${mine===o?' ✓ صوتك':''}</button>`).join('');
+    `<button type="button" data-o="${esc(o)}" class="${mine===o?'on':''}" aria-pressed="${mine===o}">${esc(o)}${mine===o?' ✓ صوتك':''}</button>`).join('');
   $$('#poll-box button').forEach(b=>b.onclick=()=>{store.set('thewolf-poll-'+POLL.id,b.dataset.o);renderPoll();});
 }
 
@@ -321,17 +1006,63 @@ function tickWeek(){
 }
 setInterval(()=>{tickWeek();tickMatches();},1000);
 
-/* عدّادات الأرقام وزر الأعلى ونسخ الطلب */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
-  const el=e.target,end=+el.dataset.count||0;let n=0;
-  const iv=setInterval(()=>{n+=Math.ceil(end/40)||1;if(n>=end){n=end;clearInterval(iv)}el.textContent=n;},30);
-  io.unobserve(el);}),{threshold:.4});
-$$('[data-count]').forEach(el=>io.observe(el));
-onscroll=()=>{$('#top').style.display=scrollY>700?'block':'none';};
-$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-$('#copy-order').onclick=async()=>{try{await navigator.clipboard.writeText($('#order-text').value);
-  $('#copy-msg').textContent='نُسخت رسالة الطلب، الصقها في رسائل الصفحة.';}
-  catch{$('#order-text').select();$('#copy-msg').textContent='حدّد النص وانسخه يدوياً.';}};
+/* الظهور المتدرج عند التمرير */
+function settle(el){setTimeout(()=>{el.classList.remove('reveal');el.style.transitionDelay='';},950);}
+if('IntersectionObserver' in window&&!reduceMotion){
+  const io=new IntersectionObserver(es=>{let batch=0;
+    es.forEach(e=>{if(e.isIntersecting){
+      e.target.style.transitionDelay=Math.min(batch*70,420)+'ms'; batch++;
+      e.target.classList.add('in'); settle(e.target); io.unobserve(e.target);}});},
+    {threshold:.05,rootMargin:'0px 0px 220px 0px'});
+  $$('.reveal').forEach(el=>io.observe(el));
+}else $$('.reveal').forEach(el=>{el.classList.add('in');el.classList.remove('reveal');});
+
+/* بارالاكس البطل الخفيف */
+const heroImg=$('.hero-img'), heroLights=$('.hero-lights'), hero=$('.hero');
+if(heroImg&&hero&&!reduceMotion){
+  let ticking=false;
+  const parallax=()=>{ticking=false;const y=scrollY;
+    if(y<hero.offsetHeight+80){
+      heroImg.style.transform=`translateY(${y*.22}px) scale(1.12)`;
+      if(heroLights)heroLights.style.marginTop=(y*.1)+'px';}};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(parallax);}},{passive:true});
+  parallax();
+}
+
+/* العدّادات المتحركة */
+$$('.stat .num[data-count]').forEach(el=>{
+  const target=+el.dataset.count||0;
+  const run=()=>{if(reduceMotion){el.textContent=target;return;}
+    let t0=null; const stepC=ts=>{if(!t0)t0=ts;
+      const k=Math.min((ts-t0)/1300,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-k,3)));
+      if(k<1)requestAnimationFrame(stepC);};
+    requestAnimationFrame(stepC);};
+  if('IntersectionObserver' in window){
+    const cio=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){run();cio.unobserve(el);}}),{threshold:.4});
+    cio.observe(el);
+  }else run();
+});
+
+/* رسالة الطلب ونسخها */
+const orderMsg=$('#order-text');
+const template=svc=>`السلام عليكم يا الذيب 🐺\nأريد طلب ${svc} من Wolf Studios.\nالمباراة / الفكرة: \nالفريقان أو اللاعب ورقمه: \nموعد النشر المطلوب بتوقيت ليبيا: \nشكراً لك.`;
+orderMsg.value=template('بوستر يوم مباراة');
+$$('.svc-pick button').forEach(btn=>btn.onclick=()=>{
+  $$('.svc-pick button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+  orderMsg.value=template(btn.dataset.svc);});
+$('#copy-order').onclick=async()=>{
+  const done=()=>{const c=$('#copy-msg');c.classList.add('show');
+    setTimeout(()=>c.classList.remove('show'),3500);};
+  try{await navigator.clipboard.writeText(orderMsg.value);done();}
+  catch{orderMsg.select();document.execCommand('copy');done();}};
+
+/* زر العودة للأعلى */
+const toTop=$('#toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 
 render(); renderMatches(); renderPoll(); tickWeek();
 </script>
