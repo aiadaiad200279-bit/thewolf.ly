@@ -11,7 +11,11 @@
 //   players:["اسم اللاعب"], date:"2027-01-01", image:"posters/اسم-الصورة.jpg", badge:"",
 //   facebook:"رابط المنشور", instagram:"", threads:"", behance:"" },
 const POSTERS = [
-  { title:"FIRST LIGHT", sub:"الضوء الأول", match:"", clubs:["الأخضر", "التعاون"], players:[], date:"", image:"posters/001-first-light.jpg", badge:"قادم الجمعة 10:00 بتوقيت ليبيا", facebook:"", instagram:"", threads:"", behance:"" },
+  { title:"PRESSURE", sub:"الضغط — النصر × دارنس — «الفحامة أم الأنيق؟»", match:"النصر × دارنس", clubs:["النصر", "دارنس"], players:["أحمد فكرون"], date:"2027-01-01", image:"posters/178-pressure.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid0qfZPgSYWgEV4B6R64n9zeeuXCzpA5ggcmaNqZVzok1Nwm7WbW8EJjwmK2YHqFAuSl/", instagram:"https://www.instagram.com/p/DhoazsIjuyI/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/Dhp48p5jivY", behance:"" },
+  { title:"LEAVE A MARK", sub:"اترك بصمتك — النصر × دارنس — «الفحامة أم الأنيق؟»", match:"النصر × دارنس", clubs:["النصر", "دارنس"], players:["أحمد فكرون"], date:"2027-01-01", image:"posters/179-leave-a-mark.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid0qfZPgSYWgEV4B6R64n9zeeuXCzpA5ggcmaNqZVzok1Nwm7WbW8EJjwmK2YHqFAuSl/", instagram:"https://www.instagram.com/p/DhoazsIjuyI/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/Dhp48p5jivY", behance:"" },
+  { title:"THE DEAN", sub:"العميد — الاتحاد × الوطن — «العميد أم الوطن؟»", match:"الاتحاد × الوطن", clubs:["الاتحاد", "الوطن"], players:["أحمد بن علي"], date:"2027-01-01", image:"posters/180-the-dean.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid028r6qmnVz3og2Y4HJeNGqDS9GVoWz1WVApjYgsxCaLVduM25vR838RqZkmjjxmLWnl/", instagram:"https://www.instagram.com/p/DhnhAQOCd60/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhpsX1kkww1", behance:"" },
+  { title:"THE LESSON", sub:"الدرس — الاتحاد × الوطن — «العميد أم الوطن؟»", match:"الاتحاد × الوطن", clubs:["الاتحاد", "الوطن"], players:["أحمد بن علي"], date:"2027-01-01", image:"posters/181-the-lesson.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid028r6qmnVz3og2Y4HJeNGqDS9GVoWz1WVApjYgsxCaLVduM25vR838RqZkmjjxmLWnl/", instagram:"https://www.instagram.com/p/DhnhAQOCd60/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhpsX1kkww1", behance:"" },
+  { title:"FIRST LIGHT", sub:"الضوء الأول — الأخضر × التعاون — «الضوء الأول أم حاكم الوسطى؟»", match:"الأخضر × التعاون", clubs:["الأخضر", "التعاون"], players:[], date:"2027-01-01", image:"posters/001-first-light.jpg", badge:"", facebook:"https://facebook.com/100063778411876/posts/pfbid04UBwf3HEs2cAz9VBhmQdVu5K9XuhFwmeYBBHw316cQD1giegNS9kVxR8SX6et9F2l/", instagram:"https://www.instagram.com/p/DhlqhGxkxOE/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhpXZYQDG8R", behance:"" },
   { title:"BLUE CASTLE", sub:"القلعة الزرقاء", match:"الهلال × الأهلي بنغازي", clubs:["الهلال", "الأهلي بنغازي"], players:[], date:"", image:"posters/002-blue-castle.jpg", badge:"", facebook:"https://www.facebook.com/100063778411876/posts/pfbid02etL4nUWQeehNmpNYNZHuoGmzZKAaswJ3b2GcBcpevgboWeGxuu2fztpqHhgYcPCWl", instagram:"https://www.instagram.com/p/DhkWGZYDuJX/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhlMnCrjkNl", behance:"" },
   { title:"INTO THE GULF", sub:"إلى الخليج", match:"خليج سرت × التحدي", clubs:["خليج سرت", "التحدي"], players:[], date:"", image:"posters/003-into-the-gulf.jpg", badge:"", facebook:"https://www.facebook.com/100063778411876/posts/pfbid02se1XxNy4LaAy17i7uEc8jRoXfHaWPWFonNQi5HBWHF8XwBXA5rEazufTXyWo8pFGl", instagram:"https://www.instagram.com/p/Dhkx_dmEz9-/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhlqnCIk1hf", behance:"" },
   { title:"ANCIENT GROUND", sub:"الأرض القديمة", match:"الصداقة × بنغازي الجديدة", clubs:["الصداقة", "بنغازي الجديدة"], players:[], date:"", image:"posters/004-ancient-ground.jpg", badge:"", facebook:"https://www.facebook.com/100063778411876/posts/pfbid0LEPLosFLj3fbgDeWmiiM1yq2TAZXX9mSCjcyBZKRy8AAcZ41zZLf5cknEbk8vaNpl", instagram:"https://www.instagram.com/p/DhkjiyCjuh0/", threads:"https://www.threads.com/@aiad_libyan_wolf/post/DhlT9QYDg0F", behance:"" },
@@ -198,8 +202,8 @@ const POSTERS = [
 // راجع جدول الجولة أسبوعياً من لجنة تنظيم المسابقات أولاً ثم Jadwal Live، ولا تنشر إلا بعد مراجعتك.
 const MATCHES = [
   { home:"الأخضر", away:"التعاون", date:"2027-01-01", time:"15:00", poster:"FIRST LIGHT", stadium:"", result:"" },
-  { home:"الاتحاد", away:"الوطن", date:"2027-01-01", time:"15:30", poster:"", stadium:"", result:"" },
-  { home:"النصر", away:"دارنس", date:"2027-01-01", time:"18:00", poster:"", stadium:"", result:"" },
+  { home:"الاتحاد", away:"الوطن", date:"2027-01-01", time:"15:30", poster:"THE DEAN", stadium:"", result:"" },
+  { home:"النصر", away:"دارنس", date:"2027-01-01", time:"18:00", poster:"PRESSURE", stadium:"", result:"" },
 ];
 
 // ---------- تصويت الجمهور: سؤال واحد بخيارين ----------
@@ -250,6 +254,8 @@ const CLUBS = [
 // image صورة اللاعب اختيارية: ضعها لاحقاً في مجلد players واكتب "players/الاسم.jpg"،
 // وإن تركتها فارغة ظهرت صورة رمزية مؤقتة. creditedBy اسم من عرّف اللاعب بعد اعتمادك.
 const PLAYERS = [
+  { name:"أحمد فكرون", club:"النصر", number:"13", image:"", creditedBy:"" },
+  { name:"أحمد بن علي", club:"الاتحاد", number:"", image:"", creditedBy:"" },
   { name:"آري بابل", club:"الأخضر", number:"30", image:"", creditedBy:"" },
   { name:"الصاوي", club:"الأفريقي", number:"21", image:"", creditedBy:"" },
   { name:"مؤيد اللافي", club:"الأهلي طرابلس", number:"", image:"", creditedBy:"" },
