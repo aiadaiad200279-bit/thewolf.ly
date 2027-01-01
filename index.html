@@ -636,6 +636,38 @@
   .like-btn:disabled{opacity:.75}
   .like-btn.like-lb{font-size:.95rem;padding:.42rem 1rem;min-height:42px}
   @media (prefers-reduced-motion:reduce){.like-btn{transition:none}.like-btn:active:not(:disabled){transform:none}}
+
+  /* تصويت وتوقعات عالمية: أشرطة نسب حقيقية بعد المشاركة */
+  .poll button,.pred button{position:relative;overflow:hidden;text-align:center}
+  .poll button:disabled,.pred button:disabled{cursor:default;opacity:1}
+  .vote-bar{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(255,179,64,.28);z-index:0;transition:width .5s ease}
+  .poll button.on .vote-bar,.pred button.on .vote-bar{background:rgba(26,18,0,.16)}
+  .vote-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.35rem .7rem;align-items:center;justify-content:center}
+  .vote-pct{font-variant-numeric:tabular-nums;direction:ltr;font-weight:900}
+  .vote-n{font-size:.82em;opacity:.85;font-variant-numeric:tabular-nums}
+  .vote-total{margin:.55rem 0 0;color:var(--muted);font-weight:800}
+  @media (prefers-reduced-motion:reduce){.vote-bar{transition:none}}
+  /* ترتيب الأكثر إعجاباً ومتابعة النادي */
+  .sort-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.9rem}
+  .sort-row .sort-lbl{font-weight:900;color:var(--muted)}
+  .sort-btn,.follow-btn{font-family:inherit;font-weight:800;font-size:.92rem;color:var(--muted);
+    background:rgba(87,200,255,.06);border:1px solid var(--line);border-radius:999px;
+    padding:.45rem 1rem;min-height:44px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .sort-btn:hover,.follow-btn:hover{color:#fff;border-color:rgba(87,200,255,.5)}
+  .sort-btn.is-on{background:var(--amber);border-color:var(--amber);color:#1a1200}
+  .follow-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.9rem}
+  .follow-bar .my-club{font-weight:900;color:#ffd9a0}
+  .follow-bar .follow-hint{color:var(--faint);font-weight:700;font-size:.92rem}
+  .follow-btn.is-mine{background:rgba(255,179,64,.16);border-color:rgba(255,179,64,.65);color:#ffd9a0}
+  /* إصلاح قص أزرار العرض المكبر: الصف يلتف والأزرار لا تتجاوز الشاشة */
+  .lb-cap{min-width:0}
+  .lb-links{max-width:100%}
+  .lb-links>*{max-width:100%;min-width:0}
+  .lb-links .p-link{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    font-weight:800;font-size:.92rem;color:#fff;border:1px solid rgba(148,184,255,.4);
+    border-radius:999px;padding:.42rem 1rem;min-height:42px;text-align:center;
+    white-space:normal;overflow-wrap:anywhere}
+  .lb-links .like-btn{white-space:normal;text-align:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -748,7 +780,7 @@
       <div class="sec-head reveal">
         <p class="en-tag">MATCH CENTRE</p>
         <h2>مركز المباريات والتوقعات</h2>
-        <p>مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وتوقعاتك تُحفظ على جهازك أنت فقط، لا حساب ولا تسجيل، فإذا غيّرت جهازك بدأت من جديد.</p>
+        <p>مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.</p>
       </div>
       <div id="match-list"></div>
       <p class="note" id="pred-score"></p>
@@ -758,7 +790,7 @@
         <p id="poll-q"></p>
       </div>
       <div class="poll" id="poll-box"></div>
-      <p class="note">صوتك يُحفظ على جهازك فقط، ولا نعرض نسباً عالمية لا نملكها.</p>
+      <p class="note" id="poll-note">صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.</p>
     </div>
   </section>
 
@@ -770,6 +802,8 @@
         <p id="posters-sub"></p>
       </div>
       <div class="filter-bar reveal" id="filterBar">
+        <div class="sort-row" id="sort-bar"></div>
+        <div class="follow-bar" id="follow-bar"></div>
         <div class="club-btns" id="filters" role="group" aria-label="فلترة البوسترات حسب النادي"></div>
         <div class="search-row">
           <label class="search-box">
@@ -911,8 +945,8 @@ const UI_EN={
 'بوستراً في المعرض':'posters in the gallery','من أبريل إلى ديسمبر 2026':'April to December 2026','نادياً ومنتخباً':'clubs & national teams','في فلترة الأعمال':'in the works filter','أشهر من العمل':'months of work','أبريل – ديسمبر 2026':'April – December 2026',
 'قادم الجمعة 10:00 بتوقيت ليبيا':'Coming Friday 10:00 Libya time','الضوء الأول — الأخضر × التعاون':'First Light — Al Akhdar × Al Taawoun','موعد النشر: الجمعة 1 يناير 2027، الساعة 10:00 صباحاً بتوقيت ليبيا':'Publishing: Friday 1 January 2027, 10:00 AM Libya time','«الضوء الأول أم حاكم الوسطى؟»':'“First Light or Ruler of the Middle?”',
 'يوم':'days','ساعة':'hours','دقيقة':'minutes','ثانية':'seconds','نُشر الآن 🐺 تابعه على منصات الذيب':'Published now 🐺 Follow it on the Wolf’s platforms','شاهد كل البوسترات':'See all posters',
-'مركز المباريات والتوقعات':'Match Centre & Predictions','مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وتوقعاتك تُحفظ على جهازك أنت فقط، لا حساب ولا تسجيل، فإذا غيّرت جهازك بدأت من جديد.':'Today’s matches in Libya time. Predict the winner or a draw; your predictions are saved on your device only — no account, no sign-up — so a new device means a fresh start.',
-'تصويت الجمهور':'Fan Vote','صوتك يُحفظ على جهازك فقط، ولا نعرض نسباً عالمية لا نملكها.':'Your vote is saved on your device only, and we show no global percentages we do not have.',
+'مركز المباريات والتوقعات':'Match Centre & Predictions','مباريات اليوم بتوقيت ليبيا. توقّع الفائز أو التعادل، وسترى نسب توقعات الجمهور الحقيقية. مرة واحدة من كل جهاز، بلا حساب ولا تسجيل.':'Today’s matches in Libya time. Predict the winner or a draw and see the fans’ real prediction percentages. Once per device, no account, no sign-up.',
+'تصويت الجمهور':'Fan Vote','صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.':'Vote once from your device to see the fans’ real percentages.',
 'كل البوسترات':'All Posters','مسح الفلتر والبحث':'Clear filter & search','لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.':'No matching posters here 🐺 Try another name, or clear the filter to see the full gallery.',
 'تصميمات رياضية للأندية واللاعبين وصفحات الجمهور، بهوية واحدة لا تُنسى.':'Sports designs for clubs, players and fan pages, with one unforgettable identity.',
 'بوستر يوم المباراة':'Matchday Poster','بوستر الإعلان قبل الصافرة: عنوان سينمائي واحد، ألوان الفريقين، وسؤال يفتح باب التوقعات والنقاش.':'The pre-match announcement poster: one cinematic headline, both teams’ colours, and a question that opens predictions and debate.',
@@ -938,7 +972,7 @@ const UI_EN={
 'ابحث باسم لاعب أو نادٍ أو عنوان بوستر…':'Search by player, club or poster title…','بحث في البوسترات باسم اللاعب أو النادي أو العنوان':'Search posters by player, club or title',
 'نوع التصميم':'Design type','روابط التواصل':'Social links','العودة إلى أعلى الصفحة':'Back to top','عرض مكبر للبوستر':'Enlarged poster view','إغلاق العرض المكبر':'Close enlarged view','البوستر السابق':'Previous poster','البوستر التالي':'Next poster'};
 const origText=new WeakMap(), origAttr=new WeakMap();
-const DYNAMIC='#grid,#filters,#match-list,#poll-box,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
+const DYNAMIC='#grid,#filters,#sort-bar,#follow-bar,#match-list,#poll-box,#poll-note,#marqueeTrack,#lb-en,#lb-ar,#lb-sub,#lb-clubs,#lb-links,#lb-count,#lb-img,#poll-q,#pred-score,#showing,#posters-sub,script,style';
 function translateStatic(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -962,7 +996,9 @@ function translateStatic(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let club=new URLSearchParams(location.search).get('club')||'الكل', query='', visible=[], lbIndex=0;
+let myClub=''; try{myClub=localStorage.getItem('thewolf-my-club')||''}catch(e){}
+let club=new URLSearchParams(location.search).get('club')||myClub||'الكل', query='', visible=[], lbIndex=0, sortMode='newest';
+const slugEn=n=>String(NAME_EN[n]||n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
 const clubCounts={}; POSTERS.forEach(p=>p.clubs.forEach(c=>clubCounts[c]=(clubCounts[c]||0)+1));
 const clubList=Object.entries(clubCounts).sort((a,b)=>b[1]-a[1]).filter(([,n])=>n>=5).map(([c])=>c);
 function renderMarquee(){$('#marqueeTrack').innerHTML=clubList.map(c=>`<span>${esc(nameEn(c))} <b>✦</b></span>`).join('');
@@ -1033,6 +1069,7 @@ async function likePoster(id,title){
     try{localStorage.setItem('thewolf-liked-posters',JSON.stringify([...likedPosters]));}catch(err){}
   }finally{
     likePending.delete(id); syncLikeButtons();
+    if(sortMode==='likes')render(true);
   }
 }
 document.addEventListener('click',e=>{
@@ -1040,12 +1077,56 @@ document.addEventListener('click',e=>{
   if(btn)likePoster(btn.dataset.like,btn.dataset.likeTitle||'');
 });
 loadLikes();
+async function sbGet(path){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,
+    {headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+  if(!r.ok)throw new Error('sb get failed');
+  return r.json();
+}
+async function sbRpc(fn,body){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{
+    method:'POST',
+    headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('sb rpc failed');
+  return r.json().catch(()=>null);
+}
 
 
 function linkBtns(p,small){
   const L=lang==='en'?[['facebook','Facebook'],['instagram','Instagram'],['threads','Threads'],['behance','Behance']]
                      :[['facebook','فيسبوك'],['instagram','إنستقرام'],['threads','ثريدز'],['behance','Behance']];
   return L.filter(([k])=>p[k]).map(([k,n],i)=>`<a class="p-link${small&&i?' small':''}" href="${esc(p[k])}" target="_blank" rel="noopener" aria-label="${lang==='en'?'Post':'منشور'} ${esc(p.title)} ${lang==='en'?'on':'على'} ${n}">${n} ↗</a>`).join('');
+}
+function renderSortFollow(){
+  const L=lang==='en';
+  $('#sort-bar').innerHTML=`<span class="sort-lbl">${L?'Sort:':'الترتيب:'}</span>
+   <button type="button" class="sort-btn${sortMode==='newest'?' is-on':''}" data-sort="newest" aria-pressed="${sortMode==='newest'}">${L?'Newest':'الأحدث'}</button>
+   <button type="button" class="sort-btn${sortMode==='likes'?' is-on':''}" data-sort="likes" aria-pressed="${sortMode==='likes'}">♥ ${L?'Most liked':'الأكثر إعجاباً'}</button>`;
+  $$('#sort-bar [data-sort]').forEach(b=>b.onclick=()=>{
+    if(sortMode===b.dataset.sort)return;
+    sortMode=b.dataset.sort;
+    track('sort/'+(sortMode==='likes'?'most-liked':'newest'),'Sort posters: '+sortMode);
+    render(true);});
+  const fb=$('#follow-bar');
+  if(myClub){
+    fb.innerHTML=`<span class="my-club">★ ${L?'My club:':'ناديي:'} ${esc(nameEn(myClub))}</span>
+     ${club!==myClub?`<button type="button" class="follow-btn" id="follow-show">${L?'Show its posters':'عرض بوستراته'}</button>`:''}
+     <button type="button" class="follow-btn" id="follow-off">${L?'Unfollow':'إلغاء المتابعة'}</button>`;
+    const sh=$('#follow-show'); if(sh)sh.onclick=()=>{club=myClub;
+      const u=new URL(location); u.searchParams.set('club',club); history.replaceState(null,'',u); render(true);};
+    $('#follow-off').onclick=()=>{const old=myClub; myClub='';
+      try{localStorage.removeItem('thewolf-my-club')}catch(e){}
+      track('club-unfollow/'+slugEn(old),'Unfollow club: '+(NAME_EN[old]||old)); render(true);};
+  }else if(club!=='الكل'){
+    fb.innerHTML=`<button type="button" class="follow-btn is-mine" id="follow-on">★ ${L?'Follow':'تابع'} ${esc(nameEn(club))} ${L?'as my club':'كناديي'}</button>
+     <span class="follow-hint">${L?'The gallery will open on your club next visit.':'سيفتح المعرض على ناديك في زيارتك التالية.'}</span>`;
+    $('#follow-on').onclick=()=>{myClub=club;
+      try{localStorage.setItem('thewolf-my-club',myClub)}catch(e){}
+      track('club-follow/'+slugEn(myClub),'Follow club: '+(NAME_EN[myClub]||myClub)); render(true);};
+  }else{
+    fb.innerHTML=`<span class="follow-hint">★ ${L?'Pick a club below, then follow it as your club.':'اختر نادياً من الأسفل ثم تابعه كناديك، فيفتح المعرض عليه في زيارتك التالية.'}</span>`;
+  }
 }
 function renderFilters(){
   $('#filters').innerHTML=['الكل',...clubList].map(c=>
@@ -1060,9 +1141,13 @@ function render(animate){
   const before=new Map();
   if(animate&&!reduceMotion) $$('#grid .poster').forEach(el=>before.set(el.dataset.key,el.getBoundingClientRect()));
   const q=norm(query.trim());
-  visible=POSTERS.filter(p=>(club==='الكل'||p.clubs.includes(club)) &&
+  visible=POSTERS.map((p,i)=>[p,i]).filter(([p])=>(club==='الكل'||p.clubs.includes(club)) &&
     (!q || q.split(/\s+/).every(w=>norm([p.title,p.sub,p.match,...p.clubs,...p.players,
-      trText(p.sub),trText(p.match),...p.clubs.map(c=>NAME_EN[c]||''),...p.players.map(x=>NAME_EN[x]||'')].join(' ')).includes(w))));
+      trText(p.sub),trText(p.match),...p.clubs.map(c=>NAME_EN[c]||''),...p.players.map(x=>NAME_EN[x]||'')].join(' ')).includes(w))))
+    .sort((a,b)=>sortMode==='likes'
+      ? ((likeCounts[posterId(b[0])]||0)-(likeCounts[posterId(a[0])]||0))||(a[1]-b[1])
+      : a[1]-b[1])
+    .map(([p])=>p);
   $('#grid').innerHTML=visible.map((p,i)=>`
    <article class="poster has-photo reveal in" data-key="${esc(p.title+'|'+p.image)}">
     <span class="art" data-i="${i}" role="button" tabindex="0" aria-label="${lang==='en'?'Enlarge':'عرض'} ${esc(p.title)}${lang==='en'?'':' مكبراً'}">
@@ -1079,7 +1164,7 @@ function render(animate){
   $('#showing').textContent=lang==='en'?`Showing ${visible.length} of ${POSTERS.length}`:`عرض ${visible.length} من ${POSTERS.length}`;
   $('#empty').hidden=visible.length>0;
   $('#clear').hidden=!(club!=='الكل'||query.trim());
-  renderFilters();
+  renderFilters(); renderSortFollow();
   $$('#grid .art').forEach(el=>{
     el.onclick=()=>openLB(+el.dataset.i);
     el.onkeydown=e=>{if(e.key==='Enter')openLB(+el.dataset.i)};
@@ -1134,27 +1219,117 @@ $('#lightbox').ontouchstart=e=>touchX=e.touches[0].clientX;
 $('#lightbox').ontouchend=e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;
   if(Math.abs(d)>50)step(d<0?1:-1);touchX=null;};
 
-/* المباريات والتوقعات والتصويت — الحفظ على جهاز الزائر فقط */
+/* المباريات والتوقعات والتصويت — عالمية حقيقية عبر Supabase، مرة من كل جهاز */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
              set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const pollId=()=>POLL.id||('poll-'+slugEn(POLL.question));
+const pollOptId=(o,i)=>slugEn(o)||('opt-'+(i+1));
+const matchId=m=>m.date+'-'+slugEn(m.home)+'-x-'+slugEn(m.away);
+const predKey=m=>m.date+' '+m.home+'×'+m.away;
+const CHOICES=m=>[['home',m.home],['draw','تعادل'],['away',m.away]];
+let pollCounts=null, predCounts=null, voteError='';
+const votePending=new Set();
+const pct=(n,t)=>t?Math.round(n*100/t):0;
+function voteBtn(label,mine,show,count,total,attrs){
+  const p=show&&total!==null?pct(count,total):null;
+  return `<button type="button" ${attrs} class="${mine?'on':''}" aria-pressed="${mine}"${show?' disabled':''}>
+   ${p!==null?`<span class="vote-bar" style="width:${p}%"></span>`:''}
+   <span class="vote-in"><span>${esc(label)}${mine?(lang==='en'?' ✓ yours':' ✓ اختيارك'):''}</span>
+   ${p!==null?`<span class="vote-pct">${p}%</span><span class="vote-n">(${count})</span>`:''}</span></button>`;
+}
+async function loadPollCounts(){
+  try{
+    const rows=await sbGet('poll_counts?select=option_id,votes&poll_id=eq.'+encodeURIComponent(pollId()));
+    pollCounts={}; (rows||[]).forEach(r=>pollCounts[r.option_id]=Number(r.votes)||0);
+  }catch(e){pollCounts=null;}
+  renderPoll();
+}
+async function loadPredCounts(){
+  try{
+    const rows=await sbGet('prediction_counts?select=match_id,choice,votes');
+    predCounts={}; (rows||[]).forEach(r=>{
+      (predCounts[r.match_id]=predCounts[r.match_id]||{})[r.choice]=Number(r.votes)||0;});
+  }catch(e){predCounts=null;}
+  renderMatches();
+}
+async function castPoll(option,optId){
+  const key='thewolf-poll-'+pollId();
+  if(store.get(key,'')||votePending.has('poll'))return;
+  votePending.add('poll'); voteError=''; renderPoll();
+  try{
+    await sbRpc('vote_poll',{p_poll:pollId(),p_option:optId});
+    store.set(key,option); store.set(key+'-global',1);
+    track('poll-vote/'+(NAME_EN[option]||option),'Poll vote: '+(NAME_EN[option]||option));
+    await loadPollCounts();
+  }catch(e){voteError='poll';}
+  votePending.delete('poll'); renderPoll();
+}
+async function castPrediction(m,choice,value){
+  const id=matchId(m), key=predKey(m), preds=store.get('thewolf-preds',{});
+  if(preds[key]||votePending.has(id))return;
+  votePending.add(id); voteError=''; renderMatches();
+  try{
+    await sbRpc('vote_prediction',{p_match:id,p_choice:choice});
+    preds[key]=value; store.set('thewolf-preds',preds);
+    const done=store.get('thewolf-preds-global',[]);
+    if(!done.includes(id)){done.push(id); store.set('thewolf-preds-global',done);}
+    track('prediction/'+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away)+' -> '+(NAME_EN[value]||value),
+          'Prediction: '+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away));
+    await loadPredCounts();
+  }catch(e){voteError='pred';}
+  votePending.delete(id); renderMatches();
+}
+/* ترحيل صامت: من صوّت/توقّع في النسخة المحلية القديمة يُسجَّل صوته عالمياً مرة واحدة */
+async function migrateLocalVotes(){
+  const key='thewolf-poll-'+pollId(), mine=store.get(key,'');
+  if(mine&&!store.get(key+'-global',0)&&!votePending.has('poll')){
+    const i=POLL.options.indexOf(mine);
+    if(i>=0){votePending.add('poll');
+      try{await sbRpc('vote_poll',{p_poll:pollId(),p_option:pollOptId(mine,i)});
+        store.set(key+'-global',1);}catch(e){}
+      votePending.delete('poll'); loadPollCounts();}
+  }
+  const preds=store.get('thewolf-preds',{}), done=store.get('thewolf-preds-global',[]);
+  let changed=false;
+  for(const m of MATCHES){
+    const id=matchId(m), val=preds[predKey(m)];
+    if(!val||done.includes(id)||votePending.has(id))continue;
+    const ch=CHOICES(m).find(([,v])=>v===val); if(!ch)continue;
+    votePending.add(id);
+    try{await sbRpc('vote_prediction',{p_match:id,p_choice:ch[0]});
+      done.push(id); changed=true;}catch(e){}
+    votePending.delete(id);
+  }
+  if(changed){store.set('thewolf-preds-global',done); loadPredCounts();}
+  renderPoll(); renderMatches();
+}
 function renderMatches(){
   const preds=store.get('thewolf-preds',{});
   $('#match-list').innerHTML=MATCHES.map((m,i)=>{
-    const opts=[m.home,'تعادل',m.away], key=m.date+' '+m.home+'×'+m.away;
+    const key=predKey(m), mine=preds[key]||'', id=matchId(m);
+    const counts=predCounts?(predCounts[id]||{}):null;
+    const total=counts?CHOICES(m).reduce((t,[c])=>t+(counts[c]||0),0):null;
     const card=POSTERS.find(p=>p.title===m.poster);
     return `<div class="match reveal in"><div class="teams">${esc(nameEn(m.home))} × ${esc(nameEn(m.away))}</div>
      <div class="when">${esc(m.date)} · ${esc(m.time)} ${lang==='en'?'Libya time':'بتوقيت ليبيا'} · <span data-cd="${esc(m.date)}T${esc(m.time)}:00+02:00"></span></div>
      ${card?`<a href="#works" data-goto="${esc(card.title)}">${lang==='en'?'See the poster card':'شاهد بطاقة البوستر'}</a>`:''}
-     <div class="pred">${opts.map(o=>`<button type="button" data-m="${i}" data-o="${esc(o)}" class="${preds[key]===o?'on':''}" aria-pressed="${preds[key]===o}">${esc(nameEn(o))}</button>`).join('')}</div>
-     ${m.result?`<p class="note">${lang==='en'?'Result: ':'النتيجة: '}${esc(trText(m.result))}${preds[key]?(preds[key]===m.result?(lang==='en'?' — your prediction was right 🐺':' — توقعك أصاب 🐺'):(lang==='en'?' — your prediction missed':' — توقعك لم يصب')):(lang==='en'?' — you did not predict this match':' — لم تتوقع هذه المباراة')}</p>`:''}
+     <div class="pred">${CHOICES(m).map(([c,v])=>
+       voteBtn(nameEn(v),mine===v,!!mine||votePending.has(id),counts?(counts[c]||0):0,total,
+               `data-m="${i}" data-c="${c}" data-o="${esc(v)}"`)).join('')}</div>
+     ${mine?(total!==null
+       ?`<p class="vote-total">${lang==='en'?total+' predictions from fans':'توقعات الجمهور: '+total}</p>`
+       :`<p class="vote-total">${lang==='en'?'Your prediction is recorded; percentages are unavailable right now.':'توقعك مسجل، والنسب غير متاحة الآن.'}</p>`):''}
+     ${m.result?`<p class="note">${lang==='en'?'Result: ':'النتيجة: '}${esc(trText(m.result))}${mine?(mine===m.result?(lang==='en'?' — your prediction was right 🐺 +3 points':' — توقعك أصاب 🐺 +3 نقاط'):(lang==='en'?' — your prediction missed, 0 points':' — توقعك لم يصب، 0 نقطة')):(lang==='en'?' — you did not predict this match':' — لم تتوقع هذه المباراة')}</p>`:''}
     </div>`;}).join('');
   $$('#match-list .pred button').forEach(b=>b.onclick=()=>{
-    const m=MATCHES[+b.dataset.m], key=m.date+' '+m.home+'×'+m.away;
-    const p=store.get('thewolf-preds',{}); p[key]=b.dataset.o; store.set('thewolf-preds',p);track('prediction/'+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away)+' -> '+(NAME_EN[b.dataset.o]||b.dataset.o),'Prediction: '+(NAME_EN[m.home]||m.home)+' x '+(NAME_EN[m.away]||m.away)); renderMatches();});
+    castPrediction(MATCHES[+b.dataset.m],b.dataset.c,b.dataset.o);});
   $$('#match-list [data-goto]').forEach(a=>a.onclick=()=>{query=a.dataset.goto;$('#search').value=query;club='الكل';render(true);});
   const done=MATCHES.filter(m=>m.result);
-  const hits=done.filter(m=>preds[m.date+' '+m.home+'×'+m.away]===m.result).length;
-  $('#pred-score').textContent=done.length?(lang==='en'?`Your score on this device: ${hits} of ${done.length} finished matches correct.`:`نتيجتك على هذا الجهاز: أصبت ${hits} من ${done.length} مباريات منتهية.`):'';
+  const hits=done.filter(m=>preds[predKey(m)]===m.result).length;
+  $('#pred-score').textContent=(done.length
+    ?(lang==='en'?`Your score on this device: ${hits} of ${done.length} finished matches correct — ${hits*3} points.`
+                 :`نتيجتك على هذا الجهاز: أصبت ${hits} من ${done.length} مباريات منتهية — ${hits*3} نقطة.`)
+    :'')+(voteError==='pred'?(lang==='en'?' Connection failed, please try again.':' تعذّر الاتصال، حاول مجدداً.'):'');
   tickMatches();
 }
 function tickMatches(){
@@ -1165,10 +1340,19 @@ function tickMatches(){
 }
 function renderPoll(){
   $('#poll-q').textContent=trText(POLL.question);
-  const mine=store.get('thewolf-poll-'+POLL.id,'');
-  $('#poll-box').innerHTML=POLL.options.map(o=>
-    `<button type="button" data-o="${esc(o)}" class="${mine===o?'on':''}" aria-pressed="${mine===o}">${esc(nameEn(o))}${mine===o?(lang==='en'?' ✓ your vote':' ✓ صوتك'):''}</button>`).join('');
-  $$('#poll-box button').forEach(b=>b.onclick=()=>{store.set('thewolf-poll-'+POLL.id,b.dataset.o);track('poll-vote/'+(NAME_EN[b.dataset.o]||b.dataset.o),'Poll vote: '+(NAME_EN[b.dataset.o]||b.dataset.o));renderPoll();});
+  const mine=store.get('thewolf-poll-'+pollId(),'');
+  const total=pollCounts?POLL.options.reduce((t,o,i)=>t+(pollCounts[pollOptId(o,i)]||0),0):null;
+  $('#poll-box').innerHTML=POLL.options.map((o,i)=>
+    voteBtn(nameEn(o),mine===o,!!mine||votePending.has('poll'),
+            pollCounts?(pollCounts[pollOptId(o,i)]||0):0,total,
+            `data-o="${esc(o)}" data-oid="${esc(pollOptId(o,i))}"`)).join('');
+  $$('#poll-box button').forEach(b=>b.onclick=()=>castPoll(b.dataset.o,b.dataset.oid));
+  $('#poll-note').textContent=voteError==='poll'
+    ?(lang==='en'?'Connection failed, please try again.':'تعذّر الاتصال، حاول مجدداً.')
+    :mine?(total!==null
+      ?(lang==='en'?total+' votes from fans — thank you for voting 🐺':'أصوات الجمهور: '+total+' — شكراً لتصويتك 🐺')
+      :(lang==='en'?'Your vote is recorded; percentages are unavailable right now.':'صوتك مسجل، والنسب غير متاحة الآن.'))
+    :(lang==='en'?'Vote once from your device to see the fans’ real percentages.':'صوّت مرة واحدة من جهازك لترى نسب الجمهور الحقيقية.');
 }
 
 /* عدّاد بوستر الأسبوع: الجمعة 1 يناير 2027 10:00 ليبيا = 08:00 UTC */
@@ -1259,6 +1443,7 @@ function applyLang(){
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';
   try{localStorage.setItem('thewolf-lang',lang)}catch(e){} track('language-switch/'+lang,'Language switch to '+lang); applyLang();};
 applyLang();
+loadPollCounts(); loadPredCounts(); migrateLocalVotes();
 </script>
 <!-- GoatCounter: عدّاد زيارات ونقرات، لوحته خاصة بالذيب على thewolf.goatcounter.com -->
 <script data-goatcounter="https://thewolf.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
