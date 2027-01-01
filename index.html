@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
+     وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
+<meta name="site-version" content="20270101-1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <script>document.documentElement.classList.add('js');</script>
@@ -668,6 +671,16 @@
     border-radius:999px;padding:.42rem 1rem;min-height:42px;text-align:center;
     white-space:normal;overflow-wrap:anywhere}
   .lb-links .like-btn{white-space:normal;text-align:center;justify-content:center}
+
+  /* شريط تنبيه تحديث الموقع */
+  #updateBar{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:1200;
+    display:flex;align-items:center;gap:.7rem;max-width:min(92vw,34rem);
+    background:var(--panel,#0d1729);color:#eaf2ff;border:1px solid var(--line,rgba(148,184,255,.35));
+    border-radius:999px;padding:.55rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:.95rem}
+  #updateBar[hidden]{display:none}
+  #updateBar button{cursor:pointer;border:0;border-radius:999px;padding:.35rem .9rem;font:inherit;font-weight:700}
+  #updateNow{background:var(--amber,#f5a623);color:#1a1200}
+  #updateDismiss{background:transparent;color:inherit;opacity:.75;padding:.35rem .4rem}
 </style>
 </head>
 <body>
@@ -900,6 +913,12 @@
 
 <button type="button" id="toTop" aria-label="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
 
+<div id="updateBar" hidden role="status">
+  <span id="updateText">يوجد تحديث جديد للموقع</span>
+  <button type="button" id="updateNow">حدّث الآن</button>
+  <button type="button" id="updateDismiss" aria-label="إغلاق">✕</button>
+</div>
+
 <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض مكبر للبوستر">
   <div class="lb-backdrop" data-lb-close></div>
   <figure class="lb-box">
@@ -918,7 +937,8 @@
   </figure>
 </div>
 
-<script src="data.js"></script>
+<!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
+<script src="data.js?v=20270101-1"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -1439,11 +1459,49 @@ function applyLang(){
   if(orderMsg.value===lastTemplate){lastTemplate=template(currentSvc);orderMsg.value=lastTemplate;}
   orderMsg.dir=lang==='en'?'ltr':'rtl';
   if(!$('#lightbox').hidden) showLB();
+  if(window.__renderUpdateBanner)window.__renderUpdateBanner();
 }
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';
   try{localStorage.setItem('thewolf-lang',lang)}catch(e){} track('language-switch/'+lang,'Language switch to '+lang); applyLang();};
 applyLang();
 loadPollCounts(); loadPredCounts(); migrateLocalVotes();
+
+/* ===== فحص تحديث الموقع: الزائر العائد قد يرى نسخة محفوظة قديمة =====
+   نجلب index.html من الشبكة مباشرة بلا ذاكرة، ونقارن رقم إصداره برقم هذه الصفحة.
+   إن اختلف نظهر شريطاً صغيراً، وزر التحديث يعيد التحميل برقم الإصدار الجديد في الرابط
+   فيتجاوز المتصفح نسخته المحفوظة. لا شريط إن لا تحديث، ولا حلقة إعادة تحميل. */
+(function(){
+  const meta=document.querySelector('meta[name="site-version"]');
+  const current=meta?meta.content:'';
+  if(!current||!window.fetch) return;
+  let remote='';
+  const bar=document.getElementById('updateBar');
+  window.__renderUpdateBanner=function(){
+    if(!remote||bar.hidden) return;
+    document.getElementById('updateText').textContent=
+      lang==='en'?'A new update of the site is available':'يوجد تحديث جديد للموقع';
+    document.getElementById('updateNow').textContent=lang==='en'?'Update now':'حدّث الآن';
+    document.getElementById('updateDismiss').setAttribute('aria-label',lang==='en'?'Dismiss':'إغلاق');
+  };
+  document.getElementById('updateDismiss').onclick=()=>{bar.hidden=true;};
+  document.getElementById('updateNow').onclick=()=>{
+    const u=new URL(location.href);
+    u.searchParams.set('v',remote);
+    location.replace(u.toString());
+  };
+  setTimeout(()=>{
+    fetch('index.html?check='+Date.now(),{cache:'no-store'})
+      .then(r=>r.ok?r.text():'')
+      .then(html=>{
+        const m=html.match(/<meta\s+name="site-version"\s+content="([^"]+)"/);
+        if(!m) return;
+        remote=m[1];
+        const already=new URL(location.href).searchParams.get('v')===remote;
+        if(remote!==current&&!already){bar.hidden=false;window.__renderUpdateBanner();}
+      })
+      .catch(()=>{});
+  },1500);
+})();
 </script>
 <!-- GoatCounter: عدّاد زيارات ونقرات، لوحته خاصة بالذيب على thewolf.goatcounter.com -->
 <script data-goatcounter="https://thewolf.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
