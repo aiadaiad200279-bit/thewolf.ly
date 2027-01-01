@@ -622,6 +622,20 @@
       linear-gradient(to right, rgba(6,11,22,.88) 0%, rgba(6,11,22,.45) 46%, rgba(6,11,22,0) 78%)}
   [dir="ltr"] .hero-img img{object-position:28% 50%;transform:scaleX(-1)}
   [dir="ltr"] body{font-family:"Cairo",system-ui,sans-serif}
+
+  /* زر الإعجاب الحقيقي على البطاقات والعرض المكبر */
+  .like-btn{display:inline-flex;align-items:center;gap:.42rem;font-family:inherit;font-weight:900;font-size:.88rem;
+    color:#ffd9e2;background:rgba(255,77,109,.1);border:1px solid rgba(255,120,150,.55);border-radius:999px;
+    padding:.28rem .85rem;min-height:36px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+  .like-btn svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+  .like-btn .like-count{font-variant-numeric:tabular-nums;direction:ltr}
+  .like-btn:hover:not(:disabled){background:rgba(255,77,109,.24);color:#fff}
+  .like-btn:active:not(:disabled){transform:scale(.95)}
+  .like-btn.is-liked{background:#ff4d6d;border-color:#ff4d6d;color:#fff;cursor:default}
+  .like-btn.is-liked svg{fill:#fff;stroke:#fff}
+  .like-btn:disabled{opacity:.75}
+  .like-btn.like-lb{font-size:.95rem;padding:.42rem 1rem;min-height:42px}
+  @media (prefers-reduced-motion:reduce){.like-btn{transition:none}.like-btn:active:not(:disabled){transform:none}}
 </style>
 </head>
 <body>
@@ -960,6 +974,74 @@ function renderPostersSub(){$('#posters-sub').textContent=lang==='en'
  :POSTERS.length+' بطاقة من أبريل إلى ديسمبر 2026، أرشيف بوسترات الصفحة من الأحدث إلى الأقدم: كل مباراة لها اسم، وكل اسم له سؤال ينتظر إجابته في الملعب. اضغط صورة أي بطاقة لعرضها مكبرة هنا، وعنوانها أو روابط منصاتها توصلك إلى منشورها نفسه.';}
 const week=POSTERS.find(p=>p.title==='FIRST LIGHT'); if(week) $('#week-img').src=week.image;
 
+/* ===== زر الإعجاب الحقيقي — Supabase باسم الذيب، المفتاح العلني فقط ===== */
+const SUPABASE_URL='https://ixzhkncuswqzmsfuezyg.supabase.co';
+const SUPABASE_KEY='sb_publishable_luV0jbMDzGnF7OU_SDGzgQ_TuvwMBUL';
+const likeCounts={};
+const likePending=new Set();
+let likedPosters=new Set();
+try{likedPosters=new Set(JSON.parse(localStorage.getItem('thewolf-liked-posters')||'[]'));}catch(e){}
+const posterId=p=>String(p.image||'').split('/').pop().replace(/\.[^.]+$/,'');
+const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>';
+function likeLabel(p,count,liked){
+  return lang==='en'
+    ? (liked?'You liked poster ':'Like poster ')+p.title+', '+count+(count===1?' like':' likes')
+    : (liked?'أعجبك بوستر ':'إعجاب ببوستر ')+p.title+'، '+count+' إعجاب';
+}
+function likeBtn(p,extra){
+  const id=posterId(p), count=likeCounts[id]||0, liked=likedPosters.has(id);
+  return `<button type="button" class="like-btn${extra?' '+extra:''}${liked?' is-liked':''}" data-like="${esc(id)}" data-like-title="${esc(p.title)}" aria-pressed="${liked}" aria-label="${esc(likeLabel(p,count,liked))}"${liked?' disabled':''}>${heartSvg}<span>${lang==='en'?'Like':'إعجاب'}</span><span class="like-count">${count}</span></button>`;
+}
+function syncLikeButtons(){
+  $$('[data-like]').forEach(btn=>{
+    const id=btn.dataset.like, count=likeCounts[id]||0, liked=likedPosters.has(id);
+    btn.classList.toggle('is-liked',liked);
+    btn.disabled=liked||likePending.has(id);
+    btn.setAttribute('aria-pressed',String(liked));
+    btn.setAttribute('aria-label',likeLabel({title:btn.dataset.likeTitle||''},count,liked));
+    const c=btn.querySelector('.like-count'); if(c)c.textContent=count;
+  });
+}
+async function loadLikes(){
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/poster_likes?select=poster_id,likes',
+      {headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+    if(!r.ok)return;
+    const rows=await r.json();
+    if(Array.isArray(rows))rows.forEach(row=>{likeCounts[row.poster_id]=Number(row.likes)||0;});
+    syncLikeButtons();
+  }catch(e){/* فشل الاتصال لا يكسر الموقع، تبقى الأعداد كما هي */}
+}
+async function likePoster(id,title){
+  if(!id||likedPosters.has(id)||likePending.has(id))return;
+  const before=likeCounts[id]||0;
+  likePending.add(id); likedPosters.add(id); likeCounts[id]=before+1;
+  try{localStorage.setItem('thewolf-liked-posters',JSON.stringify([...likedPosters]));}catch(e){}
+  syncLikeButtons();
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/increment_like',{
+      method:'POST',
+      headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_id:id})});
+    if(!r.ok)throw new Error('like failed');
+    const total=await r.json();
+    if(typeof total==='number')likeCounts[id]=total;
+    track('poster-like/'+title,'Poster like: '+title);
+  }catch(e){
+    /* عند الفشل نرجع كما كنا حتى يستطيع الزائر المحاولة لاحقاً، بلا رسالة مزعجة */
+    likedPosters.delete(id); likeCounts[id]=before;
+    try{localStorage.setItem('thewolf-liked-posters',JSON.stringify([...likedPosters]));}catch(err){}
+  }finally{
+    likePending.delete(id); syncLikeButtons();
+  }
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-like]');
+  if(btn)likePoster(btn.dataset.like,btn.dataset.likeTitle||'');
+});
+loadLikes();
+
+
 function linkBtns(p,small){
   const L=lang==='en'?[['facebook','Facebook'],['instagram','Instagram'],['threads','Threads'],['behance','Behance']]
                      :[['facebook','فيسبوك'],['instagram','إنستقرام'],['threads','ثريدز'],['behance','Behance']];
@@ -990,7 +1072,7 @@ function render(animate){
     ${p.sub?`<p class="p-ar">${esc(trText(p.sub))}</p>`:''}
     ${p.match?`<p class="p-sub">${esc(trText(p.match))}</p>`:''}
     ${p.badge?`<span class="p-badge" style="margin:.4rem 1.1rem 0">${esc(trText(p.badge))}</span>`:''}
-    <div class="p-links">${linkBtns(p,true)}
+    <div class="p-links">${likeBtn(p)}${linkBtns(p,true)}
       <a class="p-link small" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
     </div>
    </article>`).join('');
@@ -1035,7 +1117,7 @@ function showLB(){
   $('#lb-ar').textContent=trText(p.sub||'');
   $('#lb-sub').textContent=[trText(p.match),p.date].filter(Boolean).join(' · ');
   $('#lb-clubs').textContent=p.clubs.map(nameEn).join(' × ');
-  $('#lb-links').innerHTML=linkBtns(p)+
+  $('#lb-links').innerHTML=likeBtn(p,'like-lb')+linkBtns(p)+
    `<a class="p-link" data-track="wallpaper-download/${esc(p.title)}" href="${esc(p.image)}" download>${lang==='en'?'Download phone wallpaper':'تنزيل خلفية جوال'} ⬇</a>
     <a class="p-link" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — thewolf.ly')}" target="_blank" rel="noopener">${lang==='en'?'Share on WhatsApp':'مشاركة واتساب'} ↗</a>`;
   $('#lb-count').textContent=(lbIndex+1)+' / '+visible.length;
