@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-1)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270101-10">
+<meta name="site-version" content="20270102-1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b16">
@@ -937,6 +937,7 @@
       </div>
       <p class="no-results" id="empty" hidden>لا بوسترات مطابقة هنا يا بطل 🐺 جرّب اسماً آخر، أو امسح الفلتر لترى المعرض كاملاً.</p>
       <div class="poster-grid" id="grid"></div>
+      <p style="text-align:center;margin-top:1.4rem"><button type="button" id="more-posters" class="club-btn" hidden>عرض المزيد من البوسترات</button></p>
     </div>
   </section>
   <section id="clubs">
@@ -1169,7 +1170,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270101-10"></script>
+<script src="data.js?v=20270102-1"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -1269,7 +1270,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let myClub=''; try{myClub=localStorage.getItem('thewolf-my-club')||''}catch(e){}
-let club=new URLSearchParams(location.search).get('club')||myClub||'الكل', query='', visible=[], lbIndex=0, sortMode='newest';
+let club=new URLSearchParams(location.search).get('club')||myClub||'الكل', query='', visible=[], lbIndex=0, sortMode='newest', shownCount=24;
 const slugEn=n=>String(NAME_EN[n]||n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
 const clubCounts={}; POSTERS.forEach(p=>p.clubs.forEach(c=>clubCounts[c]=(clubCounts[c]||0)+1));
 const clubList=Object.entries(clubCounts).sort((a,b)=>b[1]-a[1]).filter(([,n])=>n>=5).map(([c])=>c);
@@ -1412,6 +1413,7 @@ function renderFilters(){
 const norm=s=>(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'')
   .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 function render(animate){
+  if(animate) shownCount=24;
   const before=new Map();
   if(animate&&!reduceMotion) $$('#grid .poster').forEach(el=>before.set(el.dataset.key,el.getBoundingClientRect()));
   const q=norm(query.trim());
@@ -1422,7 +1424,7 @@ function render(animate){
       ? ((likeCounts[posterId(b[0])]||0)-(likeCounts[posterId(a[0])]||0))||(a[1]-b[1])
       : a[1]-b[1])
     .map(([p])=>p);
-  $('#grid').innerHTML=visible.map((p,i)=>`
+  $('#grid').innerHTML=visible.slice(0,shownCount).map((p,i)=>`
    <article class="poster has-photo reveal in" data-key="${esc(p.title+'|'+p.image)}">
     <span class="art" data-i="${i}" role="button" tabindex="0" aria-label="${lang==='en'?'Enlarge':'عرض'} ${esc(p.title)}${lang==='en'?'':' مكبراً'}">
       <img src="${esc(p.image)}" alt="${lang==='en'?'Poster':'بوستر'} ${esc(p.title)}${p.match?' — '+esc(trText(p.match)):''}" loading="${i<4?'eager':'lazy'}">
@@ -1435,7 +1437,7 @@ function render(animate){
       <a class="p-link small" data-track="whatsapp-share/${esc(p.title)}" href="https://wa.me/?text=${encodeURIComponent(p.title+' — '+posterUrl(p))}" target="_blank" rel="noopener">${lang==='en'?'WhatsApp':'واتساب'} ↗</a>
     </div>
    </article>`).join('');
-  $('#showing').textContent=lang==='en'?`Showing ${visible.length} of ${POSTERS.length}`:`عرض ${visible.length} من ${POSTERS.length}`;
+  $('#showing').textContent=lang==='en'?`Showing ${Math.min(shownCount,visible.length)} of ${visible.length}`:`عرض ${Math.min(shownCount,visible.length)} من ${visible.length}`; const mb=$('#more-posters'); if(mb){mb.hidden=shownCount>=visible.length; mb.textContent=lang==='en'?'Show more posters':'عرض المزيد من البوسترات'; mb.onclick=()=>{shownCount+=48; render(false);};}
   $('#empty').hidden=visible.length>0;
   $('#clear').hidden=!(club!=='الكل'||query.trim());
   renderFilters(); renderSortFollow();
