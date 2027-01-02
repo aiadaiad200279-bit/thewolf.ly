@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-4)
+<!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-5)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270102-4">
+<meta name="site-version" content="20270102-5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b16">
@@ -787,6 +787,9 @@
   .standing-card td.pts{font-weight:900;color:var(--amber)}
   .unknown-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem;margin-bottom:1.2rem}
   .unknown-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1rem}
+@media (max-width:900px){nav.links a:not(.nav-cta){display:none}.brand small{display:none}.nav-in{gap:.5rem}.lang-btn{flex:0 0 auto}}
+.poster{transition:transform .25s ease,box-shadow .25s ease}.poster:hover{transform:translateY(-4px);box-shadow:0 12px 34px rgba(255,179,64,.22)}
+section{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -1186,7 +1189,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270102-4"></script>
+<script src="data.js?v=20270102-5"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
