@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-2)
+<!-- رقم إصدار الموقع: غيّره عند كل تحديث (مثال: 20270101-1 ثم 20270101-2، وفي اليوم التالي 20270102-3)
      وغيّر الرقم نفسه في سطر data.js?v= أسفل الصفحة، حتى يرى الزائر العائد الجديد لا النسخة المحفوظة في متصفحه -->
-<meta name="site-version" content="20270102-2">
+<meta name="site-version" content="20270102-3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b16">
@@ -776,7 +776,11 @@
   .crest{width:44px;height:44px;object-fit:contain;border-radius:.6rem;background:#fff;padding:2px;vertical-align:middle}
   .club-card .crest{margin-bottom:.45rem}
   .club-sheet .crest{width:84px;height:84px}
-  .results-grid,.standings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0}
+  .results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0}
+  .standings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0;width:100%}
+  .standing-card{width:100%;box-sizing:border-box}
+  .standing-card table{width:100%}
+  @media (max-width:640px){header.nav{flex-wrap:wrap}header.nav nav{flex-wrap:wrap;justify-content:center}html,body{overflow-x:hidden;max-width:100%}}
   .result-card,.standing-card{background:var(--card,#0d1626);border:1px solid var(--border,#1e2c47);border-radius:1rem;padding:.9rem}
   .standing-card table{width:100%;border-collapse:collapse}
   .standing-card td,.standing-card th{padding:.32rem .2rem;text-align:start;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -1182,7 +1186,7 @@
 </div>
 
 <!-- رقم الإصدار هنا يجب أن يطابق رقم site-version أعلى الصفحة، ويتغير معه عند كل تحديث يومي -->
-<script src="data.js?v=20270102-2"></script>
+<script src="data.js?v=20270102-3"></script>
 <script>
 
 /* ===== اللغتان عربي / English — الترجمة كلها هنا، data.js لا يتغير ===== */
@@ -1633,7 +1637,7 @@ function renderMatches(){
   tickMatches();
 }
 function tickMatches(){
-  $$('[data-cd]').forEach(el=>{const t=new Date(el.dataset.cd)-Date.now();
+  $$('[data-cd]').forEach(el=>{const t=new Date(el.dataset.cd)-Date.now(); if(!isFinite(t)){el.textContent=lang==='en'?'Postponed':'مؤجلة';return;}
     if(t<=0){el.textContent=lang==='en'?'Started or finished':'بدأت أو انتهت';return;}
     const h=Math.floor(t/36e5),mn=Math.floor(t%36e5/6e4);
     el.textContent=lang==='en'?`in ${h}h ${mn}m`:`بعد ${h} ساعة و${mn} دقيقة`;});
